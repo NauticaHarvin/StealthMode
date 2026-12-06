@@ -515,6 +515,9 @@
 /* Mobile hero title: three balanced lines, no one-word widow.
    The two desktop lines flow together here and the browser balances them. */
 @media (max-width: 809px) {
-  .hero__title { text-wrap: balance; font-size: clamp(30px, 9.2vw, 42px); max-width: 15ch; margin-inline: auto; }
+  .hero__title { font-size: clamp(30px, 9.2vw, 42px); }
   .hero__line { display: inline; }
 }
+/* Fixed mobile line breaks: From overlooked / to the foreground / of local search. */
+.hero__br { display: none; }
+@media (max-width: 809px) { .hero__br { display: inline; } }
