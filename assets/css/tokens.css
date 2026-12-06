@@ -11,14 +11,19 @@
   --color-text: #ffffff;
   --color-text-muted: #969696;     /* body copy */
   --color-text-dim: #545454;       /* fine print, "/month" */
-  --color-accent: #0072b0;         /* primary buttons */
-  --color-accent-hover: #0a82c4;
+  /* Neon pink, sampled from the logo underline + badge:
+     violet #ee82ee fades into magenta #ff00ff. One accent only. */
+  --color-accent: #ff00ff;          /* links, focus rings, solid accents */
+  --color-accent-soft: #ee82ee;
+  --color-accent-rgb: 255, 0, 255;
+  --color-on-accent: #0a0a0a;       /* text on pink: white fails contrast (3.1:1) */
+  --gradient-accent: linear-gradient(100deg, #ee82ee 0%, #f84ff8 45%, #ff00ff 100%);
   --color-star: #ffcc4a;
   --color-live: #34c759;           /* "now booking" dot */
 
   /* Effects */
   --shadow-inset: inset 0 1px 20px 0 rgba(255, 255, 255, 0.07);
-  --glow-accent: radial-gradient(120% 80% at 50% 0%, rgba(0, 114, 176, 0.28) 0%, rgba(0, 114, 176, 0) 70%);
+  --glow-accent: radial-gradient(120% 80% at 50% 0%, rgba(255, 0, 255, 0.22) 0%, rgba(255, 0, 255, 0) 70%);
 
   /* Radius */
   --radius-sm: 10px;

@@ -50,8 +50,12 @@ class SiteFooter extends HTMLElement {
       <footer class="site-footer">
         <div class="container site-footer__grid">
           <div class="site-footer__brand">
-            <a href="${root}" aria-label="Studio — home"><img src="${root}assets/img/logo.png" alt="Studio" width="158" height="33"></a>
-            <p class="dim">© ${year} Studio 1957. All rights reserved.</p>
+            <a class="site-footer__logo" href="${root}" aria-label="Foreground home">
+              <img src="${root}assets/img/brand/foreground-badge.png" alt="" width="256" height="256">
+              <img src="${root}assets/img/brand/foreground-wordmark.png" alt="Foreground" width="640" height="89">
+            </a>
+            <p class="site-footer__tagline">From overlooked to the foreground of local search.</p>
+            <p class="dim">© ${year} Foreground. All rights reserved.</p>
           </div>
           ${cols}
           <div class="socials">${socials}</div>

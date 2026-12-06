@@ -28,8 +28,8 @@ class SiteHeader extends HTMLElement {
       <header class="site-header">
         <div class="container">
           <div class="site-header__bar surface">
-            <a class="site-header__logo" href="${root}" aria-label="Studio — home">
-              <img src="${root}assets/img/logo.png" alt="Studio" width="251" height="53">
+            <a class="site-header__logo" href="${root}" aria-label="Foreground home">
+              <img src="${root}assets/img/brand/foreground-wordmark.png" alt="Foreground" width="640" height="89">
             </a>
             <nav class="site-nav" aria-label="Main">${links}</nav>
             <a class="btn btn--primary" href="${root}${CTA.href}">${CTA.label}</a>
