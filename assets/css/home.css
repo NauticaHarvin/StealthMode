@@ -494,3 +494,20 @@
 }
 .outcome__visual { height: 200px; }
 .o-note b { line-height: 1.3; }
+
+/* ---------- Outlined gradient button (hero "See our work") ---------- */
+.btn--outline {
+  color: #fff;
+  background: linear-gradient(#050505, #050505) padding-box, var(--gradient-accent) border-box;
+  border: 1.5px solid transparent;
+  padding: 13.5px 23.5px;
+}
+.btn--outline:hover {
+  background: linear-gradient(#140514, #140514) padding-box, var(--gradient-accent) border-box;
+  box-shadow: 0 6px 24px -8px rgba(var(--color-accent-rgb), .55);
+}
+@media (max-width: 809px) {
+  .hero__cta { flex-direction: row; gap: 12px; }
+  .hero__cta .btn { padding-inline: 18px; }
+}
+.hero__cta { gap: 14px; }
