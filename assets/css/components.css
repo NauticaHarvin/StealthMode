@@ -140,6 +140,14 @@
 }
 .hero__inner { display: grid; justify-items: center; gap: 30px; max-width: 820px; margin: 0 auto; }
 .hero__lead { max-width: 640px; }
+/* Hero title: always exactly two lines on tablet/desktop. Each line is kept
+   whole and the size scales down with the viewport, so a wide face like
+   Pragmatica Bold can't push the second line onto a third. */
+.hero__line { display: block; }
+@media (min-width: 810px) {
+  .hero__title { width: max-content; max-width: none; font-size: min(var(--fs-h1), calc((100vw - 2 * var(--gutter)) / 12)); }
+  .hero__line { white-space: nowrap; }
+}
 .hero__cta { display: flex; align-items: center; gap: 30px; flex-wrap: wrap; justify-content: center; }
 .rating { display: grid; gap: 2px; justify-items: start; }
 .rating__stars { display: flex; gap: 2px; color: var(--color-star); }
