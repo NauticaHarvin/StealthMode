@@ -3,9 +3,11 @@
    Change these to re-theme the whole site.
    ========================================================================== */
 
-/* Fonts. Headings: Pragmatica Bold via Adobe Fonts once the kit <link> is
-   added to the page <head>; until then Archivo Bold (free, closest match
-   on Google Fonts). Body: Manrope Light. */
+/* Fonts. Headings: Pragmatica Bold from the Foreground Adobe Fonts kit
+   (family "pragmatica", 400/700). Archivo Bold is the fallback if the kit
+   fails to load. Body: Manrope Light. Imported here so every page gets
+   them without touching each page's <head>. */
+@import url("https://use.typekit.net/gvl5nes.css");
 @import url("https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Manrope:wght@300;400;500;600&display=swap");
 
 :root {
