@@ -2,6 +2,12 @@
    Design tokens — pulled from the Framer project (Designfast copy).
    Change these to re-theme the whole site.
    ========================================================================== */
+
+/* Fonts. Headings: Pragmatica Bold via Adobe Fonts once the kit <link> is
+   added to the page <head>; until then Archivo Bold (free, closest match
+   on Google Fonts). Body: Manrope Light. */
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Manrope:wght@300;400;500;600&display=swap");
+
 :root {
   /* Color */
   --color-bg: #000000;
@@ -32,10 +38,13 @@
   --radius-pill: 999px;
 
   /* Type */
-  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "pragmatica", "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-sans: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fw-display: 700;
+  --fw-body: 300;
 
-  --fs-h1: 66px;   --lh-h1: 1.15; --ls-h1: -0.05em;
-  --fs-h2: 56px;   --lh-h2: 1.2;  --ls-h2: -0.04em;
+  --fs-h1: 66px;   --lh-h1: 1.15; --ls-h1: -0.035em;
+  --fs-h2: 56px;   --lh-h2: 1.2;  --ls-h2: -0.03em;
   --fs-h3: 36px;   --lh-h3: 1.2;  --ls-h3: -0.03em;
   --fs-h4: 22px;   --lh-h4: 1.4;  --ls-h4: -0.02em;
   --fs-h5: 19px;   --lh-h5: 1.4;  --ls-h5: -0.02em;

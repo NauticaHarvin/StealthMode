@@ -59,14 +59,14 @@
 @media (max-width: 809px) { .badge { font-size: 14px; padding: 4px 14px; } }
 .badge__dot {
   width: 8px; height: 8px; border-radius: 50%;
-  background: var(--color-live);
-  box-shadow: 0 0 0 0 rgba(52, 199, 89, .6);
+  background: var(--color-accent);
+  box-shadow: 0 0 0 0 rgba(var(--color-accent-rgb), .6);
   animation: pulse 2s infinite;
 }
 @keyframes pulse {
-  0%   { box-shadow: 0 0 0 0 rgba(52, 199, 89, .6); }
-  70%  { box-shadow: 0 0 0 8px rgba(52, 199, 89, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(52, 199, 89, 0); }
+  0%   { box-shadow: 0 0 0 0 rgba(var(--color-accent-rgb), .6); }
+  70%  { box-shadow: 0 0 0 8px rgba(var(--color-accent-rgb), 0); }
+  100% { box-shadow: 0 0 0 0 rgba(var(--color-accent-rgb), 0); }
 }
 
 /* ---------- Header / nav ---------- */
@@ -91,7 +91,7 @@
 .site-header__logo { display: block; line-height: 0; }
 .site-header__logo img { width: 150px; height: auto; }
 .site-nav { display: flex; align-items: center; gap: 40px; }
-.site-nav a { font-size: 16px; color: var(--color-text); transition: color .2s; }
+.site-nav a { font-size: 16px; font-weight: 400; color: var(--color-text); transition: color .2s; }
 .site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--color-text-muted); }
 .site-header__toggle { display: none; width: 40px; height: 40px; position: relative; }
 .site-header__toggle span {
