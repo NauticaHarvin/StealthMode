@@ -584,3 +584,10 @@
   .word { opacity: 1; }
   .chart__bar { --grow: 1; }
 }
+
+/* Placeholder for content still being collected (case study results, quotes, screenshots).
+   Every .tbd must be gone before launch. */
+.tbd { display: inline-block; padding: 2px 8px; border: 1px dashed var(--color-star); border-radius: 6px; color: var(--color-star); font-size: 14px; line-height: 1.6; }
+.case-cover--tbd, .case-card__tbd { display: grid; place-items: center; padding: 30px; border: 1px dashed var(--color-border); background: var(--color-surface); text-align: center; }
+.case-cover--tbd { aspect-ratio: 2 / 1; }
+.case-card__tbd { min-height: 220px; }

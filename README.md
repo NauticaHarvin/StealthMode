@@ -18,7 +18,7 @@ Foreground agency website build.
 index.html                  Home
 services/                   Services index + 4 detail pages
 about-us/  contact/
-case-studies/               Index + 6 detail pages
+case-studies/               Index + Pendeza and Amani case studies (.tbd = still to collect)
 legal/                      Index + privacy / cookie / terms
 404.html                    GitHub Pages used for unknown URLs
 
