@@ -2,6 +2,14 @@
    Design tokens — pulled from the Framer project (Designfast copy).
    Change these to re-theme the whole site.
    ========================================================================== */
+
+/* Fonts. Headings: Pragmatica Bold from the Foreground Adobe Fonts kit
+   (family "pragmatica"). Headings use Medium (500). Archivo is the fallback if the kit
+   fails to load. Body: Manrope Light. Imported here so every page gets
+   them without touching each page's <head>. */
+@import url("https://use.typekit.net/gvl5nes.css");
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Manrope:wght@300;400;500;600&display=swap");
+
 :root {
   /* Color */
   --color-bg: #000000;
@@ -11,14 +19,19 @@
   --color-text: #ffffff;
   --color-text-muted: #969696;     /* body copy */
   --color-text-dim: #545454;       /* fine print, "/month" */
-  --color-accent: #0072b0;         /* primary buttons */
-  --color-accent-hover: #0a82c4;
+  /* Neon pink, sampled from the logo underline + badge:
+     violet #ee82ee fades into magenta #ff00ff. One accent only. */
+  --color-accent: #ff00ff;          /* links, focus rings, solid accents */
+  --color-accent-soft: #ee82ee;
+  --color-accent-rgb: 255, 0, 255;
+  --color-on-accent: #0a0a0a;       /* text on pink: white fails contrast (3.1:1) */
+  --gradient-accent: linear-gradient(100deg, #ee82ee 0%, #f84ff8 45%, #ff00ff 100%);
   --color-star: #ffcc4a;
   --color-live: #34c759;           /* "now booking" dot */
 
   /* Effects */
   --shadow-inset: inset 0 1px 20px 0 rgba(255, 255, 255, 0.07);
-  --glow-accent: radial-gradient(120% 80% at 50% 0%, rgba(0, 114, 176, 0.28) 0%, rgba(0, 114, 176, 0) 70%);
+  --glow-accent: radial-gradient(120% 80% at 50% 0%, rgba(255, 0, 255, 0.22) 0%, rgba(255, 0, 255, 0) 70%);
 
   /* Radius */
   --radius-sm: 10px;
@@ -27,10 +40,13 @@
   --radius-pill: 999px;
 
   /* Type */
-  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "pragmatica", "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-sans: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fw-display: 500;   /* Pragmatica Medium; falls back to Book (400) until Medium is in the Adobe kit */
+  --fw-body: 300;
 
-  --fs-h1: 66px;   --lh-h1: 1.15; --ls-h1: -0.05em;
-  --fs-h2: 56px;   --lh-h2: 1.2;  --ls-h2: -0.04em;
+  --fs-h1: 66px;   --lh-h1: 1.15; --ls-h1: -0.035em;
+  --fs-h2: 56px;   --lh-h2: 1.2;  --ls-h2: -0.03em;
   --fs-h3: 36px;   --lh-h3: 1.2;  --ls-h3: -0.03em;
   --fs-h4: 22px;   --lh-h4: 1.4;  --ls-h4: -0.02em;
   --fs-h5: 19px;   --lh-h5: 1.4;  --ls-h5: -0.02em;

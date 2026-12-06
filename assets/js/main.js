@@ -196,9 +196,158 @@ function initForms() {
   });
 }
 
+/* ---------- Homepage: play card animations once they scroll into view ---------- */
+function initPlay() {
+  const els = document.querySelectorAll("[data-play]");
+  if (!els.length) return;
+  if (!("IntersectionObserver" in window)) return els.forEach((el) => el.classList.add("is-playing"));
+  const io = new IntersectionObserver(
+    (entries) => entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add("is-playing"); io.unobserve(e.target); }
+    }),
+    { threshold: 0.35 }
+  );
+  els.forEach((el) => io.observe(el));
+}
+
+/* ---------- Cursor spotlight on cards ---------- */
+function initSpotlight() {
+  if (window.matchMedia("(hover: none)").matches) return;
+  document.querySelectorAll(".spot").forEach((card) => {
+    card.addEventListener("pointermove", (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      card.style.setProperty("--my", `${e.clientY - r.top}px`);
+    });
+  });
+}
+
+/* ---------- "Before they book you": step tabs drive the phone, auto-advancing ---------- */
+function initJourney() {
+  document.querySelectorAll("[data-journey]").forEach((root) => {
+    const tabs = [...root.querySelectorAll('[role="tab"]')];
+    const screens = tabs.map((t) => document.getElementById(t.getAttribute("aria-controls")));
+    const STEP_MS = 5000;
+    root.style.setProperty("--step-ms", `${STEP_MS}ms`);
+    let index = 0, timer = null, inView = false, userTook = false;
+
+    const show = (i) => {
+      index = (i + tabs.length) % tabs.length;
+      tabs.forEach((t, n) => {
+        t.setAttribute("aria-selected", String(n === index));
+        t.tabIndex = n === index ? 0 : -1;
+        // restart the progress bar animation
+        const bar = t.querySelector(".journey__bar i");
+        if (bar) { bar.style.animation = "none"; void bar.offsetWidth; bar.style.animation = ""; }
+      });
+      screens.forEach((s, n) => s && s.classList.toggle("is-active", n === index));
+    };
+    const schedule = () => {
+      clearTimeout(timer);
+      if (reduceMotion || userTook || !inView) { root.classList.remove("is-auto"); return; }
+      root.classList.add("is-auto");
+      timer = setTimeout(() => { show(index + 1); schedule(); }, STEP_MS);
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => { userTook = true; show(i); schedule(); });
+      t.addEventListener("keydown", (e) => {
+        if (e.key !== "ArrowDown" && e.key !== "ArrowUp" && e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        e.preventDefault();
+        userTook = true;
+        show(index + (e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : -1));
+        tabs[index].focus();
+        schedule();
+      });
+    });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((entries) => {
+        inView = entries[0].isIntersecting;
+        if (inView) show(index);
+        schedule();
+      }, { threshold: 0.4 }).observe(root);
+    }
+    show(0);
+  });
+}
+
+/* ---------- "Your part vs. our part" switch ---------- */
+function initVersus() {
+  document.querySelectorAll("[data-versus]").forEach((root) => {
+    const buttons = root.querySelectorAll("[data-side]");
+    const set = (side) => {
+      root.dataset.show = side;
+      buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.side === side)));
+    };
+    buttons.forEach((b) => b.addEventListener("click", () => set(b.dataset.side)));
+    set("us");
+  });
+}
+
+/* ---------- Process line fills as you scroll ---------- */
+function initProcess() {
+  const list = document.querySelector("[data-process]");
+  if (!list) return;
+  const steps = [...list.querySelectorAll(".process__step")];
+  const update = () => {
+    const r = list.getBoundingClientRect();
+    const vh = window.innerHeight;
+    const p = reduceMotion ? 1 : Math.min(1, Math.max(0, (vh * 0.75 - r.top) / (r.height + vh * 0.15)));
+    list.style.setProperty("--p", p.toFixed(3));
+    steps.forEach((s, i) => s.classList.toggle("is-reached", p >= i / (steps.length - 1) - 0.02));
+  };
+  update();
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+}
+
+/* ---------- Free self-check ---------- */
+function initCheck() {
+  document.querySelectorAll("[data-check]").forEach((root) => {
+    const rows = [...root.querySelectorAll(".check__list li")];
+    const fill = root.querySelector(".ring__fill");
+    const scoreEl = root.querySelector("[data-score]");
+    const answeredEl = root.querySelector("[data-answered]");
+    const resultEl = root.querySelector("[data-result]");
+    const C = 2 * Math.PI * 52;
+    const answers = new Array(rows.length).fill(null);
+    const results = {
+      high: "You're in good shape. A call can show you where the next few bookings are hiding.",
+      mid: "You're good at the work and leaving bookings on the table. Most of these are quick fixes.",
+      low: "People nearby are looking for you and finding someone else. This is exactly what we fix.",
+    };
+    const render = () => {
+      const answered = answers.filter((a) => a !== null).length;
+      const score = answers.filter((a) => a === 1).length;
+      scoreEl.textContent = score;
+      answeredEl.textContent = answered;
+      fill.style.strokeDashoffset = C * (1 - score / rows.length);
+      if (!answered) resultEl.textContent = "Answer the questions to see where you stand.";
+      else if (answered < rows.length) resultEl.textContent = `Keep going. ${rows.length - answered} left.`;
+      else resultEl.textContent = score >= 7 ? results.high : score >= 4 ? results.mid : results.low;
+    };
+    rows.forEach((row, i) => {
+      row.querySelectorAll("button").forEach((b) => {
+        b.setAttribute("aria-pressed", "false");
+        b.addEventListener("click", () => {
+          answers[i] = Number(b.dataset.v);
+          row.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+          render();
+        });
+      });
+    });
+    render();
+  });
+}
+
 initMarquees();
 initReveal();
 initWordReveal();
 initTestimonials();
 initFaq();
 initForms();
+initPlay();
+initSpotlight();
+initJourney();
+initVersus();
+initProcess();
+initCheck();

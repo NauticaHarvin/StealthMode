@@ -13,6 +13,7 @@ body {
   color: var(--color-text);
   font-family: var(--font-sans);
   font-size: var(--fs-body);
+  font-weight: var(--fw-body);
   line-height: var(--lh-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -26,12 +27,14 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 input, textarea, select { font: inherit; color: inherit; }
 
 h1, h2, h3, h4, h5, h6, p { margin: 0; }
-h1 { font-size: var(--fs-h1); line-height: var(--lh-h1); letter-spacing: var(--ls-h1); font-weight: 400; }
-h2 { font-size: var(--fs-h2); line-height: var(--lh-h2); letter-spacing: var(--ls-h2); font-weight: 400; }
-h3 { font-size: var(--fs-h3); line-height: var(--lh-h3); letter-spacing: var(--ls-h3); font-weight: 500; }
-h4 { font-size: var(--fs-h4); line-height: var(--lh-h4); letter-spacing: var(--ls-h4); font-weight: 500; }
-h5 { font-size: var(--fs-h5); line-height: var(--lh-h5); letter-spacing: var(--ls-h5); font-weight: 500; }
-h6 { font-size: var(--fs-h6); line-height: var(--lh-h6); letter-spacing: var(--ls-h6); font-weight: 500; }
+h1, h2, h3, h4, h5, h6 { font-family: var(--font-display); font-weight: var(--fw-display); }
+strong, b { font-weight: 600; }
+h1 { font-size: var(--fs-h1); line-height: var(--lh-h1); letter-spacing: var(--ls-h1); }
+h2 { font-size: var(--fs-h2); line-height: var(--lh-h2); letter-spacing: var(--ls-h2); }
+h3 { font-size: var(--fs-h3); line-height: var(--lh-h3); letter-spacing: var(--ls-h3); }
+h4 { font-size: var(--fs-h4); line-height: var(--lh-h4); letter-spacing: var(--ls-h4); }
+h5 { font-size: var(--fs-h5); line-height: var(--lh-h5); letter-spacing: var(--ls-h5); }
+h6 { font-size: var(--fs-h6); line-height: var(--lh-h6); letter-spacing: var(--ls-h6); }
 p  { color: var(--color-text-muted); }
 
 .lead { font-size: var(--fs-lead); line-height: var(--lh-lead); color: var(--color-text-muted); }
@@ -72,7 +75,7 @@ p  { color: var(--color-text-muted); }
 .skip-link {
   position: absolute; left: 16px; top: -100px; z-index: 100;
   padding: 10px 16px; border-radius: var(--radius-sm);
-  background: var(--color-accent); color: #fff;
+  background: var(--color-accent); color: var(--color-on-accent);
 }
 .skip-link:focus { top: 16px; }
 
