@@ -26,9 +26,10 @@
   <main id="main">
 
     <!-- ============ Hero ============ -->
-    <section class="hero" aria-labelledby="hero-title">
+    <section class="hero hero--split" aria-labelledby="hero-title">
       <div class="hero__bg" aria-hidden="true"></div>
-      <div class="container hero__inner">
+      <div class="container hero__inner hero__inner--split">
+        <div class="hero__copy">
         <span class="badge" data-reveal><span class="badge__dot"></span>Now booking new clients for January</span>
         <h1 id="hero-title" class="hero__title" data-reveal><span class="hero__line">From overlooked<br class="hero__br"> to the</span> <span class="hero__line"><span class="hero__mark">foreground</span><br class="hero__br"> of local search.</span></h1>
         <p class="lead hero__lead" data-reveal>You're great at what you do. We make sure the people searching nearby can see it, from the first search to the booked appointment.</p>
@@ -36,27 +37,44 @@
           <a class="btn btn--primary" href="https://calendar.app.google/RDgyBsDsH1JB3mun9" target="_blank" rel="noopener">Book a free call</a>
           <a class="btn btn--outline" href="./case-studies/">See our work</a>
         </div>
+        </div>
+
+        <!-- Animated local search: "Your practice" climbs to the top -->
+        <div class="hero-search surface" data-reveal role="img" aria-label="A local search for lip filler near me, with your practice rising to the top of the results">
+          <div class="hero-search__bar" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+            <span class="hero-search__query">lip filler near me</span>
+          </div>
+          <div class="hero-search__map" aria-hidden="true">
+            <span class="hero-search__pin hero-search__pin--a"></span>
+            <span class="hero-search__pin hero-search__pin--b"></span>
+            <span class="hero-search__pin hero-search__pin--you"></span>
+          </div>
+          <div class="hero-search__results" aria-hidden="true">
+            <div class="hero-search__row hero-search__row--you"><b>Your practice</b><span class="hero-search__stars">★★★★★</span></div>
+            <div class="hero-search__row hero-search__row--b"><span>Northside Med Spa</span><span class="hero-search__stars">★★★★</span></div>
+            <div class="hero-search__row hero-search__row--c"><span>Lumen Aesthetics</span><span class="hero-search__stars">★★★★</span></div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- ============ 2. Who we work with ============ -->
-    <section class="who band-white" aria-labelledby="who-title">
-      <div class="container who__head" data-reveal>
-        <p class="eyebrow"><span class="eyebrow__dot"></span>Who we work with</p>
-        <h2 id="who-title" class="who__title">Built for owner-run practices.</h2>
-        <p class="lead">Independent businesses where the work is excellent and the online presence hasn't caught up. We're starting with med spas and aesthetic practices.</p>
-      </div>
-      <div class="marquee who__marquee" aria-label="Types of practices we work with">
-        <div class="marquee__track">
-          <span class="pill">Med spas</span>
-          <span class="pill">Injectors</span>
-          <span class="pill">Aesthetic nurse practitioners</span>
-          <span class="pill">Laser and skin clinics</span>
-          <span class="pill">Facial studios</span>
-          <span class="pill">Wellness and IV studios</span>
-          <span class="pill">Body contouring</span>
-          <span class="pill">Solo providers</span>
-          <span class="pill">Multi-provider practices</span>
+    <!-- ============ 2. Who we work with (scrolling banner) ============ -->
+    <section class="who-band" aria-labelledby="who-title">
+      <div class="container who-band__inner">
+        <h2 id="who-title" class="who-band__label"><span class="eyebrow__dot" aria-hidden="true"></span>Who we work with</h2>
+        <div class="marquee who-band__marquee" aria-label="Types of practices we work with">
+          <div class="marquee__track">
+          <span class="who-tag"><span class="who-tag__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span>Med spas</span>
+          <span class="who-tag"><span class="who-tag__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 2l4 4M15.5 4.5l4 4M17.5 6.5L8 16l-3.5.5.5-3.5 9.5-9.5M9.5 10.5l1.5 1.5M12 8l1.5 1.5M5 19l-3 3"/></svg></span>Injectors</span>
+          <span class="who-tag"><span class="who-tag__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></span>Aesthetic nurse practitioners</span>
+          <span class="who-tag"><span class="who-tag__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></span>Laser and skin clinics</span>
+          <span class="who-tag"><span class="who-tag__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M8.5 14.5c2 2 5 2 7 0"/></svg></span>Facial studios</span>
+          <span class="who-tag"><span class="who-tag__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3c4 5 6.5 8 6.5 11.5a6.5 6.5 0 0 1-13 0C5.5 11 8 8 12 3z"/></svg></span>Wellness and IV studios</span>
+          <span class="who-tag"><span class="who-tag__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 3c-2.5 4 2 6 0 9s-2.5 5 0 9M16 3c2.5 4-2 6 0 9s2.5 5 0 9"/></svg></span>Body contouring</span>
+          <span class="who-tag"><span class="who-tag__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>Solo providers</span>
+          <span class="who-tag"><span class="who-tag__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c1-3.5 3.5-5 7-5s6 1.5 7 5M16 4.5a3.5 3.5 0 0 1 0 7M18 15c2 .6 3.4 2.2 4 5"/></svg></span>Multi-provider practices</span>
+          </div>
         </div>
       </div>
     </section>

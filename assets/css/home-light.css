@@ -48,6 +48,7 @@ html[data-theme="light"] {
 
 /* ---------- Dark tokens for the dark sections ---------- */
 html[data-theme="light"] .band-grad,
+html[data-theme="light"] .who-band,
 html[data-theme="light"] .closer,
 html[data-theme="light"] site-footer {
   color-scheme: dark;
@@ -317,3 +318,111 @@ html[data-theme="light"] .faq__item[open] .faq__plus::after { background: var(--
 
 /* ---------- 13. Closer (dark card on the light page) ---------- */
 html[data-theme="light"] .closer { background: #0f0f0f; }
+
+/* ==========================================================================
+   Hero, split: words on the left, an animated local search on the right.
+   The search loops every 9s: the query types in, the pins drop, and
+   "Your practice" climbs from third to first. Reduced motion shows the
+   finished state.
+   ========================================================================== */
+.hero--split { text-align: left; padding: calc(var(--header-h) + 96px) 0 110px; }
+.hero__inner--split {
+  max-width: none; justify-items: stretch; align-items: center;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 64px;
+}
+.hero__copy { display: grid; gap: 30px; justify-items: start; }
+.hero__inner--split .hero__title { width: auto; font-size: min(var(--fs-h1), 4.7vw); text-wrap: balance; }
+.hero__inner--split .hero__line { display: inline; white-space: normal; }
+.hero__inner--split .hero__lead { max-width: 560px; }
+.hero__inner--split .hero__cta { justify-content: flex-start; }
+
+.hero-search { --loop: 9s; padding: 20px; display: grid; gap: 14px; border-radius: 24px; box-shadow: 0 30px 60px -36px rgba(80, 0, 90, .35), var(--shadow-inset); }
+.hero-search__bar {
+  display: flex; align-items: center; gap: 10px; height: 50px; padding: 0 18px;
+  border-radius: 999px; background: var(--color-surface-2); border: 1px solid var(--color-border);
+  font-size: 15px; color: var(--color-text);
+}
+.hero-search__bar svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; flex-shrink: 0; }
+.hero-search__query {
+  display: inline-block; overflow: hidden; white-space: nowrap; width: 7.4em; /* the typed query's width */
+  border-right: 1.5px solid var(--color-accent-text); padding-right: 2px;
+  animation: hsType var(--loop) steps(18, end) infinite, hsCaret .8s step-end infinite;
+}
+.hero-search__map {
+  position: relative; height: 190px; border-radius: 16px; overflow: hidden;
+  background-color: var(--color-surface-sunk); border: 1px solid var(--color-border);
+  background-image: linear-gradient(var(--mock-grid) 1px, transparent 1px), linear-gradient(90deg, var(--mock-grid) 1px, transparent 1px);
+  background-size: 34px 34px;
+}
+.hero-search__pin { position: absolute; width: 13px; height: 13px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--mock-pin); }
+.hero-search__pin--a { left: 22%; top: 60%; animation: hsPinA var(--loop) ease-out infinite; }
+.hero-search__pin--b { left: 46%; top: 38%; animation: hsPinB var(--loop) ease-out infinite; }
+.hero-search__pin--you { left: 72%; top: 24%; width: 17px; height: 17px; background: var(--color-accent); box-shadow: 0 0 18px 4px rgba(var(--color-accent-rgb), .5); animation: hsPinYou var(--loop) cubic-bezier(.3, 1.6, .5, 1) infinite; }
+.hero-search__results { display: grid; gap: 10px; }
+.hero-search__row {
+  display: flex; justify-content: space-between; align-items: center; height: 52px; padding: 0 18px;
+  border-radius: 12px; background: var(--color-surface-2); border: 1px solid var(--color-border);
+  font-size: 15px; color: var(--color-text-muted);
+}
+.hero-search__row b { font-weight: 500; color: var(--color-text); }
+.hero-search__stars { letter-spacing: 2px; color: var(--color-text-dim); }
+.hero-search__row--you { position: relative; z-index: 1; background: var(--color-surface); animation: hsYou var(--loop) cubic-bezier(.6, 0, .2, 1) infinite; }
+.hero-search__row--you .hero-search__stars { animation: hsStars var(--loop) linear infinite; }
+.hero-search__row--b, .hero-search__row--c { animation: hsDown var(--loop) cubic-bezier(.6, 0, .2, 1) infinite; }
+
+/* One row = 52px + 10px gap. "Your practice" starts two rows down. */
+@keyframes hsType { 0%, 4% { width: 0; } 20%, 100% { width: 7.4em; } }
+@keyframes hsCaret { 50% { border-right-color: transparent; } }
+@keyframes hsPinA { 0%, 20% { opacity: 0; translate: 0 -8px; } 26%, 100% { opacity: 1; translate: 0 0; } }
+@keyframes hsPinB { 0%, 23% { opacity: 0; translate: 0 -8px; } 29%, 100% { opacity: 1; translate: 0 0; } }
+@keyframes hsPinYou { 0%, 28% { opacity: 0; scale: .2; } 34%, 100% { opacity: 1; scale: 1; } }
+@keyframes hsYou {
+  0%, 38% { transform: translateY(124px); border-color: var(--color-border); box-shadow: none; }
+  54%, 94% { transform: none; border-color: var(--color-accent); box-shadow: 0 0 0 1px rgba(var(--color-accent-rgb), .25), 0 10px 30px -10px rgba(var(--color-accent-rgb), .55); }
+  100% { transform: translateY(124px); border-color: var(--color-border); box-shadow: none; }
+}
+@keyframes hsDown { 0%, 38% { transform: translateY(-62px); } 54%, 94% { transform: none; } 100% { transform: translateY(-62px); } }
+@keyframes hsStars { 0%, 54% { color: var(--color-text-dim); } 60%, 94% { color: var(--color-star); } 100% { color: var(--color-text-dim); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-search *, .hero-search__query { animation: none !important; }
+  .hero-search__query { border-right-color: transparent; }
+  .hero-search__row--you { border-color: var(--color-accent); }
+  .hero-search__row--you .hero-search__stars { color: var(--color-star); }
+}
+@media (max-width: 1199px) {
+  .hero__inner--split { gap: 40px; }
+}
+@media (max-width: 809px) {
+  .hero--split { padding: calc(var(--header-h) + 64px) 0 64px; }
+  .hero__inner--split { grid-template-columns: 1fr; gap: 40px; }
+  .hero__inner--split .hero__title { font-size: clamp(30px, 9.2vw, 42px); }
+  .hero-search { padding: 14px; }
+  .hero-search__map { height: 140px; }
+}
+
+/* ==========================================================================
+   Who we work with: a dark banner under the hero. Label on the left, the
+   practice types scroll past on the right (pauses on hover).
+   ========================================================================== */
+html[data-theme="light"] .who-band { background: #120a1e; border-block: 1px solid rgba(255, 255, 255, .06); }
+.who-band__inner { display: flex; align-items: center; gap: 40px; padding-block: 22px; }
+.who-band__label {
+  display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; margin: 0;
+  font-family: var(--font-sans); font-size: 16px; font-weight: 600; letter-spacing: 0; line-height: 1.4;
+  color: var(--color-text);
+}
+.who-band__marquee { --gap: 14px; --duration: 48s; flex: 1; min-width: 0; }
+.who-tag {
+  display: inline-flex; align-items: center; gap: 12px; padding-right: 18px; white-space: nowrap;
+  font-size: 16px; color: var(--color-text-muted);
+}
+.who-tag__icon {
+  display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px;
+  background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06);
+}
+.who-tag__icon svg { width: 17px; height: 17px; fill: none; stroke: var(--color-accent-text); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 809px) {
+  .who-band__inner { flex-direction: column; align-items: flex-start; gap: 14px; padding-block: 20px; }
+  .who-band__marquee { width: 100%; flex: none; }
+}
