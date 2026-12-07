@@ -90,12 +90,16 @@
 }
 .site-header__logo { display: block; line-height: 0; }
 .site-header__logo img { width: 150px; height: auto; }
+/* Two wordmarks: white on dark pages, dark ink on pages with <html data-theme="light">. */
+.site-header__logo .logo-ink { display: none; }
+html[data-theme="light"] .site-header__logo .logo-white { display: none; }
+html[data-theme="light"] .site-header__logo .logo-ink { display: block; }
 .site-nav { display: flex; align-items: center; gap: 40px; }
 .site-nav a { font-size: 16px; font-weight: 400; color: var(--color-text); transition: color .2s; }
 .site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--color-text-muted); }
 .site-header__toggle { display: none; width: 40px; height: 40px; position: relative; }
 .site-header__toggle span {
-  position: absolute; left: 10px; height: 2px; background: #fff; border-radius: 2px;
+  position: absolute; left: 10px; height: 2px; background: var(--color-text); border-radius: 2px;
   transition: transform .25s ease, top .25s ease, width .25s ease;
 }
 .site-header__toggle span:nth-child(1) { top: 15px; width: 20px; }

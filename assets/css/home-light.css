@@ -1,0 +1,431 @@
+/* ==========================================================================
+   Homepage light theme ("gradient bands").
+   Loaded only by index.html, and every rule is scoped to
+   html[data-theme="light"], so the other pages keep the dark look.
+
+   Section rhythm: light hero with a network grid, then light sections that
+   alternate off-white (.section) and white (.band-white). Two sections are
+   indigo-to-magenta gradient bands (.band-grad); the closing card and the
+   footer stay dark.
+
+   The dark sections re-declare the dark tokens, so everything inside them
+   (the journey phone, the case-study browsers) looks as it did before.
+   ========================================================================== */
+
+/* ---------- Light tokens ---------- */
+html[data-theme="light"] {
+  color-scheme: light;
+  --color-bg: #f5f5f7;
+  --color-surface: #ffffff;
+  --color-surface-2: #ebebef;
+  --color-surface-3: #dcdce2;
+  --color-surface-sunk: #f0f0f3;
+  --color-border: rgba(10, 10, 20, 0.10);
+  --color-text: #0b0b10;
+  --color-text-muted: #5c5c66;     /* 6.1:1 on #f5f5f7 */
+  --color-text-dim: #6e6e78;       /* 4.6:1 on #f5f5f7 */
+  --color-accent-text: #b800b8;    /* magenta you read: 5.2:1 on #f5f5f7 */
+  --color-star: #b87d00;
+  --color-star-dim: #d8cba6;
+  --color-live: #1a7f37;
+  --shadow-inset: 0 1px 2px 0 rgba(10, 10, 20, 0.05), inset 0 0 0 1px rgba(10, 10, 20, 0.07);
+  --edge: rgba(10, 10, 20, 0.08);
+
+  /* Mock UI (the little screens inside cards) */
+  --mock-panel: radial-gradient(120% 90% at 50% 0%, #ffffff, #efeff3);
+  --mock-bg: #ffffff;
+  --mock-bar: #f3f3f6;
+  --mock-dot: #d4d4da;
+  --mock-url-bg: #ebebef;
+  --mock-line: #e4e4ea;
+  --mock-chip: #f3f3f6;
+  --mock-row: rgba(255, 255, 255, 0.94);
+  --mock-pin: #b4b4bc;
+  --mock-grid: rgba(10, 10, 20, 0.06);
+  --mock-shadow: 0 18px 36px -22px rgba(10, 10, 20, 0.35);
+  --track: #dcdce2;
+}
+
+/* ---------- Dark tokens for the dark sections ---------- */
+html[data-theme="light"] .band-grad,
+html[data-theme="light"] .closer,
+html[data-theme="light"] site-footer {
+  color-scheme: dark;
+  --color-bg: #000000;
+  --color-surface: #0f0f0f;
+  --color-surface-2: #1f1f1f;
+  --color-surface-3: #2a2a2a;
+  --color-surface-sunk: #161616;
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-text: #ffffff;
+  --color-text-muted: #969696;
+  --color-text-dim: #545454;
+  --color-accent-text: #ff00ff;
+  --color-star: #ffcc4a;
+  --color-star-dim: #6b5a2a;
+  --color-live: #34c759;
+  --shadow-inset: inset 0 1px 20px 0 rgba(255, 255, 255, 0.07);
+  --edge: rgba(255, 255, 255, 0.06);
+  --mock-panel: radial-gradient(120% 90% at 50% 0%, #161616, #080808);
+  --mock-bg: #070707;
+  --mock-bar: #121212;
+  --mock-dot: #2e2e2e;
+  --mock-url-bg: #0a0a0a;
+  --mock-line: #1e1e1e;
+  --mock-chip: #161616;
+  --mock-row: rgba(18, 18, 18, 0.92);
+  --mock-pin: #444444;
+  --mock-grid: rgba(255, 255, 255, 0.05);
+  --mock-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.8);
+  --track: #1f1f1f;
+  color: var(--color-text);
+}
+
+/* ---------- Section backgrounds ---------- */
+html[data-theme="light"] body { background: var(--color-bg); }
+html[data-theme="light"] .band-white {
+  background: #ffffff;
+  --color-surface: #f5f5f7;        /* cards sit a step down from the white band */
+  --mock-panel: radial-gradient(120% 90% at 50% 0%, #ffffff, #ebebef);
+}
+
+/* Gradient bands: indigo into magenta. White text throughout; the grey and
+   neon tokens are swapped for tints that read on purple. */
+html[data-theme="light"] .band-grad {
+  background: linear-gradient(135deg, #1e0b3a 0%, #4b1478 48%, #8a0f8f 100%);
+  --color-text-muted: rgba(255, 255, 255, 0.82);
+  --color-text-dim: rgba(255, 255, 255, 0.66);
+  --color-accent-text: #ffb8ff;
+  --color-surface: rgba(14, 4, 28, 0.38);
+  --color-surface-2: rgba(255, 255, 255, 0.10);
+  --color-surface-3: rgba(255, 255, 255, 0.18);
+  --color-border: rgba(255, 255, 255, 0.16);
+  --shadow-inset: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  --edge: rgba(255, 255, 255, 0.14);
+}
+html[data-theme="light"] .band-grad .grad-text {
+  background: linear-gradient(100deg, #ffe3ff 0%, #ffb0ff 100%);
+  -webkit-background-clip: text; background-clip: text;
+}
+
+/* ---------- Hero: light, with a network grid ---------- */
+@property --hx { syntax: "<percentage>"; inherits: false; initial-value: 82%; }
+@property --hy { syntax: "<percentage>"; inherits: false; initial-value: 20%; }
+html[data-theme="light"] .hero {
+  /* --hx/--hy follow the cursor (main.js: initHeroGlow) and ease back on leave */
+  transition: --hx .9s cubic-bezier(.2, .7, .2, 1), --hy .9s cubic-bezier(.2, .7, .2, 1);
+  background:
+    radial-gradient(55% 60% at var(--hx) var(--hy), rgba(238, 130, 238, 0.30), rgba(238, 130, 238, 0) 70%),
+    radial-gradient(45% 55% at 8% 90%, rgba(255, 0, 255, 0.10), rgba(255, 0, 255, 0) 70%),
+    linear-gradient(180deg, #fbeefb 0%, #f5f5f7 55%, #ffffff 100%);
+}
+html[data-theme="light"] .hero__bg {
+  opacity: 1;
+  background:
+    radial-gradient(circle, rgba(184, 0, 184, 0.40) 1.4px, transparent 2px) -1px -1px / 96px 96px,
+    linear-gradient(rgba(10, 10, 20, 0.06) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(90deg, rgba(10, 10, 20, 0.06) 1px, transparent 1px) 0 0 / 48px 48px;
+  mask-image: radial-gradient(ellipse 70% 65% at 50% 40%, #000 0%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 65% at 50% 40%, #000 0%, transparent 78%);
+}
+
+/* ---------- Header: white bar ---------- */
+html[data-theme="light"] .site-header__bar {
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 8px 30px -18px rgba(10, 10, 20, 0.35), inset 0 0 0 1px rgba(10, 10, 20, 0.07);
+}
+
+/* ---------- Shared pieces ---------- */
+html[data-theme="light"] :focus-visible { outline-color: var(--color-accent-text); }
+html[data-theme="light"] .btn { color: var(--color-text); }
+html[data-theme="light"] .btn--primary { color: var(--color-on-accent); }
+html[data-theme="light"] .btn--secondary:hover { background: var(--color-surface-3); }
+html[data-theme="light"] .btn--outline {
+  color: var(--color-text);
+  background: linear-gradient(var(--color-surface-2), var(--color-surface-2)) padding-box, var(--gradient-accent) border-box;
+}
+html[data-theme="light"] .btn--outline:hover {
+  background: linear-gradient(var(--color-surface-3), var(--color-surface-3)) padding-box, var(--gradient-accent) border-box;
+}
+html[data-theme="light"] .link-arrow { color: var(--color-text); }
+html[data-theme="light"] .link-arrow span { color: var(--color-accent-text); }
+html[data-theme="light"] .stars.dim { color: var(--color-star-dim); }
+html[data-theme="light"] .chip { color: var(--color-text); }
+html[data-theme="light"] .spot::after {
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, -20%), rgba(var(--color-accent-rgb), .7), var(--edge) 60%);
+}
+html[data-theme="light"] .pill { border-color: var(--edge); color: var(--color-text); }
+
+/* ---------- Mock UI ---------- */
+html[data-theme="light"] .mock-browser { background: var(--mock-bg); border-color: var(--color-border); box-shadow: var(--mock-shadow); }
+html[data-theme="light"] .mock-browser__bar { background: var(--mock-bar); border-bottom-color: var(--edge); }
+html[data-theme="light"] .mock-browser__bar i { background: var(--mock-dot); }
+html[data-theme="light"] .mock-browser__bar span { background: var(--mock-url-bg); color: var(--color-text-dim); }
+html[data-theme="light"] .mock-kicker { color: var(--color-text-dim); }
+html[data-theme="light"] .mock-h { color: var(--color-text); }
+html[data-theme="light"] .mock-line { background: var(--mock-line); }
+html[data-theme="light"] .mock-chips span { background: var(--mock-chip); color: var(--color-text-muted); border-color: var(--edge); }
+html[data-theme="light"] .mock-cursor { fill: var(--color-text); stroke: var(--mock-bg); }
+html[data-theme="light"] .mock-map { background: var(--mock-bg); border-color: var(--color-border); }
+html[data-theme="light"] .mock-map__grid {
+  background-image:
+    linear-gradient(var(--mock-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--mock-grid) 1px, transparent 1px),
+    radial-gradient(circle at 70% 20%, rgba(var(--color-accent-rgb), .12), transparent 45%);
+}
+html[data-theme="light"] .mock-pin { background: var(--mock-pin); }
+html[data-theme="light"] .mock-pin--you { background: var(--color-accent); }
+
+/* ---------- 3. Pillars ---------- */
+html[data-theme="light"] .pillar__visual { background: var(--mock-panel); box-shadow: inset 0 0 0 1px var(--edge); }
+html[data-theme="light"] .pillar__num { color: var(--color-accent-text); }
+html[data-theme="light"] .pillar__lede { color: var(--color-text); }
+html[data-theme="light"] .mock-rank__row { background: var(--mock-row); border-color: var(--color-border); }
+html[data-theme="light"] .mock-rank__row b { color: var(--color-text-muted); }
+html[data-theme="light"] .mock-rank__row--you { border-color: rgba(var(--color-accent-rgb), .6); }
+html[data-theme="light"] .mock-rank__row--you b { color: var(--color-text); }
+html[data-theme="light"] .mock-sms__in { color: var(--color-text); background: var(--color-surface-2); }
+html[data-theme="light"] .mock-sms__in u { color: var(--color-accent-text); }
+html[data-theme="light"] .mock-sms__typing { background: var(--color-surface-3); }
+html[data-theme="light"] .mock-sms__typing i { background: var(--color-text-dim); }
+html[data-theme="light"] .mock-sms__review { color: var(--color-text); background: linear-gradient(var(--mock-bg), var(--mock-bg)) padding-box, var(--gradient-accent) border-box; }
+html[data-theme="light"] .mock-sms__stars i { color: var(--mock-pin); }
+
+/* ---------- 4. Journey (gradient band) ---------- */
+html[data-theme="light"] .journey__step:hover { background: rgba(255, 255, 255, 0.05); }
+html[data-theme="light"] .journey__n { color: rgba(255, 255, 255, 0.78); border-color: rgba(255, 255, 255, 0.30); }
+html[data-theme="light"] .journey__step:not([aria-selected="true"]) .journey__text { color: rgba(255, 255, 255, 0.66); }
+html[data-theme="light"] .journey__text b { color: var(--color-text); }
+html[data-theme="light"] .journey__close { color: var(--color-text); }
+html[data-theme="light"] .phone { box-shadow: 0 0 0 1px rgba(255,255,255,.14), 0 40px 80px -30px rgba(10, 0, 30, .7), 0 30px 60px -20px #000; }
+
+/* ---------- 5. Toolkit ---------- */
+html[data-theme="light"] .tool-card__icon { background: var(--color-surface-sunk); border-color: var(--edge); }
+html[data-theme="light"] .band-white .tool-card__icon { background: #ffffff; }
+html[data-theme="light"] .tool-card__icon svg { stroke: var(--color-accent-text); }
+
+/* ---------- 6. When it's working: bento ----------
+   a a b     search (wide)   | reviews (tall)
+   c d b     already sold    | while you sleep
+   e e f     cost (wide)     | website           */
+.outcomes-head { margin-bottom: 50px; }
+.outcomes-head__title { display: grid; gap: 18px; justify-items: start; }
+.section-head--split .outcomes-head__title .eyebrow { justify-self: start; text-align: left; }
+.outcomes--bento {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-areas: "find find reviews" "sold sleep reviews" "cost cost site";
+}
+.o-find { grid-area: find; } .o-reviews { grid-area: reviews; } .o-sold { grid-area: sold; }
+.o-sleep { grid-area: sleep; } .o-cost-card { grid-area: cost; } .o-site-card { grid-area: site; }
+.outcome__text { display: grid; gap: 8px; margin-inline: 12px; }
+.outcomes--bento .outcome__visual { height: 200px; }
+/* Wide cards: picture left, words right. */
+.outcomes--bento .o-find,
+.outcomes--bento .o-cost-card { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; gap: 28px; padding: 18px 30px 18px 18px; }
+.outcomes--bento .o-find .outcome__visual,
+.outcomes--bento .o-cost-card .outcome__visual { height: 230px; margin: 0; padding: 22px 26px; }
+.outcomes--bento .o-find .outcome__text,
+.outcomes--bento .o-cost-card .outcome__text { margin: 0; }
+.outcomes--bento .o-find h4,
+.outcomes--bento .o-cost-card h4 { font-size: 24px; }
+/* Tall card: the review stack fills the height. */
+.outcomes--bento .o-reviews .outcome__visual { flex: 1; height: auto; min-height: 260px; align-content: center; }
+.outcomes--bento .o-reviews h4 { font-size: 22px; }
+@media (max-width: 1199px) {
+  .outcomes--bento { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "find find" "reviews sold" "reviews sleep" "cost cost" "site site"; }
+}
+@media (max-width: 809px) {
+  .outcomes--bento { grid-template-columns: 1fr; grid-template-areas: "find" "sold" "reviews" "sleep" "cost" "site"; }
+  .outcomes--bento .o-find,
+  .outcomes--bento .o-cost-card { grid-template-columns: 1fr; gap: 14px; padding: 18px 18px 30px; }
+  .outcomes--bento .o-find .outcome__text,
+  .outcomes--bento .o-cost-card .outcome__text { margin-inline: 12px; }
+  .outcomes--bento .o-find .outcome__visual,
+  .outcomes--bento .o-cost-card .outcome__visual { height: 200px; }
+  .outcomes--bento .o-reviews .outcome__visual { min-height: 0; height: 230px; }
+  .outcomes-head__title { justify-items: start; }
+}
+html[data-theme="light"] .outcome__visual { background: var(--mock-panel); box-shadow: inset 0 0 0 1px var(--edge); }
+html[data-theme="light"] .o-search { background: var(--mock-bg); border-color: var(--color-border); color: var(--color-text); box-shadow: var(--mock-shadow); }
+html[data-theme="light"] .s-search svg, html[data-theme="light"] .o-search svg { stroke: var(--color-text-dim); }
+html[data-theme="light"] .o-hit { background: var(--mock-bg); color: var(--color-text-muted); }
+html[data-theme="light"] .o-hit b { color: var(--color-text); }
+html[data-theme="light"] .o-path::before { background: var(--track); }
+html[data-theme="light"] .o-path span { background: var(--mock-bg); border-color: var(--color-border); color: var(--color-text-muted); }
+html[data-theme="light"] .o-path span.is-on { color: var(--color-on-accent); background: var(--gradient-accent); border-color: transparent; }
+html[data-theme="light"] .o-note { background: var(--mock-bg); border-color: var(--color-border); color: var(--color-text-muted); box-shadow: 0 6px 16px -12px rgba(10, 10, 20, .4); }
+html[data-theme="light"] .o-note b { color: var(--color-text); }
+html[data-theme="light"] .o-g { background: var(--mock-bg); color: #1a1a1a; box-shadow: inset 0 0 0 1px var(--color-border); }
+html[data-theme="light"] .o-g--pink { background: var(--gradient-accent); color: var(--color-on-accent); box-shadow: none; }
+html[data-theme="light"] .o-lock__time { color: var(--color-text); }
+html[data-theme="light"] .o-lock__date { color: var(--color-text-dim); }
+html[data-theme="light"] .o-note--solo span:not(.o-g) { color: var(--color-text-muted); }
+html[data-theme="light"] .o-cost__label { color: var(--color-text-muted); }
+html[data-theme="light"] .o-cost__months { color: var(--color-text-dim); }
+html[data-theme="light"] .o-site { background: var(--mock-bg); border-color: var(--color-border); box-shadow: var(--mock-shadow); }
+
+/* ---------- 7. Proof (gradient band) ---------- */
+html[data-theme="light"] .proof-card__meta { color: var(--color-accent-text); }
+html[data-theme="light"] .proof-card__brand small { color: #9a9a9a; }
+html[data-theme="light"] .band-grad .btn--secondary { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22); }
+
+/* ---------- 8. Versus ---------- */
+html[data-theme="light"] .versus__switch { background: var(--color-surface-2); border-color: var(--edge); }
+html[data-theme="light"] .versus__switch button { color: var(--color-text-muted); }
+html[data-theme="light"] .versus__switch button[aria-pressed="true"] { color: var(--color-on-accent); }
+html[data-theme="light"] .versus[data-show="diy"] .versus__thumb { background: var(--color-text); }
+html[data-theme="light"] .versus[data-show="diy"] .versus__switch button[aria-pressed="true"] { color: #ffffff; }
+html[data-theme="light"] .versus__rows li { border-top-color: var(--edge); }
+html[data-theme="light"] .versus__k,
+html[data-theme="light"] .versus__us,
+html[data-theme="light"] .versus__foot b { color: var(--color-text); }
+html[data-theme="light"] .versus__diy { color: var(--color-text-muted); }
+html[data-theme="light"] .versus__diy::before { border-color: var(--color-text-dim); }
+html[data-theme="light"] .versus__foot { border-top-color: var(--edge); }
+
+/* ---------- 9. Process ---------- */
+html[data-theme="light"] .process::before { background: var(--track); }
+html[data-theme="light"] .process__dot { background: var(--color-surface); border-color: var(--track); color: var(--color-text-muted); }
+html[data-theme="light"] .process__step.is-reached .process__dot { color: var(--color-on-accent); border-color: transparent; }
+
+/* ---------- 10. Note + promises ---------- */
+html[data-theme="light"] .note::before { opacity: .45; }
+html[data-theme="light"] .founder__photo { color: var(--color-text); background: linear-gradient(#ffffff, #ffffff) padding-box, var(--gradient-accent) border-box; }
+html[data-theme="light"] .founder b,
+html[data-theme="light"] .note__sign { color: var(--color-text); }
+html[data-theme="light"] .promise__n { color: var(--color-accent-text); }
+
+/* ---------- 11. Self-check ---------- */
+html[data-theme="light"] .check__list li { border-top-color: var(--edge); }
+html[data-theme="light"] .check__list li::before { color: var(--color-text-dim); }
+html[data-theme="light"] .check__list p { color: var(--color-text); }
+html[data-theme="light"] .yn { background: var(--color-surface-2); border-color: var(--edge); }
+html[data-theme="light"] .yn button { color: var(--color-text-muted); }
+html[data-theme="light"] .yn button:hover { color: var(--color-text); }
+html[data-theme="light"] .yn button[aria-pressed="true"][data-v="1"] { color: var(--color-on-accent); }
+html[data-theme="light"] .yn button[aria-pressed="true"][data-v="0"] { background: var(--color-text); color: #ffffff; }
+html[data-theme="light"] .check__score { background: var(--color-bg); border-color: var(--edge); }
+html[data-theme="light"] .ring__track { stroke: var(--track); }
+html[data-theme="light"] .ring__fill { filter: drop-shadow(0 0 6px rgba(255, 0, 255, .35)); }
+html[data-theme="light"] .ring__label b,
+html[data-theme="light"] .check__result { color: var(--color-text); }
+html[data-theme="light"] .ring__label span,
+html[data-theme="light"] .check__answered { color: var(--color-text-dim); }
+
+/* ---------- 12. FAQ ---------- */
+html[data-theme="light"] .faq__plus { border-color: var(--color-text-dim); }
+html[data-theme="light"] .faq__plus::before,
+html[data-theme="light"] .faq__plus::after { background: var(--color-text); }
+html[data-theme="light"] .faq__item[open] .faq__plus::before,
+html[data-theme="light"] .faq__item[open] .faq__plus::after { background: var(--color-on-accent); }
+
+/* ---------- 13. Closer (dark card on the light page) ---------- */
+html[data-theme="light"] .closer { background: #0f0f0f; }
+
+/* ==========================================================================
+   Hero, split: words on the left, an animated local search on the right.
+   The search loops every 9s: the query types in, the pins drop, and
+   "Your practice" climbs from third to first. Reduced motion shows the
+   finished state.
+   ========================================================================== */
+.hero--split { text-align: left; padding: calc(var(--header-h) + 96px) 0 110px; }
+.hero__inner--split {
+  max-width: calc(var(--container) + var(--gutter) * 2); justify-items: stretch; align-items: center;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 64px;
+}
+.hero__copy { display: grid; gap: 30px; justify-items: start; }
+.hero__inner--split .hero__title { width: auto; font-size: min(var(--fs-h1), 4.7vw); text-wrap: balance; }
+.hero__inner--split .hero__line { display: inline; white-space: normal; }
+.hero__inner--split .hero__lead { max-width: 560px; }
+.hero__inner--split .hero__cta { justify-content: flex-start; }
+
+.hero-search { --loop: 9s; padding: 20px; display: grid; gap: 14px; border-radius: 24px; box-shadow: 0 30px 60px -36px rgba(80, 0, 90, .35), var(--shadow-inset); }
+.hero-search__bar {
+  display: flex; align-items: center; gap: 10px; height: 50px; padding: 0 18px;
+  border-radius: 999px; background: var(--color-surface-2); border: 1px solid var(--color-border);
+  font-size: 15px; color: var(--color-text);
+}
+.hero-search__bar svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; flex-shrink: 0; }
+.hero-search__query {
+  display: inline-block; overflow: hidden; white-space: nowrap; width: 7.4em; /* the typed query's width */
+  border-right: 1.5px solid var(--color-accent-text); padding-right: 2px;
+  animation: hsType var(--loop) steps(18, end) infinite, hsCaret .8s step-end infinite;
+}
+.hero-search__map {
+  position: relative; height: 190px; border-radius: 16px; overflow: hidden;
+  background-color: var(--color-surface-sunk); border: 1px solid var(--color-border);
+  background-image: linear-gradient(var(--mock-grid) 1px, transparent 1px), linear-gradient(90deg, var(--mock-grid) 1px, transparent 1px);
+  background-size: 34px 34px;
+}
+.hero-search__pin { position: absolute; width: 13px; height: 13px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--mock-pin); }
+.hero-search__pin--a { left: 22%; top: 60%; animation: hsPinA var(--loop) ease-out infinite; }
+.hero-search__pin--b { left: 46%; top: 38%; animation: hsPinB var(--loop) ease-out infinite; }
+.hero-search__pin--you { left: 72%; top: 24%; width: 17px; height: 17px; background: var(--color-accent); box-shadow: 0 0 18px 4px rgba(var(--color-accent-rgb), .5); animation: hsPinYou var(--loop) cubic-bezier(.3, 1.6, .5, 1) infinite; }
+.hero-search__results { display: grid; gap: 10px; }
+.hero-search__row {
+  display: flex; justify-content: space-between; align-items: center; height: 52px; padding: 0 18px;
+  border-radius: 12px; background: var(--color-surface-2); border: 1px solid var(--color-border);
+  font-size: 15px; color: var(--color-text-muted);
+}
+.hero-search__row b { font-weight: 500; color: var(--color-text); }
+.hero-search__stars { letter-spacing: 2px; color: var(--color-text-dim); }
+.hero-search__row--you { position: relative; z-index: 1; background: var(--color-surface); animation: hsYou var(--loop) cubic-bezier(.6, 0, .2, 1) infinite; }
+.hero-search__row--you .hero-search__stars { animation: hsStars var(--loop) linear infinite; }
+.hero-search__row--b, .hero-search__row--c { animation: hsDown var(--loop) cubic-bezier(.6, 0, .2, 1) infinite; }
+
+/* One row = 52px + 10px gap. "Your practice" starts two rows down. */
+@keyframes hsType { 0%, 4% { width: 0; } 20%, 100% { width: 7.4em; } }
+@keyframes hsCaret { 50% { border-right-color: transparent; } }
+@keyframes hsPinA { 0%, 20% { opacity: 0; translate: 0 -8px; } 26%, 100% { opacity: 1; translate: 0 0; } }
+@keyframes hsPinB { 0%, 23% { opacity: 0; translate: 0 -8px; } 29%, 100% { opacity: 1; translate: 0 0; } }
+@keyframes hsPinYou { 0%, 28% { opacity: 0; scale: .2; } 34%, 100% { opacity: 1; scale: 1; } }
+@keyframes hsYou {
+  0%, 38% { transform: translateY(124px); border-color: var(--color-border); box-shadow: none; }
+  54%, 94% { transform: none; border-color: var(--color-accent); box-shadow: 0 0 0 1px rgba(var(--color-accent-rgb), .25), 0 10px 30px -10px rgba(var(--color-accent-rgb), .55); }
+  100% { transform: translateY(124px); border-color: var(--color-border); box-shadow: none; }
+}
+@keyframes hsDown { 0%, 38% { transform: translateY(-62px); } 54%, 94% { transform: none; } 100% { transform: translateY(-62px); } }
+@keyframes hsStars { 0%, 54% { color: var(--color-text-dim); } 60%, 94% { color: var(--color-star); } 100% { color: var(--color-text-dim); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-search *, .hero-search__query { animation: none !important; }
+  .hero-search__query { border-right-color: transparent; }
+  .hero-search__row--you { border-color: var(--color-accent); }
+  .hero-search__row--you .hero-search__stars { color: var(--color-star); }
+}
+@media (max-width: 1199px) {
+  .hero__inner--split { gap: 40px; }
+}
+@media (max-width: 809px) {
+  .hero--split { padding: calc(var(--header-h) + 64px) 0 64px; }
+  .hero__inner--split { grid-template-columns: 1fr; gap: 40px; }
+  .hero__inner--split .hero__title { font-size: clamp(30px, 9.2vw, 42px); }
+  .hero-search { padding: 14px; }
+  .hero-search__map { height: 140px; }
+}
+
+/* ==========================================================================
+   Who we work with: a light banner under the hero. Label on the left, the
+   practice types scroll past on the right (pauses on hover).
+   ========================================================================== */
+html[data-theme="light"] .who-band { background: #faf5fb; border-block: 1px solid rgba(184, 0, 184, .10); }
+.who-band__inner { display: flex; align-items: center; gap: 40px; padding-block: 22px; }
+.who-band__label {
+  display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; margin: 0;
+  font-family: var(--font-sans); font-size: 16px; font-weight: 600; letter-spacing: 0; line-height: 1.4;
+  color: var(--color-text);
+}
+.who-band__marquee { --gap: 14px; --duration: 48s; flex: 1; min-width: 0; }
+.who-tag {
+  display: inline-flex; align-items: center; gap: 12px; padding-right: 18px; white-space: nowrap;
+  font-size: 16px; color: var(--color-text-muted);
+}
+.who-tag__icon {
+  display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px;
+  background: #ffffff; box-shadow: 0 1px 2px rgba(10, 10, 20, .05), inset 0 0 0 1px rgba(10, 10, 20, .07);
+}
+.who-tag__icon svg { width: 17px; height: 17px; fill: none; stroke: var(--color-accent-text); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 809px) {
+  .who-band__inner { flex-direction: column; align-items: flex-start; gap: 14px; padding-block: 20px; }
+  .who-band__marquee { width: 100%; flex: none; }
+}
