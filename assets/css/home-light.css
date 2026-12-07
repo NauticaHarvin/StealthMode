@@ -47,6 +47,7 @@ html[data-theme="light"] {
 }
 
 /* ---------- Dark tokens for the dark sections ---------- */
+html[data-theme="dark"],
 html[data-theme="light"] .band-grad,
 html[data-theme="light"] .closer,
 html[data-theme="light"] site-footer {
@@ -79,6 +80,13 @@ html[data-theme="light"] site-footer {
   --mock-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.8);
   --track: #1f1f1f;
   color: var(--color-text);
+}
+
+/* Dark theme (from the theme switch): brighter lines and pins in the
+   little mock screens, like the hero's search map, so they read on black */
+html[data-theme="dark"] {
+  --mock-grid: rgba(255, 255, 255, 0.13);
+  --mock-pin: #5c5c5c;
 }
 
 /* ---------- Section backgrounds ---------- */
@@ -125,6 +133,27 @@ html[data-theme="light"] .hero__bg {
     radial-gradient(circle, rgba(184, 0, 184, 0.40) 1.4px, transparent 2px) -1px -1px / 96px 96px,
     linear-gradient(rgba(10, 10, 20, 0.06) 1px, transparent 1px) 0 0 / 48px 48px,
     linear-gradient(90deg, rgba(10, 10, 20, 0.06) 1px, transparent 1px) 0 0 / 48px 48px;
+  mask-image: radial-gradient(ellipse 70% 65% at 50% 40%, #000 0%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 65% at 50% 40%, #000 0%, transparent 78%);
+}
+
+/* Dark theme (from the theme switch): the same cursor-following pink glow
+   as the light hero, on black */
+html[data-theme="dark"] .hero {
+  transition: --hx .9s cubic-bezier(.2, .7, .2, 1), --hy .9s cubic-bezier(.2, .7, .2, 1);
+  background:
+    radial-gradient(55% 60% at var(--hx) var(--hy), rgba(238, 130, 238, 0.24), rgba(238, 130, 238, 0) 70%),
+    radial-gradient(45% 55% at 8% 90%, rgba(255, 0, 255, 0.10), rgba(255, 0, 255, 0) 70%),
+    #000000;
+}
+/* Dark theme (from the theme switch): the same network grid, in light
+   lines so it reads on black */
+html[data-theme="dark"] .hero__bg {
+  opacity: 1;
+  background:
+    radial-gradient(circle, rgba(255, 0, 255, 0.55) 1.4px, transparent 2px) -1px -1px / 96px 96px,
+    linear-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.12) 1px, transparent 1px) 0 0 / 48px 48px;
   mask-image: radial-gradient(ellipse 70% 65% at 50% 40%, #000 0%, transparent 78%);
   -webkit-mask-image: radial-gradient(ellipse 70% 65% at 50% 40%, #000 0%, transparent 78%);
 }

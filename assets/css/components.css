@@ -415,7 +415,7 @@ html[data-theme="light"] .site-header__logo .logo-ink { display: block; }
 @media (max-width: 809px) { .cta { padding: 70px 24px; } }
 
 /* ---------- Theme switch (homepage) ----------
-   Sits under the nav on the left, lined up with the logo. Fades away once
+   Sits in the far-left corner of the page. Fades away once
    the page scrolls (.is-hidden, set in main.js). Moon shows on the light
    theme, sun on the dark one. */
 .theme-switch {
@@ -424,6 +424,14 @@ html[data-theme="light"] .site-header__logo .logo-ink { display: block; }
   z-index: 49;
   pointer-events: none;
   transition: opacity .25s ease, transform .25s ease, visibility 0s linear 0s;
+}
+/* Far left of the page, outside the content column. On wide screens it
+   lines up with the middle of the nav bar; when there isn't room beside
+   the nav, it drops just below it. */
+.theme-switch .container { max-width: none; padding-inline: 20px; }
+@media (min-width: 1360px) {
+  .theme-switch { inset-block-start: calc(20px + (var(--header-h) - 40px) / 2); }
+  .theme-switch .container { padding-inline: 28px; }
 }
 .theme-switch.is-hidden {
   opacity: 0;
