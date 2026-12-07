@@ -3,6 +3,9 @@
  *
  * Shared footer. Update links / socials here once.
  */
+// Public contact address, shown in the footer
+const CONTACT_EMAIL = "hello@foregroundagency.com";
+
 const FOOTER_COLUMNS = [
   {
     title: "Company",
@@ -55,6 +58,7 @@ class SiteFooter extends HTMLElement {
               <img src="${root}assets/img/brand/foreground-wordmark.png" alt="Foreground" width="640" height="89">
             </a>
             <p class="site-footer__tagline">From overlooked to the foreground of local search.</p>
+            <a class="site-footer__email" href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>
             <p class="dim">© ${year} Foreground. All rights reserved.</p>
           </div>
           ${cols}
