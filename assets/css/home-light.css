@@ -48,7 +48,6 @@ html[data-theme="light"] {
 
 /* ---------- Dark tokens for the dark sections ---------- */
 html[data-theme="light"] .band-grad,
-html[data-theme="light"] .who-band,
 html[data-theme="light"] .closer,
 html[data-theme="light"] site-footer {
   color-scheme: dark;
@@ -110,9 +109,13 @@ html[data-theme="light"] .band-grad .grad-text {
 }
 
 /* ---------- Hero: light, with a network grid ---------- */
+@property --hx { syntax: "<percentage>"; inherits: false; initial-value: 82%; }
+@property --hy { syntax: "<percentage>"; inherits: false; initial-value: 20%; }
 html[data-theme="light"] .hero {
+  /* --hx/--hy follow the cursor (main.js: initHeroGlow) and ease back on leave */
+  transition: --hx .9s cubic-bezier(.2, .7, .2, 1), --hy .9s cubic-bezier(.2, .7, .2, 1);
   background:
-    radial-gradient(55% 60% at 82% 20%, rgba(238, 130, 238, 0.30), rgba(238, 130, 238, 0) 70%),
+    radial-gradient(55% 60% at var(--hx) var(--hy), rgba(238, 130, 238, 0.30), rgba(238, 130, 238, 0) 70%),
     radial-gradient(45% 55% at 8% 90%, rgba(255, 0, 255, 0.10), rgba(255, 0, 255, 0) 70%),
     linear-gradient(180deg, #fbeefb 0%, #f5f5f7 55%, #ffffff 100%);
 }
@@ -327,7 +330,7 @@ html[data-theme="light"] .closer { background: #0f0f0f; }
    ========================================================================== */
 .hero--split { text-align: left; padding: calc(var(--header-h) + 96px) 0 110px; }
 .hero__inner--split {
-  max-width: none; justify-items: stretch; align-items: center;
+  max-width: calc(var(--container) + var(--gutter) * 2); justify-items: stretch; align-items: center;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 64px;
 }
 .hero__copy { display: grid; gap: 30px; justify-items: start; }
@@ -402,10 +405,10 @@ html[data-theme="light"] .closer { background: #0f0f0f; }
 }
 
 /* ==========================================================================
-   Who we work with: a dark banner under the hero. Label on the left, the
+   Who we work with: a light banner under the hero. Label on the left, the
    practice types scroll past on the right (pauses on hover).
    ========================================================================== */
-html[data-theme="light"] .who-band { background: #120a1e; border-block: 1px solid rgba(255, 255, 255, .06); }
+html[data-theme="light"] .who-band { background: #faf5fb; border-block: 1px solid rgba(184, 0, 184, .10); }
 .who-band__inner { display: flex; align-items: center; gap: 40px; padding-block: 22px; }
 .who-band__label {
   display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; margin: 0;
@@ -419,7 +422,7 @@ html[data-theme="light"] .who-band { background: #120a1e; border-block: 1px soli
 }
 .who-tag__icon {
   display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px;
-  background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06);
+  background: #ffffff; box-shadow: 0 1px 2px rgba(10, 10, 20, .05), inset 0 0 0 1px rgba(10, 10, 20, .07);
 }
 .who-tag__icon svg { width: 17px; height: 17px; fill: none; stroke: var(--color-accent-text); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 @media (max-width: 809px) {

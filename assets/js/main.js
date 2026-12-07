@@ -232,6 +232,26 @@ function initSpotlight() {
 }
 
 /* ---------- "Before they book you": step tabs drive the phone, auto-advancing ---------- */
+/* ---------- Hero glow follows the cursor (light homepage) ---------- */
+function initHeroGlow() {
+  const hero = document.querySelector(".hero--split");
+  if (!hero || reduceMotion || !window.matchMedia("(hover: hover)").matches) return;
+  let frame = 0;
+  hero.addEventListener("pointermove", (e) => {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => {
+      const r = hero.getBoundingClientRect();
+      hero.style.setProperty("--hx", `${(((e.clientX - r.left) / r.width) * 100).toFixed(1)}%`);
+      hero.style.setProperty("--hy", `${(((e.clientY - r.top) / r.height) * 100).toFixed(1)}%`);
+    });
+  });
+  hero.addEventListener("pointerleave", () => {
+    cancelAnimationFrame(frame);
+    hero.style.removeProperty("--hx");
+    hero.style.removeProperty("--hy");
+  });
+}
+
 function initJourney() {
   document.querySelectorAll("[data-journey]").forEach((root) => {
     const tabs = [...root.querySelectorAll('[role="tab"]')];
@@ -356,6 +376,7 @@ initFaq();
 initForms();
 initPlay();
 initSpotlight();
+initHeroGlow();
 initJourney();
 initVersus();
 initProcess();
