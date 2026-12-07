@@ -419,6 +419,8 @@
 .site-footer__logo img:last-child { width: 150px; height: auto; }
 .site-footer__tagline { color: var(--color-text-muted); font-size: 15px; max-width: 30ch; }
 .site-footer__brand p { font-size: 14px; }
+.site-footer__email { color: var(--color-text-muted); font-size: 14px; width: fit-content; transition: color .2s; }
+.site-footer__email:hover { color: #fff; }
 .site-footer__col { display: grid; gap: 12px; }
 .site-footer__col h5 { font-size: 16px; margin-bottom: 6px; }
 .site-footer__col a { color: var(--color-text-muted); font-size: 14px; transition: color .2s; }
@@ -531,6 +533,8 @@
 .field input:focus, .field textarea:focus { outline: none; border-color: var(--color-accent); box-shadow: 0 0 0 3px rgba(var(--color-accent-rgb),.35); }
 .hp { position: absolute; left: -9999px; }
 .form__status { font-size: 15px; min-height: 1.5em; }
+.form-box__alt { font-size: 15px; color: var(--color-text-muted); text-align: center; }
+.form-box__alt a, .form__status a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
 .form__status[data-state="success"] { color: var(--color-live); }
 .form__status[data-state="error"] { color: #ff6b6b; }
 @media (max-width: 809px) { .form-box { padding: 28px; } }

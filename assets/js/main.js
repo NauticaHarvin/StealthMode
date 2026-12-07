@@ -157,6 +157,8 @@ function initFaq() {
  * Set data-endpoint on the <form> to any service that accepts a POST
  * (Formspree, Basin, Getform, your own API…). Until then it shows a notice.
  */
+const CONTACT_EMAIL = "hello@foregroundagency.com";
+
 function initForms() {
   document.querySelectorAll("form[data-contact]").forEach((form) => {
     const status = form.querySelector(".form__status");
@@ -170,8 +172,14 @@ function initForms() {
         status.dataset.state = state;
       };
 
+      // No form service connected yet: open the visitor's email app instead,
+      // pre-filled with what they typed, addressed to CONTACT_EMAIL.
       if (!endpoint) {
-        setStatus("Form isn't connected yet — add a data-endpoint to the form.", "error");
+        const data = new FormData(form);
+        const subject = `Website inquiry from ${data.get("name") || "a visitor"}`;
+        const body = `${data.get("message") || ""}\n\n${data.get("name") || ""}\n${data.get("email") || ""}`;
+        window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        setStatus("Opening your email app…", "success");
         return;
       }
 
@@ -188,7 +196,8 @@ function initForms() {
         form.reset();
         setStatus("Thanks! We'll get back to you shortly.", "success");
       } catch {
-        setStatus("Something went wrong. Please try again or email us.", "error");
+        status.innerHTML = `Something went wrong. Please try again or email us at <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.`;
+        status.dataset.state = "error";
       } finally {
         button.disabled = false;
       }
