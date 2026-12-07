@@ -425,6 +425,10 @@ html[data-theme="light"] .who-band { background: #faf5fb; border-block: 1px soli
   background: #ffffff; box-shadow: 0 1px 2px rgba(10, 10, 20, .05), inset 0 0 0 1px rgba(10, 10, 20, .07);
 }
 .who-tag__icon svg { width: 17px; height: 17px; fill: none; stroke: var(--color-accent-text); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+/* Dark theme (from the theme switch): dark tiles, pink icons */
+html[data-theme="dark"] .who-band { border-block: 1px solid var(--color-border); }
+html[data-theme="dark"] .who-tag__icon { background: var(--color-surface); box-shadow: var(--shadow-inset); }
+html[data-theme="dark"] .who-tag__icon svg { stroke: var(--color-accent-soft); }
 @media (max-width: 809px) {
   .who-band__inner { flex-direction: column; align-items: flex-start; gap: 14px; padding-block: 20px; }
   .who-band__marquee { width: 100%; flex: none; }

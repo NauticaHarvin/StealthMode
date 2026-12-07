@@ -205,6 +205,75 @@ function initForms() {
   });
 }
 
+/* ---------- Light / dark switch (homepage) ----------
+   Choices: "light", "dark" or "system" (follows the device setting and
+   updates live when it changes). Saved in localStorage as fg-theme; the
+   inline script in index.html's <head> applies it before first paint. */
+const THEME_KEY = "fg-theme";
+const THEME_COLOR = { light: "#f5f5f7", dark: "#000000" };
+
+function initThemeSwitch() {
+  const el = document.querySelector("[data-theme-switch]");
+  if (!el) return;
+  const html = document.documentElement;
+  const btn = el.querySelector(".theme-switch__btn");
+  const menu = el.querySelector(".theme-switch__menu");
+  const options = [...menu.querySelectorAll("[data-value]")];
+  const deviceDark = window.matchMedia("(prefers-color-scheme: dark)");
+  const meta = document.querySelector('meta[name="theme-color"]');
+
+  const saved = () => {
+    try { return localStorage.getItem(THEME_KEY) || "light"; } catch { return "light"; }
+  };
+
+  const apply = (pref) => {
+    const theme = pref === "dark" || (pref === "system" && deviceDark.matches) ? "dark" : "light";
+    html.dataset.theme = theme;
+    html.dataset.themePref = pref;
+    meta?.setAttribute("content", THEME_COLOR[theme]);
+    options.forEach((o) => o.setAttribute("aria-checked", String(o.dataset.value === pref)));
+    const label = pref === "system" ? "matching your device" : pref;
+    btn.setAttribute("aria-label", `Color theme (${label})`);
+  };
+
+  const open = (show) => {
+    menu.hidden = !show;
+    btn.setAttribute("aria-expanded", String(show));
+  };
+
+  apply(saved());
+
+  btn.addEventListener("click", () => open(menu.hidden));
+  options.forEach((o) =>
+    o.addEventListener("click", () => {
+      try { localStorage.setItem(THEME_KEY, o.dataset.value); } catch {}
+      apply(o.dataset.value);
+      open(false);
+      btn.focus();
+    })
+  );
+  document.addEventListener("click", (e) => { if (!el.contains(e.target)) open(false); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !menu.hidden) { open(false); btn.focus(); }
+  });
+
+  // Follow the device live while "Match my device" is chosen
+  deviceDark.addEventListener("change", () => { if (saved() === "system") apply("system"); });
+
+  // Hide once the page scrolls a little; bring it back at the top
+  let ticking = false;
+  const onScroll = () => {
+    const hidden = window.scrollY > 40;
+    el.classList.toggle("is-hidden", hidden);
+    if (hidden) open(false);
+    ticking = false;
+  };
+  window.addEventListener("scroll", () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+  }, { passive: true });
+  onScroll();
+}
+
 /* ---------- Homepage: play card animations once they scroll into view ---------- */
 function initPlay() {
   const els = document.querySelectorAll("[data-play]");
@@ -368,6 +437,7 @@ function initCheck() {
   });
 }
 
+initThemeSwitch();
 initMarquees();
 initReveal();
 initWordReveal();
