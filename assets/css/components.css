@@ -473,6 +473,28 @@ html[data-theme="dark"] .theme-switch__sun { display: block; }
   .theme-switch, .theme-switch.is-hidden, .theme-switch__btn { transition: none; transform: none; }
 }
 
+/* ---------- Founders note ("Why we started Foreground", About page) ---------- */
+.note { display: grid; grid-template-columns: 300px 1fr; gap: 60px; padding: 56px; position: relative; overflow: hidden; }
+.note::before { content: ""; position: absolute; inset: 0; background: var(--glow-accent); opacity: .6; pointer-events: none; }
+.note > * { position: relative; }
+.note__people { display: grid; gap: 22px; align-content: start; }
+.founder { margin: 0; display: flex; align-items: center; gap: 16px; }
+.founder__photo { width: 76px; height: 76px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center; font-family: var(--font-display); font-size: 28px; color: #fff; background: linear-gradient(#111, #111) padding-box, var(--gradient-accent) border-box; border: 2px solid transparent; }
+.founder figcaption { display: grid; gap: 2px; }
+.founder b { font-family: var(--font-display); font-weight: 500; color: #fff; font-size: 17px; }
+.founder figcaption span { font-size: 13.5px; color: var(--color-text-muted); line-height: 1.4; }
+.note__body { display: grid; gap: 18px; }
+.note__title { font-size: var(--fs-h3); }
+.note__sign { font-family: var(--font-display); font-size: 22px; color: #fff; }
+@media (max-width: 1199px) {
+  .note { grid-template-columns: 1fr; gap: 30px; padding: 44px; }
+  .note__people { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 809px) {
+  .note { padding: 28px; }
+  .note__people { grid-template-columns: 1fr; }
+}
+
 /* ---------- Footer ---------- */
 .site-footer { margin-top: var(--section-y); padding: 70px 0 50px; background: #080808; border-top: 1px solid var(--color-border); }
 .site-footer__grid { display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 40px; align-items: start; }
