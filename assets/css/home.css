@@ -321,6 +321,9 @@
 .proof-card:hover .mock-browser { transform: translateY(0); }
 .proof-card__brand { height: 190px; place-content: center; justify-items: center; text-align: center; font-family: var(--font-display); font-size: 34px; color: #fff; letter-spacing: -.02em; }
 .proof-card__brand small { display: block; font-family: var(--font-sans); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: #888; }
+/* Real homepage screenshots inside the browser frame: 2:1, pinned to the top
+   so the nav and hero always show. Source images are 1200x600. */
+.proof-card__site { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; object-position: top center; }
 .proof-card__body { padding: 26px 18px 14px; display: grid; gap: 10px; }
 .proof-card__meta { font-size: 13px; color: var(--color-accent-soft); }
 
