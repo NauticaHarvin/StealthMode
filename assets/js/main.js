@@ -207,8 +207,9 @@ function initForms() {
 
 /* ---------- Light / dark switch (homepage) ----------
    Choices: "light", "dark" or "system" (follows the device setting and
-   updates live when it changes). Saved in localStorage as fg-theme; the
-   inline script in index.html's <head> applies it before first paint. */
+   updates live when it changes). Saved in localStorage as fg-theme and
+   shared by every page; assets/js/theme-init.js applies it before first
+   paint. The switch itself is rendered by <site-header>. */
 const THEME_KEY = "fg-theme";
 const THEME_COLOR = { light: "#f5f5f7", dark: "#000000" };
 
@@ -223,7 +224,9 @@ function initThemeSwitch() {
   const meta = document.querySelector('meta[name="theme-color"]');
 
   const saved = () => {
-    try { return localStorage.getItem(THEME_KEY) || "light"; } catch { return "light"; }
+    // No saved choice: use this page's own default (set by theme-init.js)
+    const fallback = html.dataset.themeDefault || "light";
+    try { return localStorage.getItem(THEME_KEY) || fallback; } catch { return fallback; }
   };
 
   const apply = (pref) => {

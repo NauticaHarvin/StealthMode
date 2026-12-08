@@ -1,7 +1,9 @@
 /* ==========================================================================
-   Homepage light theme ("gradient bands").
-   Loaded only by index.html, and every rule is scoped to
-   html[data-theme="light"], so the other pages keep the dark look.
+   Light theme ("gradient bands").
+   Loaded by every page; every rule is scoped to html[data-theme="light"]
+   (or "dark" for the switch's dark fixes), so nothing changes until a theme
+   is set. The homepage defaults to light, the other pages to dark; the
+   switch in the header lets visitors pick (assets/js/theme-init.js).
 
    Section rhythm: light hero with a network grid, then light sections that
    alternate off-white (.section) and white (.band-white). Two sections are
@@ -457,4 +459,18 @@ html[data-theme="dark"] .who-tag__icon svg { stroke: var(--color-accent-soft); }
 @media (max-width: 809px) {
   .who-band__inner { flex-direction: column; align-items: flex-start; gap: 14px; padding-block: 20px; }
   .who-band__marquee { width: 100%; flex: none; }
+}
+
+/* ==========================================================================
+   Inner pages (About, Services, Case studies, Contact, Legal) in light mode.
+   The page banner was a photo under a black fade with white-to-grey title
+   text; in light mode it becomes a soft pink-to-off-white fade with dark text.
+   ========================================================================== */
+html[data-theme="light"] .page-hero__bg img { opacity: .14; }
+html[data-theme="light"] .page-hero__bg::after {
+  background: linear-gradient(to bottom, rgba(251, 238, 251, .75), var(--color-bg) 95%);
+}
+html[data-theme="light"] .page-hero h1 {
+  background: linear-gradient(180deg, #0b0b10 30%, #5c5c66);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
 }
