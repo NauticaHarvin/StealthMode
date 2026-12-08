@@ -6,6 +6,7 @@
 import "./components/site-header.js";
 import "./components/site-footer.js";
 import "./components/cta-section.js";
+import { initBooking } from "./booking.js";
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -151,6 +152,39 @@ function initFaq() {
       })
     );
   });
+}
+
+/* ---------- Services page (stages): pinned rail ----------
+   Highlights the stage you're reading and fills its progress bar as you
+   scroll through it. Markup: [data-stages] with [data-stage-link] anchors
+   pointing at each stage section's id. */
+function initStages() {
+  const root = document.querySelector("[data-stages]");
+  if (!root) return;
+  const links = [...root.querySelectorAll("[data-stage-link]")];
+  const panels = links.map((l) => document.querySelector(l.getAttribute("href")));
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const line = window.innerHeight * 0.4;
+    let active = 0;
+    panels.forEach((panel, i) => {
+      if (!panel) return;
+      const r = panel.getBoundingClientRect();
+      if (r.top <= line) active = i;
+      const p = Math.min(1, Math.max(0, (line - r.top) / r.height));
+      links[i].style.setProperty("--p", p.toFixed(3));
+    });
+    links.forEach((l, i) => {
+      l.classList.toggle("is-active", i === active);
+      if (i === active) l.setAttribute("aria-current", "step");
+      else l.removeAttribute("aria-current");
+    });
+  };
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  update();
 }
 
 /* ---------- Contact form ----------
@@ -446,6 +480,8 @@ initReveal();
 initWordReveal();
 initTestimonials();
 initFaq();
+initStages();
+initBooking();
 initForms();
 initPlay();
 initSpotlight();
