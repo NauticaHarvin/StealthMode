@@ -6,6 +6,7 @@
 import "./components/site-header.js";
 import "./components/site-footer.js";
 import "./components/cta-section.js";
+import { initBooking } from "./booking.js";
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -480,6 +481,7 @@ initWordReveal();
 initTestimonials();
 initFaq();
 initStages();
+initBooking();
 initForms();
 initPlay();
 initSpotlight();
