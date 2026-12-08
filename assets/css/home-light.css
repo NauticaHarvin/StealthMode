@@ -317,11 +317,7 @@ html[data-theme="light"] .process::before { background: var(--track); }
 html[data-theme="light"] .process__dot { background: var(--color-surface); border-color: var(--track); color: var(--color-text-muted); }
 html[data-theme="light"] .process__step.is-reached .process__dot { color: var(--color-on-accent); border-color: transparent; }
 
-/* ---------- 10. Note + promises ---------- */
-html[data-theme="light"] .note::before { opacity: .45; }
-html[data-theme="light"] .founder__photo { color: var(--color-text); background: linear-gradient(#ffffff, #ffffff) padding-box, var(--gradient-accent) border-box; }
-html[data-theme="light"] .founder b,
-html[data-theme="light"] .note__sign { color: var(--color-text); }
+/* ---------- 10. Promises ---------- */
 html[data-theme="light"] .promise__n { color: var(--color-accent-text); }
 
 /* ---------- 11. Self-check ---------- */

@@ -1,586 +1,1409 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" data-root="./" data-theme="light">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- Theme: runs before the CSS loads so the page never flashes the wrong theme.
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Theme: runs before the CSS loads so the page never flashes the wrong theme.
        Saved choice ("light" | "dark" | "system") lives in localStorage under fg-theme;
        the switch in main.js (initThemeSwitch) reads and writes the same key. -->
-  <script>
-    (function () {
-      var pref = "light";
-      try { pref = localStorage.getItem("fg-theme") || "light"; } catch (e) {}
-      var dark = pref === "dark" || (pref === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
-      document.documentElement.dataset.theme = dark ? "dark" : "light";
-      document.documentElement.dataset.themePref = pref;
-    })();
-  </script>
-  <title>Foreground | Websites, Google ranking and reviews for local practices</title>
-  <meta name="description" content="We make local practices look as good online as their work is in person: websites, Google ranking, reviews and booking.">
-  <meta property="og:title" content="Foreground | Websites, Google ranking and reviews for local practices">
-  <meta property="og:description" content="We make local practices look as good online as their work is in person: websites, Google ranking, reviews and booking.">
-  <meta name="theme-color" content="#f5f5f7">
-  <link rel="icon" type="image/png" href="./assets/img/brand/favicon.png">
-  <link rel="apple-touch-icon" href="./assets/img/brand/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="./assets/css/tokens.css?v=20261206">
-  <link rel="stylesheet" href="./assets/css/base.css?v=20261206">
-  <link rel="stylesheet" href="./assets/css/components.css?v=20261207u">
-  <link rel="stylesheet" href="./assets/css/home.css?v=20261206">
-  <link rel="stylesheet" href="./assets/css/home-light.css?v=20261207v">
-  <script type="module" src="./assets/js/main.js?v=20261207t"></script>
-</head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <site-header active="home"></site-header>
+    <script>
+      (function () {
+        var pref = "light";
+        try {
+          pref = localStorage.getItem("fg-theme") || "light";
+        } catch (e) {}
+        var dark =
+          pref === "dark" ||
+          (pref === "system" &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+        document.documentElement.dataset.themePref = pref;
+      })();
+    </script>
+    <title>
+      Foreground | Websites, Google ranking and reviews for local practices
+    </title>
+    <meta
+      name="description"
+      content="We make local practices look as good online as their work is in person: websites, Google ranking, reviews and booking."
+    />
+    <meta
+      property="og:title"
+      content="Foreground | Websites, Google ranking and reviews for local practices"
+    />
+    <meta
+      property="og:description"
+      content="We make local practices look as good online as their work is in person: websites, Google ranking, reviews and booking."
+    />
+    <meta name="theme-color" content="#f5f5f7" />
+    <link rel="icon" type="image/png" href="./assets/img/brand/favicon.png" />
+    <link
+      rel="apple-touch-icon"
+      href="./assets/img/brand/apple-touch-icon.png"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="./assets/css/tokens.css?v=20261206" />
+    <link rel="stylesheet" href="./assets/css/base.css?v=20261206" />
+    <link rel="stylesheet" href="./assets/css/components.css?v=20261207u" />
+    <link rel="stylesheet" href="./assets/css/home.css?v=20261206" />
+    <link rel="stylesheet" href="./assets/css/home-light.css?v=20261207v" />
+    <script type="module" src="./assets/js/main.js?v=20261207t"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <site-header active="home"></site-header>
 
-  <!-- Light / dark switch: top left under the nav, hides once you scroll -->
-  <div class="theme-switch" data-theme-switch>
-    <div class="container">
-      <div class="theme-switch__wrap">
-        <button class="theme-switch__btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="theme-menu" aria-label="Color theme">
-          <svg class="theme-switch__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1Z"/></svg>
-          <svg class="theme-switch__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
-        </button>
-        <div class="theme-switch__menu surface" id="theme-menu" role="radiogroup" aria-label="Color theme" hidden>
-          <button type="button" role="radio" aria-checked="false" data-value="light">Light</button>
-          <button type="button" role="radio" aria-checked="false" data-value="dark">Dark</button>
-          <button type="button" role="radio" aria-checked="false" data-value="system">Match my device</button>
+    <!-- Light / dark switch: top left under the nav, hides once you scroll -->
+    <div class="theme-switch" data-theme-switch>
+      <div class="container">
+        <div class="theme-switch__wrap">
+          <button
+            class="theme-switch__btn"
+            type="button"
+            aria-haspopup="true"
+            aria-expanded="false"
+            aria-controls="theme-menu"
+            aria-label="Color theme"
+          >
+            <svg
+              class="theme-switch__moon"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path
+                d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1Z"
+              />
+            </svg>
+            <svg
+              class="theme-switch__sun"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4.2" />
+              <path
+                d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"
+              />
+            </svg>
+          </button>
+          <div
+            class="theme-switch__menu surface"
+            id="theme-menu"
+            role="radiogroup"
+            aria-label="Color theme"
+            hidden
+          >
+            <button
+              type="button"
+              role="radio"
+              aria-checked="false"
+              data-value="light"
+            >
+              Light
+            </button>
+            <button
+              type="button"
+              role="radio"
+              aria-checked="false"
+              data-value="dark"
+            >
+              Dark
+            </button>
+            <button
+              type="button"
+              role="radio"
+              aria-checked="false"
+              data-value="system"
+            >
+              Match my device
+            </button>
+          </div>
         </div>
       </div>
     </div>
-  </div>
 
-  <main id="main">
-
-    <!-- ============ Hero ============ -->
-    <section class="hero hero--split" aria-labelledby="hero-title">
-      <div class="hero__bg" aria-hidden="true"></div>
-      <div class="container hero__inner hero__inner--split">
-        <div class="hero__copy">
-        <span class="badge" data-reveal><span class="badge__dot"></span>Now booking new clients for January</span>
-        <h1 id="hero-title" class="hero__title" data-reveal><span class="hero__line">From overlooked<br class="hero__br"> to the</span> <span class="hero__line"><span class="hero__mark">foreground</span><br class="hero__br"> of local search.</span></h1>
-        <p class="lead hero__lead" data-reveal>You're great at what you do. We make sure the people searching nearby can see it, from the first search to the booked appointment.</p>
-        <div class="hero__cta" data-reveal>
-          <a class="btn btn--primary" href="https://calendar.app.google/RDgyBsDsH1JB3mun9" target="_blank" rel="noopener">Book a free call</a>
-          <a class="btn btn--outline" href="./case-studies/">See our work</a>
-        </div>
-        </div>
-
-        <!-- Animated local search: "Your practice" climbs to the top -->
-        <div class="hero-search surface" data-reveal role="img" aria-label="A local search for lip filler near me, with your practice rising to the top of the results">
-          <div class="hero-search__bar" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-            <span class="hero-search__query">lip filler near me</span>
+    <main id="main">
+      <!-- ============ Hero ============ -->
+      <section class="hero hero--split" aria-labelledby="hero-title">
+        <div class="hero__bg" aria-hidden="true"></div>
+        <div class="container hero__inner hero__inner--split">
+          <div class="hero__copy">
+            <span class="badge" data-reveal
+              ><span class="badge__dot"></span>Now booking new clients for
+              January</span
+            >
+            <h1 id="hero-title" class="hero__title" data-reveal>
+              <span class="hero__line"
+                >From overlooked<br class="hero__br" />
+                to the</span
+              >
+              <span class="hero__line"
+                ><span class="hero__mark">foreground</span
+                ><br class="hero__br" />
+                of local search.</span
+              >
+            </h1>
+            <p class="lead hero__lead" data-reveal>
+              You're great at what you do. We make sure the people searching
+              nearby can see it, from the first search to the booked
+              appointment.
+            </p>
+            <div class="hero__cta" data-reveal>
+              <a
+                class="btn btn--primary"
+                href="https://calendar.app.google/RDgyBsDsH1JB3mun9"
+                target="_blank"
+                rel="noopener"
+                >Book a free call</a
+              >
+              <a class="btn btn--outline" href="./case-studies/"
+                >See our work</a
+              >
+            </div>
           </div>
-          <div class="hero-search__map" aria-hidden="true">
-            <span class="hero-search__pin hero-search__pin--a"></span>
-            <span class="hero-search__pin hero-search__pin--b"></span>
-            <span class="hero-search__pin hero-search__pin--you"></span>
-          </div>
-          <div class="hero-search__results" aria-hidden="true">
-            <div class="hero-search__row hero-search__row--you"><b>Your practice</b><span class="hero-search__stars">★★★★★</span></div>
-            <div class="hero-search__row hero-search__row--b"><span>Northside Med Spa</span><span class="hero-search__stars">★★★★</span></div>
-            <div class="hero-search__row hero-search__row--c"><span>Lumen Aesthetics</span><span class="hero-search__stars">★★★★</span></div>
+
+          <!-- Animated local search: "Your practice" climbs to the top -->
+          <div
+            class="hero-search surface"
+            data-reveal
+            role="img"
+            aria-label="A local search for lip filler near me, with your practice rising to the top of the results"
+          >
+            <div class="hero-search__bar" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M20 20l-4-4" />
+              </svg>
+              <span class="hero-search__query">lip filler near me</span>
+            </div>
+            <div class="hero-search__map" aria-hidden="true">
+              <span class="hero-search__pin hero-search__pin--a"></span>
+              <span class="hero-search__pin hero-search__pin--b"></span>
+              <span class="hero-search__pin hero-search__pin--you"></span>
+            </div>
+            <div class="hero-search__results" aria-hidden="true">
+              <div class="hero-search__row hero-search__row--you">
+                <b>Your practice</b
+                ><span class="hero-search__stars">★★★★★</span>
+              </div>
+              <div class="hero-search__row hero-search__row--b">
+                <span>Northside Med Spa</span
+                ><span class="hero-search__stars">★★★★</span>
+              </div>
+              <div class="hero-search__row hero-search__row--c">
+                <span>Lumen Aesthetics</span
+                ><span class="hero-search__stars">★★★★</span>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ============ 2. Who we work with (scrolling banner) ============ -->
-    <section class="who-band" aria-labelledby="who-title">
-      <div class="container who-band__inner">
-        <h2 id="who-title" class="who-band__label"><span class="eyebrow__dot" aria-hidden="true"></span>Who we work with</h2>
-        <div class="marquee who-band__marquee" aria-label="Types of practices we work with">
-          <div class="marquee__track">
-          <span class="who-tag"><span class="who-tag__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span>Med spas</span>
-          <span class="who-tag"><span class="who-tag__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 2l4 4M15.5 4.5l4 4M17.5 6.5L8 16l-3.5.5.5-3.5 9.5-9.5M9.5 10.5l1.5 1.5M12 8l1.5 1.5M5 19l-3 3"/></svg></span>Injectors</span>
-          <span class="who-tag"><span class="who-tag__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></span>Aesthetic nurse practitioners</span>
-          <span class="who-tag"><span class="who-tag__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></span>Laser and skin clinics</span>
-          <span class="who-tag"><span class="who-tag__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M8.5 14.5c2 2 5 2 7 0"/></svg></span>Facial studios</span>
-          <span class="who-tag"><span class="who-tag__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3c4 5 6.5 8 6.5 11.5a6.5 6.5 0 0 1-13 0C5.5 11 8 8 12 3z"/></svg></span>Wellness and IV studios</span>
-          <span class="who-tag"><span class="who-tag__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 3c-2.5 4 2 6 0 9s-2.5 5 0 9M16 3c2.5 4-2 6 0 9s2.5 5 0 9"/></svg></span>Body contouring</span>
-          <span class="who-tag"><span class="who-tag__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>Solo providers</span>
-          <span class="who-tag"><span class="who-tag__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c1-3.5 3.5-5 7-5s6 1.5 7 5M16 4.5a3.5 3.5 0 0 1 0 7M18 15c2 .6 3.4 2.2 4 5"/></svg></span>Multi-provider practices</span>
+      <!-- ============ 2. Who we work with (scrolling banner) ============ -->
+      <section class="who-band" aria-labelledby="who-title">
+        <div class="container who-band__inner">
+          <h2 id="who-title" class="who-band__label">
+            <span class="eyebrow__dot" aria-hidden="true"></span>Who we work
+            with
+          </h2>
+          <div
+            class="marquee who-band__marquee"
+            aria-label="Types of practices we work with"
+          >
+            <div class="marquee__track">
+              <span class="who-tag"
+                ><span class="who-tag__icon" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24">
+                    <path
+                      d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"
+                    />
+                    <path
+                      d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"
+                    /></svg></span
+                >Med spas</span
+              >
+              <span class="who-tag"
+                ><span class="who-tag__icon" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24">
+                    <path
+                      d="M18 2l4 4M15.5 4.5l4 4M17.5 6.5L8 16l-3.5.5.5-3.5 9.5-9.5M9.5 10.5l1.5 1.5M12 8l1.5 1.5M5 19l-3 3"
+                    /></svg></span
+                >Injectors</span
+              >
+              <span class="who-tag"
+                ><span class="who-tag__icon" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 8v8M8 12h8" /></svg></span
+                >Aesthetic nurse practitioners</span
+              >
+              <span class="who-tag"
+                ><span class="who-tag__icon" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="3.5" />
+                    <path
+                      d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"
+                    /></svg></span
+                >Laser and skin clinics</span
+              >
+              <span class="who-tag"
+                ><span class="who-tag__icon" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9" />
+                    <path
+                      d="M9 10h.01M15 10h.01M8.5 14.5c2 2 5 2 7 0"
+                    /></svg></span
+                >Facial studios</span
+              >
+              <span class="who-tag"
+                ><span class="who-tag__icon" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24">
+                    <path
+                      d="M12 3c4 5 6.5 8 6.5 11.5a6.5 6.5 0 0 1-13 0C5.5 11 8 8 12 3z"
+                    /></svg></span
+                >Wellness and IV studios</span
+              >
+              <span class="who-tag"
+                ><span class="who-tag__icon" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24">
+                    <path
+                      d="M8 3c-2.5 4 2 6 0 9s-2.5 5 0 9M16 3c2.5 4-2 6 0 9s2.5 5 0 9"
+                    /></svg></span
+                >Body contouring</span
+              >
+              <span class="who-tag"
+                ><span class="who-tag__icon" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="8" r="4" />
+                    <path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" /></svg></span
+                >Solo providers</span
+              >
+              <span class="who-tag"
+                ><span class="who-tag__icon" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24">
+                    <circle cx="9" cy="8" r="3.5" />
+                    <path
+                      d="M2 20c1-3.5 3.5-5 7-5s6 1.5 7 5M16 4.5a3.5 3.5 0 0 1 0 7M18 15c2 .6 3.4 2.2 4 5"
+                    /></svg></span
+                >Multi-provider practices</span
+              >
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ============ 3. Three things decide who gets booked ============ -->
-    <section class="section" id="services" aria-labelledby="pillars-title">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow" data-reveal><span class="eyebrow__dot"></span>What we do</p>
-          <h2 id="pillars-title" data-words>Three things decide<br>who gets booked.</h2>
-          <p class="lead" data-reveal>When someone nearby searches for what you do, they pick from what they can see. These are the three things they see first.</p>
+      <!-- ============ 3. Three things decide who gets booked ============ -->
+      <section class="section" id="services" aria-labelledby="pillars-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow" data-reveal>
+              <span class="eyebrow__dot"></span>What we do
+            </p>
+            <h2 id="pillars-title" data-words>
+              Three things decide<br />who gets booked.
+            </h2>
+            <p class="lead" data-reveal>
+              When someone nearby searches for what you do, they pick from what
+              they can see. These are the three things they see first.
+            </p>
+          </div>
+
+          <div class="pillars">
+            <!-- 01 Websites -->
+            <article class="pillar surface spot" data-reveal data-play>
+              <div class="pillar__visual" aria-hidden="true">
+                <div class="mock-browser">
+                  <div class="mock-browser__bar">
+                    <i></i><i></i><i></i
+                    ><span>yourpractice.com/lip-filler</span>
+                  </div>
+                  <div class="mock-browser__body">
+                    <span class="mock-kicker">Treatments / Injectables</span>
+                    <span class="mock-h">Lip filler in Your Town</span>
+                    <span class="mock-line"></span>
+                    <span class="mock-line mock-line--short"></span>
+                    <div class="mock-chips">
+                      <span>What to expect</span><span>Aftercare</span
+                      ><span>FAQ</span>
+                    </div>
+                    <span class="mock-book">Book now</span>
+                    <svg class="mock-cursor" viewBox="0 0 24 24">
+                      <path d="M5 3l14 8-6 1.5L10 19z" />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+              <span class="pillar__num">01</span>
+              <h3 class="pillar__title">Websites</h3>
+              <p class="pillar__lede">
+                A site that turns searches into bookings.
+              </p>
+              <p>
+                A page for every treatment and every area you serve, written the
+                way people actually search, with one clear way to book on every
+                page.
+              </p>
+              <a class="link-arrow" href="./services/web-design/"
+                >How we build websites <span aria-hidden="true">→</span></a
+              >
+            </article>
+
+            <!-- 02 Google ranking -->
+            <article class="pillar surface spot" data-reveal data-play>
+              <div class="pillar__visual" aria-hidden="true">
+                <div class="mock-map">
+                  <div class="mock-map__grid"></div>
+                  <span class="mock-pin mock-pin--a"></span>
+                  <span class="mock-pin mock-pin--b"></span>
+                  <span class="mock-pin mock-pin--you"></span>
+                  <div class="mock-rank">
+                    <div class="mock-rank__row mock-rank__row--you">
+                      <b>Your practice</b><span class="stars">★★★★★</span>
+                    </div>
+                    <div class="mock-rank__row">
+                      <b>Northside Med Spa</b
+                      ><span class="stars dim">★★★★</span>
+                    </div>
+                    <div class="mock-rank__row">
+                      <b>Lumen Aesthetics</b><span class="stars dim">★★★★</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <span class="pillar__num">02</span>
+              <h3 class="pillar__title">Google ranking</h3>
+              <p class="pillar__lede">
+                Show up across your whole area, not just your block.
+              </p>
+              <p>
+                We tune your Google Business Profile, fix what Google can't read
+                on your site, and set you up to be described accurately in AI
+                answers like ChatGPT and Google's AI Overviews.
+              </p>
+              <a class="link-arrow" href="./services/"
+                >How we get you found <span aria-hidden="true">→</span></a
+              >
+            </article>
+
+            <!-- 03 Reviews -->
+            <article class="pillar surface spot" data-reveal data-play>
+              <div class="pillar__visual" aria-hidden="true">
+                <div class="mock-sms">
+                  <p class="mock-sms__in">
+                    Thanks for coming in today! How did we do? Leave a quick
+                    review here: <u>g.page/review</u>
+                  </p>
+                  <p class="mock-sms__typing"><i></i><i></i><i></i></p>
+                  <div class="mock-sms__review">
+                    <span class="mock-sms__stars"
+                      ><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></span
+                    >
+                    <span>New Google review posted</span>
+                  </div>
+                </div>
+              </div>
+              <span class="pillar__num">03</span>
+              <h3 class="pillar__title">Google reviews</h3>
+              <p class="pillar__lede">More reviews, without the awkward ask.</p>
+              <p>
+                Every client gets a short, friendly text after their visit
+                asking how it went. You never chase anyone, and fresh reviews
+                keep showing up.
+              </p>
+              <a class="link-arrow" href="./services/"
+                >How we grow your reviews <span aria-hidden="true">→</span></a
+              >
+            </article>
+          </div>
         </div>
+      </section>
 
-        <div class="pillars">
-          <!-- 01 Websites -->
-          <article class="pillar surface spot" data-reveal data-play>
-            <div class="pillar__visual" aria-hidden="true">
-              <div class="mock-browser">
-                <div class="mock-browser__bar"><i></i><i></i><i></i><span>yourpractice.com/lip-filler</span></div>
-                <div class="mock-browser__body">
-                  <span class="mock-kicker">Treatments / Injectables</span>
-                  <span class="mock-h">Lip filler in Your Town</span>
-                  <span class="mock-line"></span>
-                  <span class="mock-line mock-line--short"></span>
-                  <div class="mock-chips"><span>What to expect</span><span>Aftercare</span><span>FAQ</span></div>
-                  <span class="mock-book">Book now</span>
-                  <svg class="mock-cursor" viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.5L10 19z"/></svg>
+      <!-- ============ 4. Before they book you (interactive journey) ============ -->
+      <section
+        class="section journey-wrap band-grad"
+        aria-labelledby="journey-title"
+      >
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow" data-reveal>
+              <span class="eyebrow__dot"></span>The path to a booking
+            </p>
+            <h2 id="journey-title" data-words>
+              What happens before<br />someone books you.
+            </h2>
+            <p class="lead" data-reveal>
+              Picture someone at home on a Tuesday night, ready to finally try a
+              new aesthetic practitioner. Here's their path.
+            </p>
+          </div>
+
+          <div class="journey" data-journey data-reveal>
+            <div
+              class="journey__steps"
+              role="tablist"
+              aria-label="Steps before a booking"
+            >
+              <button
+                class="journey__step"
+                role="tab"
+                type="button"
+                aria-selected="true"
+                aria-controls="jp-1"
+                id="js-1"
+              >
+                <span class="journey__n">1</span>
+                <span class="journey__text"
+                  ><b>They search.</b> "Lip filler near me." Google shows a few
+                  practices on the map and an AI summary above them. If you're
+                  not there, you're not in the running.</span
+                >
+                <span class="journey__bar"><i></i></span>
+              </button>
+              <button
+                class="journey__step"
+                role="tab"
+                type="button"
+                aria-selected="false"
+                aria-controls="jp-2"
+                id="js-2"
+              >
+                <span class="journey__n">2</span>
+                <span class="journey__text"
+                  ><b>They compare.</b> Star rating, how many reviews, how
+                  recent. A great provider with 19 reviews often loses the click
+                  to an average one with 300.</span
+                >
+                <span class="journey__bar"><i></i></span>
+              </button>
+              <button
+                class="journey__step"
+                role="tab"
+                type="button"
+                aria-selected="false"
+                aria-controls="jp-3"
+                id="js-3"
+              >
+                <span class="journey__n">3</span>
+                <span class="journey__text"
+                  ><b>They tap your site.</b> On their phone. If they can't find
+                  the treatment, what it involves, and a Book button in a few
+                  seconds, they go back to the list.</span
+                >
+                <span class="journey__bar"><i></i></span>
+              </button>
+              <button
+                class="journey__step"
+                role="tab"
+                type="button"
+                aria-selected="false"
+                aria-controls="jp-4"
+                id="js-4"
+              >
+                <span class="journey__n">4</span>
+                <span class="journey__text"
+                  ><b>They book, or they leave.</b> If booking takes more than a
+                  few taps, or sends them somewhere confusing, the appointment
+                  goes to someone else.</span
+                >
+                <span class="journey__bar"><i></i></span>
+              </button>
+            </div>
+
+            <div class="phone" aria-hidden="true">
+              <div class="phone__notch"></div>
+              <div class="phone__screen">
+                <!-- 1 search -->
+                <div
+                  class="screen is-active"
+                  id="jp-1"
+                  role="tabpanel"
+                  aria-labelledby="js-1"
+                >
+                  <div class="s-search">
+                    <svg viewBox="0 0 24 24">
+                      <circle cx="11" cy="11" r="6" />
+                      <path d="M20 20l-4.5-4.5" /></svg
+                    ><span class="s-type">lip filler near me</span>
+                  </div>
+                  <div class="s-ai">
+                    <b>AI Overview</b><span class="mock-line"></span
+                    ><span class="mock-line mock-line--short"></span>
+                  </div>
+                  <div class="s-map">
+                    <div class="mock-map__grid"></div>
+                    <span class="mock-pin mock-pin--a"></span
+                    ><span class="mock-pin mock-pin--b"></span
+                    ><span class="mock-pin mock-pin--you"></span>
+                  </div>
+                  <div class="s-result is-you">
+                    <b>Your practice</b><span>Open now · Book online</span>
+                  </div>
+                  <div class="s-result">
+                    <b>Northside Med Spa</b><span>Open now</span>
+                  </div>
+                </div>
+                <!-- 2 compare -->
+                <div
+                  class="screen"
+                  id="jp-2"
+                  role="tabpanel"
+                  aria-labelledby="js-2"
+                >
+                  <p class="s-label">Lip filler near me</p>
+                  <div class="s-compare">
+                    <b>Lumen Aesthetics</b
+                    ><span class="stars">★★★★½ <em>300 reviews</em></span
+                    ><span class="s-tag s-tag--go">Tapped</span>
+                  </div>
+                  <div class="s-compare is-dim">
+                    <b>A great provider</b
+                    ><span class="stars">★★★★★ <em>19 reviews</em></span
+                    ><span class="s-tag">Skipped</span>
+                  </div>
+                  <div class="s-compare is-you">
+                    <b>Your practice, with us</b
+                    ><span class="stars">★★★★★ <em>new every week</em></span
+                    ><span class="s-tag s-tag--go">Tapped</span>
+                  </div>
+                </div>
+                <!-- 3 site -->
+                <div
+                  class="screen"
+                  id="jp-3"
+                  role="tabpanel"
+                  aria-labelledby="js-3"
+                >
+                  <p class="s-label">yourpractice.com</p>
+                  <div class="s-page">
+                    <span class="mock-kicker">Injectables</span>
+                    <span class="mock-h">Lip filler</span>
+                    <span class="mock-line"></span>
+                    <span class="mock-line mock-line--short"></span>
+                    <div class="mock-chips">
+                      <span>What to expect</span><span>Aftercare</span>
+                    </div>
+                    <span class="mock-book">Book now</span>
+                  </div>
+                  <div class="s-timer">
+                    <span>Found it in</span><b>3 seconds</b>
+                  </div>
+                </div>
+                <!-- 4 booked -->
+                <div
+                  class="screen"
+                  id="jp-4"
+                  role="tabpanel"
+                  aria-labelledby="js-4"
+                >
+                  <div class="s-booked">
+                    <span class="s-check"
+                      ><svg viewBox="0 0 24 24">
+                        <path d="M5 12.5l4.5 4.5L19 7.5" /></svg
+                    ></span>
+                    <b>You're booked</b>
+                    <span>Lip filler consult</span>
+                    <span class="s-when">Thursday, 2:30 PM</span>
+                  </div>
                 </div>
               </div>
             </div>
-            <span class="pillar__num">01</span>
-            <h3 class="pillar__title">Websites</h3>
-            <p class="pillar__lede">A site that turns searches into bookings.</p>
-            <p>A page for every treatment and every area you serve, written the way people actually search, with one clear way to book on every page.</p>
-            <a class="link-arrow" href="./services/web-design/">How we build websites <span aria-hidden="true">→</span></a>
-          </article>
+          </div>
 
-          <!-- 02 Google ranking -->
-          <article class="pillar surface spot" data-reveal data-play>
-            <div class="pillar__visual" aria-hidden="true">
-              <div class="mock-map">
-                <div class="mock-map__grid"></div>
-                <span class="mock-pin mock-pin--a"></span>
-                <span class="mock-pin mock-pin--b"></span>
-                <span class="mock-pin mock-pin--you"></span>
-                <div class="mock-rank">
-                  <div class="mock-rank__row mock-rank__row--you"><b>Your practice</b><span class="stars">★★★★★</span></div>
-                  <div class="mock-rank__row"><b>Northside Med Spa</b><span class="stars dim">★★★★</span></div>
-                  <div class="mock-rank__row"><b>Lumen Aesthetics</b><span class="stars dim">★★★★</span></div>
+          <p class="journey__close" data-reveal>
+            Most practices lose clients at one of these four moments and never
+            find out. <span class="grad-text">We fix all four.</span>
+          </p>
+        </div>
+      </section>
+
+      <!-- ============ 5. Also in the toolkit ============ -->
+      <section
+        class="section section--tight band-white"
+        aria-labelledby="toolkit-title"
+      >
+        <div class="container">
+          <div class="section-head section-head--split">
+            <h2 id="toolkit-title" data-words>
+              Discovery is step one.<br />Rebookings are the rest.
+            </h2>
+            <p data-reveal>
+              Three more ways we help, each set up around your practice.
+            </p>
+          </div>
+          <div class="toolkit">
+            <article class="tool-card surface spot" data-reveal>
+              <span class="tool-card__icon" aria-hidden="true"
+                ><svg viewBox="0 0 24 24">
+                  <path d="M4 19V9M10 19V5M16 19v-7M22 19H2" /></svg
+              ></span>
+              <h4>Google Ads</h4>
+              <p>
+                Be at the top of the page while your rankings grow. We launch,
+                manage and watch your campaigns, and we measure booked clients,
+                not clicks.
+              </p>
+              <a
+                class="link-arrow"
+                href="https://calendar.app.google/RDgyBsDsH1JB3mun9"
+                target="_blank"
+                rel="noopener"
+                >Ask about this on your free call
+                <span aria-hidden="true">→</span></a
+              >
+            </article>
+            <article class="tool-card surface spot" data-reveal>
+              <span class="tool-card__icon" aria-hidden="true"
+                ><svg viewBox="0 0 24 24">
+                  <rect x="3" y="5" width="18" height="16" rx="3" />
+                  <path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4" /></svg
+              ></span>
+              <h4>Booking setup</h4>
+              <p>
+                We tune the booking platform you already use, like Vagaro,
+                Boulevard or Aesthetic Record, so getting from a search to a
+                booked appointment takes a few taps.
+              </p>
+              <a
+                class="link-arrow"
+                href="https://calendar.app.google/RDgyBsDsH1JB3mun9"
+                target="_blank"
+                rel="noopener"
+                >Ask about this on your free call
+                <span aria-hidden="true">→</span></a
+              >
+            </article>
+            <article class="tool-card surface spot" data-reveal>
+              <span class="tool-card__icon" aria-hidden="true"
+                ><svg viewBox="0 0 24 24">
+                  <path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5" /></svg
+              ></span>
+              <h4>Bringing clients back</h4>
+              <p>
+                No package here. After a strategy call, we recommend what fits
+                your practice, like text reminders, a membership or an email
+                newsletter, and we set it up for you.
+              </p>
+              <a
+                class="link-arrow"
+                href="https://calendar.app.google/RDgyBsDsH1JB3mun9"
+                target="_blank"
+                rel="noopener"
+                >Ask about this on your free call
+                <span aria-hidden="true">→</span></a
+              >
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 6. What changes when it's working ============ -->
+      <section class="section" aria-labelledby="outcomes-title">
+        <div class="container">
+          <div class="section-head section-head--split outcomes-head">
+            <div class="outcomes-head__title">
+              <p class="eyebrow" data-reveal>
+                <span class="eyebrow__dot"></span>When it's working
+              </p>
+              <h2 id="outcomes-title" data-words>
+                What it looks like<br />when it's working.
+              </h2>
+            </div>
+            <p class="lead" data-reveal>
+              This is what we build toward with every practice.
+            </p>
+          </div>
+
+          <div class="outcomes outcomes--bento">
+            <article class="outcome surface spot o-find" data-reveal data-play>
+              <div class="outcome__visual" aria-hidden="true">
+                <div class="o-search">
+                  <svg viewBox="0 0 24 24">
+                    <circle cx="11" cy="11" r="6" />
+                    <path d="M20 20l-4.5-4.5" /></svg
+                  ><span class="o-cycle"
+                    ><span>microneedling in arlington</span
+                    ><span>lip flip near me</span
+                    ><span>hydrating facial near me</span></span
+                  >
+                </div>
+                <div class="o-hit">
+                  <b>Your practice</b><span>Treatment page · Book online</span>
                 </div>
               </div>
-            </div>
-            <span class="pillar__num">02</span>
-            <h3 class="pillar__title">Google ranking</h3>
-            <p class="pillar__lede">Show up across your whole area, not just your block.</p>
-            <p>We tune your Google Business Profile, fix what Google can't read on your site, and set you up to be described accurately in AI answers like ChatGPT and Google's AI Overviews.</p>
-            <a class="link-arrow" href="./services/">How we get you found <span aria-hidden="true">→</span></a>
-          </article>
+              <div class="outcome__text">
+                <h4>People find you for the exact treatment they want.</h4>
+                <p>
+                  Not just your name. "Microneedling in Arlington" and "lip flip
+                  near me" lead to you.
+                </p>
+              </div>
+            </article>
 
-          <!-- 03 Reviews -->
-          <article class="pillar surface spot" data-reveal data-play>
-            <div class="pillar__visual" aria-hidden="true">
-              <div class="mock-sms">
-                <p class="mock-sms__in">Thanks for coming in today! How did we do? Leave a quick review here: <u>g.page/review</u></p>
-                <p class="mock-sms__typing"><i></i><i></i><i></i></p>
-                <div class="mock-sms__review">
-                  <span class="mock-sms__stars"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></span>
-                  <span>New Google review posted</span>
+            <article class="outcome surface spot o-sold" data-reveal data-play>
+              <div class="outcome__visual" aria-hidden="true">
+                <div class="o-path">
+                  <span>Treatment page</span><span>Reviews</span
+                  ><span class="is-on">Booked</span>
                 </div>
               </div>
-            </div>
-            <span class="pillar__num">03</span>
-            <h3 class="pillar__title">Google reviews</h3>
-            <p class="pillar__lede">More reviews, without the awkward ask.</p>
-            <p>Every client gets a short, friendly text after their visit asking how it went. You never chase anyone, and fresh reviews keep showing up.</p>
-            <a class="link-arrow" href="./services/">How we grow your reviews <span aria-hidden="true">→</span></a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ 4. Before they book you (interactive journey) ============ -->
-    <section class="section journey-wrap band-grad" aria-labelledby="journey-title">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow" data-reveal><span class="eyebrow__dot"></span>The path to a booking</p>
-          <h2 id="journey-title" data-words>What happens before<br>someone books you.</h2>
-          <p class="lead" data-reveal>Picture someone at home on a Tuesday night, ready to finally try a new aesthetic practitioner. Here's their path.</p>
-        </div>
-
-        <div class="journey" data-journey data-reveal>
-          <div class="journey__steps" role="tablist" aria-label="Steps before a booking">
-            <button class="journey__step" role="tab" type="button" aria-selected="true" aria-controls="jp-1" id="js-1">
-              <span class="journey__n">1</span>
-              <span class="journey__text"><b>They search.</b> "Lip filler near me." Google shows a few practices on the map and an AI summary above them. If you're not there, you're not in the running.</span>
-              <span class="journey__bar"><i></i></span>
-            </button>
-            <button class="journey__step" role="tab" type="button" aria-selected="false" aria-controls="jp-2" id="js-2">
-              <span class="journey__n">2</span>
-              <span class="journey__text"><b>They compare.</b> Star rating, how many reviews, how recent. A great provider with 19 reviews often loses the click to an average one with 300.</span>
-              <span class="journey__bar"><i></i></span>
-            </button>
-            <button class="journey__step" role="tab" type="button" aria-selected="false" aria-controls="jp-3" id="js-3">
-              <span class="journey__n">3</span>
-              <span class="journey__text"><b>They tap your site.</b> On their phone. If they can't find the treatment, what it involves, and a Book button in a few seconds, they go back to the list.</span>
-              <span class="journey__bar"><i></i></span>
-            </button>
-            <button class="journey__step" role="tab" type="button" aria-selected="false" aria-controls="jp-4" id="js-4">
-              <span class="journey__n">4</span>
-              <span class="journey__text"><b>They book, or they leave.</b> If booking takes more than a few taps, or sends them somewhere confusing, the appointment goes to someone else.</span>
-              <span class="journey__bar"><i></i></span>
-            </button>
-          </div>
-
-          <div class="phone" aria-hidden="true">
-            <div class="phone__notch"></div>
-            <div class="phone__screen">
-              <!-- 1 search -->
-              <div class="screen is-active" id="jp-1" role="tabpanel" aria-labelledby="js-1">
-                <div class="s-search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><span class="s-type">lip filler near me</span></div>
-                <div class="s-ai"><b>AI Overview</b><span class="mock-line"></span><span class="mock-line mock-line--short"></span></div>
-                <div class="s-map"><div class="mock-map__grid"></div><span class="mock-pin mock-pin--a"></span><span class="mock-pin mock-pin--b"></span><span class="mock-pin mock-pin--you"></span></div>
-                <div class="s-result is-you"><b>Your practice</b><span>Open now · Book online</span></div>
-                <div class="s-result"><b>Northside Med Spa</b><span>Open now</span></div>
+              <div class="outcome__text">
+                <h4>New clients show up already sold.</h4>
+                <p>
+                  They read your page, saw your reviews and booked. Your consult
+                  starts further along.
+                </p>
               </div>
-              <!-- 2 compare -->
-              <div class="screen" id="jp-2" role="tabpanel" aria-labelledby="js-2">
-                <p class="s-label">Lip filler near me</p>
-                <div class="s-compare"><b>Lumen Aesthetics</b><span class="stars">★★★★½ <em>300 reviews</em></span><span class="s-tag s-tag--go">Tapped</span></div>
-                <div class="s-compare is-dim"><b>A great provider</b><span class="stars">★★★★★ <em>19 reviews</em></span><span class="s-tag">Skipped</span></div>
-                <div class="s-compare is-you"><b>Your practice, with us</b><span class="stars">★★★★★ <em>new every week</em></span><span class="s-tag s-tag--go">Tapped</span></div>
-              </div>
-              <!-- 3 site -->
-              <div class="screen" id="jp-3" role="tabpanel" aria-labelledby="js-3">
-                <p class="s-label">yourpractice.com</p>
-                <div class="s-page">
-                  <span class="mock-kicker">Injectables</span>
-                  <span class="mock-h">Lip filler</span>
-                  <span class="mock-line"></span>
-                  <span class="mock-line mock-line--short"></span>
-                  <div class="mock-chips"><span>What to expect</span><span>Aftercare</span></div>
-                  <span class="mock-book">Book now</span>
-                </div>
-                <div class="s-timer"><span>Found it in</span><b>3 seconds</b></div>
-              </div>
-              <!-- 4 booked -->
-              <div class="screen" id="jp-4" role="tabpanel" aria-labelledby="js-4">
-                <div class="s-booked">
-                  <span class="s-check"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-                  <b>You're booked</b>
-                  <span>Lip filler consult</span>
-                  <span class="s-when">Thursday, 2:30 PM</span>
+            </article>
+
+            <article
+              class="outcome surface spot o-reviews"
+              data-reveal
+              data-play
+            >
+              <div class="outcome__visual" aria-hidden="true">
+                <div class="o-stack">
+                  <div class="o-note">
+                    <span class="o-g">G</span>
+                    <div><b>New review</b><span>★★★★★</span></div>
+                  </div>
+                  <div class="o-note">
+                    <span class="o-g">G</span>
+                    <div><b>New review</b><span>★★★★★</span></div>
+                  </div>
+                  <div class="o-note">
+                    <span class="o-g">G</span>
+                    <div><b>New review</b><span>★★★★★</span></div>
+                  </div>
+                  <div class="o-note">
+                    <span class="o-g">G</span>
+                    <div><b>New review</b><span>★★★★★</span></div>
+                  </div>
+                  <div class="o-note">
+                    <span class="o-g">G</span>
+                    <div><b>New review</b><span>★★★★★</span></div>
+                  </div>
                 </div>
               </div>
-            </div>
-          </div>
-        </div>
-
-        <p class="journey__close" data-reveal>Most practices lose clients at one of these four moments and never find out. <span class="grad-text">We fix all four.</span></p>
-      </div>
-    </section>
-
-    <!-- ============ 5. Also in the toolkit ============ -->
-    <section class="section section--tight band-white" aria-labelledby="toolkit-title">
-      <div class="container">
-        <div class="section-head section-head--split">
-          <h2 id="toolkit-title" data-words>Discovery is step one.<br>Rebookings are the rest.</h2>
-          <p data-reveal>Three more ways we help, each set up around your practice.</p>
-        </div>
-        <div class="toolkit">
-          <article class="tool-card surface spot" data-reveal>
-            <span class="tool-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span>
-            <h4>Google Ads</h4>
-            <p>Be at the top of the page while your rankings grow. We launch, manage and watch your campaigns, and we measure booked clients, not clicks.</p>
-            <a class="link-arrow" href="https://calendar.app.google/RDgyBsDsH1JB3mun9" target="_blank" rel="noopener">Ask about this on your free call <span aria-hidden="true">→</span></a>
-          </article>
-          <article class="tool-card surface spot" data-reveal>
-            <span class="tool-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></span>
-            <h4>Booking setup</h4>
-            <p>We tune the booking platform you already use, like Vagaro, Boulevard or Aesthetic Record, so getting from a search to a booked appointment takes a few taps.</p>
-            <a class="link-arrow" href="https://calendar.app.google/RDgyBsDsH1JB3mun9" target="_blank" rel="noopener">Ask about this on your free call <span aria-hidden="true">→</span></a>
-          </article>
-          <article class="tool-card surface spot" data-reveal>
-            <span class="tool-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg></span>
-            <h4>Bringing clients back</h4>
-            <p>No package here. After a strategy call, we recommend what fits your practice, like text reminders, a membership or an email newsletter, and we set it up for you.</p>
-            <a class="link-arrow" href="https://calendar.app.google/RDgyBsDsH1JB3mun9" target="_blank" rel="noopener">Ask about this on your free call <span aria-hidden="true">→</span></a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ 6. What changes when it's working ============ -->
-    <section class="section" aria-labelledby="outcomes-title">
-      <div class="container">
-        <div class="section-head section-head--split outcomes-head">
-          <div class="outcomes-head__title">
-            <p class="eyebrow" data-reveal><span class="eyebrow__dot"></span>When it's working</p>
-            <h2 id="outcomes-title" data-words>What it looks like<br>when it's working.</h2>
-          </div>
-          <p class="lead" data-reveal>This is what we build toward with every practice.</p>
-        </div>
-
-        <div class="outcomes outcomes--bento">
-          <article class="outcome surface spot o-find" data-reveal data-play>
-            <div class="outcome__visual" aria-hidden="true">
-              <div class="o-search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><span class="o-cycle"><span>microneedling in arlington</span><span>lip flip near me</span><span>hydrating facial near me</span></span></div>
-              <div class="o-hit"><b>Your practice</b><span>Treatment page · Book online</span></div>
-            </div>
-            <div class="outcome__text"><h4>People find you for the exact treatment they want.</h4><p>Not just your name. "Microneedling in Arlington" and "lip flip near me" lead to you.</p></div>
-          </article>
-
-          <article class="outcome surface spot o-sold" data-reveal data-play>
-            <div class="outcome__visual" aria-hidden="true">
-              <div class="o-path"><span>Treatment page</span><span>Reviews</span><span class="is-on">Booked</span></div>
-            </div>
-            <div class="outcome__text"><h4>New clients show up already sold.</h4><p>They read your page, saw your reviews and booked. Your consult starts further along.</p></div>
-          </article>
-
-          <article class="outcome surface spot o-reviews" data-reveal data-play>
-            <div class="outcome__visual" aria-hidden="true">
-              <div class="o-stack">
-                <div class="o-note"><span class="o-g">G</span><div><b>New review</b><span>★★★★★</span></div></div>
-                <div class="o-note"><span class="o-g">G</span><div><b>New review</b><span>★★★★★</span></div></div>
-                <div class="o-note"><span class="o-g">G</span><div><b>New review</b><span>★★★★★</span></div></div>
-                <div class="o-note"><span class="o-g">G</span><div><b>New review</b><span>★★★★★</span></div></div>
-                <div class="o-note"><span class="o-g">G</span><div><b>New review</b><span>★★★★★</span></div></div>
+              <div class="outcome__text">
+                <h4>Reviews come in on their own.</h4>
+                <p>Every client gets asked. You stop thinking about it.</p>
               </div>
-            </div>
-            <div class="outcome__text"><h4>Reviews come in on their own.</h4><p>Every client gets asked. You stop thinking about it.</p></div>
-          </article>
+            </article>
 
-          <article class="outcome surface spot o-sleep" data-reveal data-play>
-            <div class="outcome__visual" aria-hidden="true">
-              <div class="o-lock"><span class="o-lock__time">11:04</span><span class="o-lock__date">Tuesday</span><div class="o-note o-note--solo"><span class="o-g o-g--pink">F</span><div><b>New booking</b><span>Thursday, 2:30 PM</span></div></div></div>
-            </div>
-            <div class="outcome__text"><h4>Bookings happen while you sleep.</h4><p>Someone finds you at 11 PM and books Thursday at 2:30.</p></div>
-          </article>
-
-          <article class="outcome surface spot o-cost-card" data-reveal data-play>
-            <div class="outcome__visual" aria-hidden="true">
-              <div class="o-cost">
-                <span class="o-cost__label">Cost to book a new client</span>
-                <svg class="o-cost__line" viewBox="0 0 200 70" preserveAspectRatio="none"><defs><linearGradient id="o-grad" x1="0" x2="1"><stop offset="0" stop-color="#ee82ee"/><stop offset="1" stop-color="#ff00ff"/></linearGradient></defs><path d="M2 12 C 40 14, 55 30, 85 34 S 140 52, 198 60" fill="none" stroke="url(#o-grad)" stroke-width="3" stroke-linecap="round"/></svg>
-                <span class="o-cost__months"><span>Month 1</span><span>Month 6</span></span>
+            <article class="outcome surface spot o-sleep" data-reveal data-play>
+              <div class="outcome__visual" aria-hidden="true">
+                <div class="o-lock">
+                  <span class="o-lock__time">11:04</span
+                  ><span class="o-lock__date">Tuesday</span>
+                  <div class="o-note o-note--solo">
+                    <span class="o-g o-g--pink">F</span>
+                    <div><b>New booking</b><span>Thursday, 2:30 PM</span></div>
+                  </div>
+                </div>
               </div>
-            </div>
-            <div class="outcome__text"><h4>You know what a new client costs.</h4><p>One number, every month, so you decide where the money goes.</p></div>
-          </article>
+              <div class="outcome__text">
+                <h4>Bookings happen while you sleep.</h4>
+                <p>Someone finds you at 11 PM and books Thursday at 2:30.</p>
+              </div>
+            </article>
 
-          <article class="outcome surface spot o-site-card" data-reveal data-play>
-            <div class="outcome__visual" aria-hidden="true">
-              <div class="o-site"><span class="mock-h">Your practice</span><span class="mock-line"></span><span class="mock-line mock-line--short"></span><span class="mock-book">Book now</span></div>
-            </div>
-            <div class="outcome__text"><h4>Your website finally pulls its weight.</h4><p>It stops being a brochure and starts being your best front desk.</p></div>
-          </article>
-        </div>
+            <article
+              class="outcome surface spot o-cost-card"
+              data-reveal
+              data-play
+            >
+              <div class="outcome__visual" aria-hidden="true">
+                <div class="o-cost">
+                  <span class="o-cost__label">Cost to book a new client</span>
+                  <svg
+                    class="o-cost__line"
+                    viewBox="0 0 200 70"
+                    preserveAspectRatio="none"
+                  >
+                    <defs>
+                      <linearGradient id="o-grad" x1="0" x2="1">
+                        <stop offset="0" stop-color="#ee82ee" />
+                        <stop offset="1" stop-color="#ff00ff" />
+                      </linearGradient>
+                    </defs>
+                    <path
+                      d="M2 12 C 40 14, 55 30, 85 34 S 140 52, 198 60"
+                      fill="none"
+                      stroke="url(#o-grad)"
+                      stroke-width="3"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  <span class="o-cost__months"
+                    ><span>Month 1</span><span>Month 6</span></span
+                  >
+                </div>
+              </div>
+              <div class="outcome__text">
+                <h4>You know what a new client costs.</h4>
+                <p>
+                  One number, every month, so you decide where the money goes.
+                </p>
+              </div>
+            </article>
 
-        <div class="center-cta" data-reveal><a class="btn btn--primary" href="https://calendar.app.google/RDgyBsDsH1JB3mun9" target="_blank" rel="noopener">See what we'd fix first</a></div>
-      </div>
-    </section>
-
-    <!-- ============ 7. Proof ============ -->
-    <section class="section band-grad" id="work" aria-labelledby="proof-title">
-      <div class="container">
-        <div class="section-head section-head--split">
-          <h2 id="proof-title" data-words>Real work for<br>real local practices.</h2>
-          <p data-reveal>Two practices, two different problems, one goal: get found and get booked.</p>
-        </div>
-        <div class="proof">
-          <a class="proof-card surface spot" href="./case-studies/pendeza-aesthetics/" data-reveal>
-            <div class="proof-card__shot" aria-hidden="true">
-              <div class="mock-browser"><div class="mock-browser__bar"><i></i><i></i><i></i><span>pendezaaesthetics.com</span></div><div class="mock-browser__body proof-card__brand">Pendeza<small>Aesthetics</small></div></div>
-            </div>
-            <div class="proof-card__body">
-              <p class="proof-card__meta">Vienna, VA · Solo provider</p>
-              <h4>Pendeza Aesthetics</h4>
-              <p>A solo provider up against clinics with hundreds more reviews. We rebuilt her site, fixed what Google couldn't see, and tied every ad dollar to a booked appointment.</p>
-              <div class="chips"><span class="chip">Website</span><span class="chip">Google ranking</span><span class="chip">Reviews</span><span class="chip">Ads</span></div>
-              <span class="link-arrow">Read the case study <span aria-hidden="true">→</span></span>
-            </div>
-          </a>
-          <a class="proof-card surface spot" href="./case-studies/amani-body-mind-skin/" data-reveal>
-            <div class="proof-card__shot" aria-hidden="true">
-              <div class="mock-browser"><div class="mock-browser__bar"><i></i><i></i><i></i><span>amanibodymindskin.com</span></div><div class="mock-browser__body proof-card__brand">Amani<small>Body, Mind &amp; Skin</small></div></div>
-            </div>
-            <div class="proof-card__body">
-              <p class="proof-card__meta">Old Town Alexandria, VA · Four providers</p>
-              <h4>Amani Body, Mind &amp; Skin</h4>
-              <p>More than 20 treatments and no time to build a page for each. We built one system she runs herself: change a spreadsheet, and the site updates.</p>
-              <div class="chips"><span class="chip">Website</span><span class="chip">Google ranking</span><span class="chip">AI search</span><span class="chip">Booking</span></div>
-              <span class="link-arrow">Read the case study <span aria-hidden="true">→</span></span>
-            </div>
-          </a>
-        </div>
-        <div class="center-cta" data-reveal><a class="btn btn--secondary" href="./case-studies/">See all our work</a></div>
-      </div>
-    </section>
-
-    <!-- ============ 8. Your part vs. our part ============ -->
-    <section class="section band-white" aria-labelledby="split-title">
-      <div class="container">
-        <div class="section-head">
-          <h2 id="split-title" data-words>You run the practice.<br>We handle the rest.</h2>
-        </div>
-        <div class="versus surface" data-versus data-reveal>
-          <div class="versus__switch" role="group" aria-label="Compare">
-            <button type="button" data-side="diy" aria-pressed="false">Doing it yourself</button>
-            <button type="button" data-side="us" aria-pressed="true">With Foreground</button>
-            <span class="versus__thumb" aria-hidden="true"></span>
+            <article
+              class="outcome surface spot o-site-card"
+              data-reveal
+              data-play
+            >
+              <div class="outcome__visual" aria-hidden="true">
+                <div class="o-site">
+                  <span class="mock-h">Your practice</span
+                  ><span class="mock-line"></span
+                  ><span class="mock-line mock-line--short"></span
+                  ><span class="mock-book">Book now</span>
+                </div>
+              </div>
+              <div class="outcome__text">
+                <h4>Your website finally pulls its weight.</h4>
+                <p>
+                  It stops being a brochure and starts being your best front
+                  desk.
+                </p>
+              </div>
+            </article>
           </div>
-          <ul class="versus__rows">
-            <li><span class="versus__k">Website</span><span class="versus__diy">Late nights on a web platform, one page at a time</span><span class="versus__us">We write and build every page, one per treatment and area</span></li>
-            <li><span class="versus__k">Google Business Profile</span><span class="versus__diy">Set up once, never touched</span><span class="versus__us">Kept current with services, photos, hours and posts</span></li>
-            <li><span class="versus__k">Reviews</span><span class="versus__diy">Remembering to ask, feeling awkward</span><span class="versus__us">Every client gets a text, automatically</span></li>
-            <li><span class="versus__k">Showing up in AI answers</span><span class="versus__diy">Not sure where to start</span><span class="versus__us">Set up so AI tools describe you accurately</span></li>
-            <li><span class="versus__k">Ads</span><span class="versus__diy">Boosting posts and hoping</span><span class="versus__us">Campaigns we manage, measured in bookings</span></li>
-            <li><span class="versus__k">Knowing what works</span><span class="versus__diy">Guessing from likes and DMs</span><span class="versus__us">One clear number each month</span></li>
-            <li><span class="versus__k">Your time</span><span class="versus__diy">Evenings and weekends</span><span class="versus__us">About an hour a month</span></li>
-          </ul>
-          <div class="versus__foot">
-            <p><b>Your part:</b> approve the copy, answer our questions about your treatments, and show up for one monthly check-in.</p>
-            <a class="btn btn--primary" href="https://calendar.app.google/RDgyBsDsH1JB3mun9" target="_blank" rel="noopener">Hand it off to us</a>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- ============ 9. How we work together ============ -->
-    <section class="section" aria-labelledby="process-title">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow" data-reveal><span class="eyebrow__dot"></span>How it works</p>
-          <h2 id="process-title" data-words>From the first call<br>to a fuller calendar.</h2>
-        </div>
-        <ol class="process" data-process>
-          <li class="process__step" data-reveal><span class="process__dot">1</span><h4>Free strategy call</h4><p>We look at your Google listing, reviews and website with you, and tell you what we'd fix first. You keep the advice whether you hire us or not.</p></li>
-          <li class="process__step" data-reveal><span class="process__dot">2</span><h4>Your plan</h4><p>A short written plan: what we'll build, what it costs, and what we need from you. No surprises later.</p></li>
-          <li class="process__step" data-reveal><span class="process__dot">3</span><h4>We build and launch</h4><p>We write the pages, build the site, tune your Google profile and switch on review requests. You approve everything before it goes live.</p></li>
-          <li class="process__step" data-reveal><span class="process__dot">4</span><h4>We keep it working</h4><p>Once a month we sit down with one number, what it cost to book a new client, and decide the next move together.</p></li>
-        </ol>
-        <div class="center-cta" data-reveal><a class="btn btn--primary" href="https://calendar.app.google/RDgyBsDsH1JB3mun9" target="_blank" rel="noopener">Start with a free call</a></div>
-      </div>
-    </section>
-
-    <!-- ============ 10. Why we started Foreground ============ -->
-    <section class="section band-white" id="about" aria-labelledby="note-title">
-      <div class="container">
-        <div class="note surface" data-reveal>
-          <div class="note__people">
-            <figure class="founder"><span class="founder__photo" aria-hidden="true">F</span><figcaption><b>Francis Amponsah</b><span>Co-founder · Strategy and story</span></figcaption></figure>
-            <figure class="founder"><span class="founder__photo" aria-hidden="true">N</span><figcaption><b>Nautica Harvin</b><span>Co-founder · Build and craft</span></figcaption></figure>
-          </div>
-          <div class="note__body">
-            <p class="eyebrow"><span class="eyebrow__dot"></span>Why we started Foreground</p>
-            <h2 id="note-title" class="note__title">A note from Francis and Nautica.</h2>
-            <p>We kept meeting the same kind of owner. Brilliant at their craft, booked solid with the clients who already knew them, and invisible to everyone else. Their Instagram looked great. Their website hadn't been touched in two years. Someone two blocks away was searching for exactly what they do and booking with the clinic down the street instead.</p>
-            <p>Foreground started at home. Francis grew up watching his mother build a business selling African fabrics and beauty products, and saw how hard a great small business has to work just to be noticed.</p>
-            <p>Between us, we cover both halves of the work. Francis brings the strategy and the story: a degree in advertising and entrepreneurship, and years in marketing for major media and entertainment companies. Nautica brings the build and the craft: a software engineer, and a photographer and videographer who knows how to make great work look great on a screen. Foreground puts both to work for owners like the ones Francis grew up around.</p>
-            <p>We'll tell you straight what's worth fixing and what isn't, including when you don't need us yet. And we want you more independent when we're done, not less.</p>
-            <p class="note__sign">Francis and Nautica</p>
+          <div class="center-cta" data-reveal>
+            <a
+              class="btn btn--primary"
+              href="https://calendar.app.google/RDgyBsDsH1JB3mun9"
+              target="_blank"
+              rel="noopener"
+              >See what we'd fix first</a
+            >
           </div>
         </div>
+      </section>
 
-        <div class="promises">
-          <article class="promise surface spot" data-reveal><span class="promise__n">01</span><h4>Claims you can stand behind.</h4><p>Every page follows medical advertising rules. No promised results, credentials listed exactly, and nothing goes live without your sign-off.</p></article>
-          <article class="promise surface spot" data-reveal><span class="promise__n">02</span><h4>One number, every month.</h4><p>What it cost to book a new client, so you always know if it's working.</p></article>
-          <article class="promise surface spot" data-reveal><span class="promise__n">03</span><h4>Done for you.</h4><p>We write, build and set up everything. You approve.</p></article>
-          <article class="promise surface spot" data-reveal><span class="promise__n">04</span><h4>Straight answers.</h4><p>If something won't move the needle for your practice, we'll say so.</p></article>
+      <!-- ============ 7. Proof ============ -->
+      <section
+        class="section band-grad"
+        id="work"
+        aria-labelledby="proof-title"
+      >
+        <div class="container">
+          <div class="section-head section-head--split">
+            <h2 id="proof-title" data-words>
+              Real work for<br />real local practices.
+            </h2>
+            <p data-reveal>
+              Two practices, two different problems, one goal: get found and get
+              booked.
+            </p>
+          </div>
+          <div class="proof">
+            <a
+              class="proof-card surface spot"
+              href="./case-studies/pendeza-aesthetics/"
+              data-reveal
+            >
+              <div class="proof-card__shot" aria-hidden="true">
+                <div class="mock-browser">
+                  <div class="mock-browser__bar">
+                    <i></i><i></i><i></i><span>pendezaaesthetics.com</span>
+                  </div>
+                  <div class="mock-browser__body proof-card__brand">
+                    Pendeza<small>Aesthetics</small>
+                  </div>
+                </div>
+              </div>
+              <div class="proof-card__body">
+                <p class="proof-card__meta">Vienna, VA · Solo provider</p>
+                <h4>Pendeza Aesthetics</h4>
+                <p>
+                  A solo provider up against clinics with hundreds more reviews.
+                  We rebuilt her site, fixed what Google couldn't see, and tied
+                  every ad dollar to a booked appointment.
+                </p>
+                <div class="chips">
+                  <span class="chip">Website</span
+                  ><span class="chip">Google ranking</span
+                  ><span class="chip">Reviews</span
+                  ><span class="chip">Ads</span>
+                </div>
+                <span class="link-arrow"
+                  >Read the case study <span aria-hidden="true">→</span></span
+                >
+              </div>
+            </a>
+            <a
+              class="proof-card surface spot"
+              href="./case-studies/amani-body-mind-skin/"
+              data-reveal
+            >
+              <div class="proof-card__shot" aria-hidden="true">
+                <div class="mock-browser">
+                  <div class="mock-browser__bar">
+                    <i></i><i></i><i></i><span>amanibodymindskin.com</span>
+                  </div>
+                  <div class="mock-browser__body proof-card__brand">
+                    Amani<small>Body, Mind &amp; Skin</small>
+                  </div>
+                </div>
+              </div>
+              <div class="proof-card__body">
+                <p class="proof-card__meta">
+                  Old Town Alexandria, VA · Four providers
+                </p>
+                <h4>Amani Body, Mind &amp; Skin</h4>
+                <p>
+                  More than 20 treatments and no time to build a page for each.
+                  We built one system she runs herself: change a spreadsheet,
+                  and the site updates.
+                </p>
+                <div class="chips">
+                  <span class="chip">Website</span
+                  ><span class="chip">Google ranking</span
+                  ><span class="chip">AI search</span
+                  ><span class="chip">Booking</span>
+                </div>
+                <span class="link-arrow"
+                  >Read the case study <span aria-hidden="true">→</span></span
+                >
+              </div>
+            </a>
+          </div>
+          <div class="center-cta" data-reveal>
+            <a class="btn btn--secondary" href="./case-studies/"
+              >See all our work</a
+            >
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ============ 11. Free self-check ============ -->
-    <section class="section" id="self-check" aria-labelledby="check-title">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow" data-reveal><span class="eyebrow__dot"></span>Free self-check</p>
-          <h2 id="check-title" data-words>Grade yourself<br>in two minutes.</h2>
-          <p class="lead" data-reveal>Tap yes or no. No email needed to see your score.</p>
+      <!-- ============ 8. Your part vs. our part ============ -->
+      <section class="section band-white" aria-labelledby="split-title">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="split-title" data-words>
+              You run the practice.<br />We handle the rest.
+            </h2>
+          </div>
+          <div class="versus surface" data-versus data-reveal>
+            <div class="versus__switch" role="group" aria-label="Compare">
+              <button type="button" data-side="diy" aria-pressed="false">
+                Doing it yourself
+              </button>
+              <button type="button" data-side="us" aria-pressed="true">
+                With Foreground
+              </button>
+              <span class="versus__thumb" aria-hidden="true"></span>
+            </div>
+            <ul class="versus__rows">
+              <li>
+                <span class="versus__k">Website</span
+                ><span class="versus__diy"
+                  >Late nights on a web platform, one page at a time</span
+                ><span class="versus__us"
+                  >We write and build every page, one per treatment and
+                  area</span
+                >
+              </li>
+              <li>
+                <span class="versus__k">Google Business Profile</span
+                ><span class="versus__diy">Set up once, never touched</span
+                ><span class="versus__us"
+                  >Kept current with services, photos, hours and posts</span
+                >
+              </li>
+              <li>
+                <span class="versus__k">Reviews</span
+                ><span class="versus__diy"
+                  >Remembering to ask, feeling awkward</span
+                ><span class="versus__us"
+                  >Every client gets a text, automatically</span
+                >
+              </li>
+              <li>
+                <span class="versus__k">Showing up in AI answers</span
+                ><span class="versus__diy">Not sure where to start</span
+                ><span class="versus__us"
+                  >Set up so AI tools describe you accurately</span
+                >
+              </li>
+              <li>
+                <span class="versus__k">Ads</span
+                ><span class="versus__diy">Boosting posts and hoping</span
+                ><span class="versus__us"
+                  >Campaigns we manage, measured in bookings</span
+                >
+              </li>
+              <li>
+                <span class="versus__k">Knowing what works</span
+                ><span class="versus__diy">Guessing from likes and DMs</span
+                ><span class="versus__us">One clear number each month</span>
+              </li>
+              <li>
+                <span class="versus__k">Your time</span
+                ><span class="versus__diy">Evenings and weekends</span
+                ><span class="versus__us">About an hour a month</span>
+              </li>
+            </ul>
+            <div class="versus__foot">
+              <p>
+                <b>Your part:</b> approve the copy, answer our questions about
+                your treatments, and show up for one monthly check-in.
+              </p>
+              <a
+                class="btn btn--primary"
+                href="https://calendar.app.google/RDgyBsDsH1JB3mun9"
+                target="_blank"
+                rel="noopener"
+                >Hand it off to us</a
+              >
+            </div>
+          </div>
         </div>
-        <div class="check surface" data-check data-reveal>
-          <ol class="check__list">
-            <li><p>Search your top treatment plus your town. Do you show up on the map?</p><div class="yn"><button type="button" data-v="1">Yes</button><button type="button" data-v="0">No</button></div></li>
-            <li><p>Does every treatment you want to book have its own page on your site?</p><div class="yn"><button type="button" data-v="1">Yes</button><button type="button" data-v="0">No</button></div></li>
-            <li><p>Can someone book from your site on their phone in three taps or fewer?</p><div class="yn"><button type="button" data-v="1">Yes</button><button type="button" data-v="0">No</button></div></li>
-            <li><p>Did you get a new Google review in the last 30 days?</p><div class="yn"><button type="button" data-v="1">Yes</button><button type="button" data-v="0">No</button></div></li>
-            <li><p>Have you replied to all your Google reviews?</p><div class="yn"><button type="button" data-v="1">Yes</button><button type="button" data-v="0">No</button></div></li>
-            <li><p>Does your Google Business Profile list every service you offer?</p><div class="yn"><button type="button" data-v="1">Yes</button><button type="button" data-v="0">No</button></div></li>
-            <li><p>Does your website name the towns or neighborhoods you serve?</p><div class="yn"><button type="button" data-v="1">Yes</button><button type="button" data-v="0">No</button></div></li>
-            <li><p>Ask ChatGPT, Claude, or your AI tool of choice for a provider of your top treatment near you. Does it mention you?</p><div class="yn"><button type="button" data-v="1">Yes</button><button type="button" data-v="0">No</button></div></li>
+      </section>
+
+      <!-- ============ 9. How we work together ============ -->
+      <section class="section" aria-labelledby="process-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow" data-reveal>
+              <span class="eyebrow__dot"></span>How it works
+            </p>
+            <h2 id="process-title" data-words>
+              From the first call<br />to a fuller calendar.
+            </h2>
+          </div>
+          <ol class="process" data-process>
+            <li class="process__step" data-reveal>
+              <span class="process__dot">1</span>
+              <h4>Free strategy call</h4>
+              <p>
+                We look at your Google listing, reviews and website with you,
+                and tell you what we'd fix first. You keep the advice whether
+                you hire us or not.
+              </p>
+            </li>
+            <li class="process__step" data-reveal>
+              <span class="process__dot">2</span>
+              <h4>Your plan</h4>
+              <p>
+                A short written plan: what we'll build, what it costs, and what
+                we need from you. No surprises later.
+              </p>
+            </li>
+            <li class="process__step" data-reveal>
+              <span class="process__dot">3</span>
+              <h4>We build and launch</h4>
+              <p>
+                We write the pages, build the site, tune your Google profile and
+                switch on review requests. You approve everything before it goes
+                live.
+              </p>
+            </li>
+            <li class="process__step" data-reveal>
+              <span class="process__dot">4</span>
+              <h4>We keep it working</h4>
+              <p>
+                Once a month we sit down with one number, what it cost to book a
+                new client, and decide the next move together.
+              </p>
+            </li>
           </ol>
-          <aside class="check__score" aria-live="polite">
-            <div class="ring">
-              <svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="ring-grad" x1="0" x2="1" y1="1" y2="0"><stop offset="0" stop-color="#ee82ee"/><stop offset="1" stop-color="#ff00ff"/></linearGradient></defs><circle class="ring__track" cx="60" cy="60" r="52"/><circle class="ring__fill" cx="60" cy="60" r="52"/></svg>
-              <div class="ring__label"><b data-score>0</b><span>of 8</span></div>
+          <div class="center-cta" data-reveal>
+            <a
+              class="btn btn--primary"
+              href="https://calendar.app.google/RDgyBsDsH1JB3mun9"
+              target="_blank"
+              rel="noopener"
+              >Start with a free call</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 10. Free self-check ============ -->
+      <section class="section" id="self-check" aria-labelledby="check-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow" data-reveal>
+              <span class="eyebrow__dot"></span>Free self-check
+            </p>
+            <h2 id="check-title" data-words>
+              Grade yourself<br />in two minutes.
+            </h2>
+            <p class="lead" data-reveal>
+              Tap yes or no. No email needed to see your score.
+            </p>
+          </div>
+          <div class="check surface" data-check data-reveal>
+            <ol class="check__list">
+              <li>
+                <p>
+                  Search your top treatment plus your town. Do you show up on
+                  the map?
+                </p>
+                <div class="yn">
+                  <button type="button" data-v="1">Yes</button
+                  ><button type="button" data-v="0">No</button>
+                </div>
+              </li>
+              <li>
+                <p>
+                  Does every treatment you want to book have its own page on
+                  your site?
+                </p>
+                <div class="yn">
+                  <button type="button" data-v="1">Yes</button
+                  ><button type="button" data-v="0">No</button>
+                </div>
+              </li>
+              <li>
+                <p>
+                  Can someone book from your site on their phone in three taps
+                  or fewer?
+                </p>
+                <div class="yn">
+                  <button type="button" data-v="1">Yes</button
+                  ><button type="button" data-v="0">No</button>
+                </div>
+              </li>
+              <li>
+                <p>Did you get a new Google review in the last 30 days?</p>
+                <div class="yn">
+                  <button type="button" data-v="1">Yes</button
+                  ><button type="button" data-v="0">No</button>
+                </div>
+              </li>
+              <li>
+                <p>Have you replied to all your Google reviews?</p>
+                <div class="yn">
+                  <button type="button" data-v="1">Yes</button
+                  ><button type="button" data-v="0">No</button>
+                </div>
+              </li>
+              <li>
+                <p>
+                  Does your Google Business Profile list every service you
+                  offer?
+                </p>
+                <div class="yn">
+                  <button type="button" data-v="1">Yes</button
+                  ><button type="button" data-v="0">No</button>
+                </div>
+              </li>
+              <li>
+                <p>
+                  Does your website name the towns or neighborhoods you serve?
+                </p>
+                <div class="yn">
+                  <button type="button" data-v="1">Yes</button
+                  ><button type="button" data-v="0">No</button>
+                </div>
+              </li>
+              <li>
+                <p>
+                  Ask ChatGPT, Claude, or your AI tool of choice for a provider
+                  of your top treatment near you. Does it mention you?
+                </p>
+                <div class="yn">
+                  <button type="button" data-v="1">Yes</button
+                  ><button type="button" data-v="0">No</button>
+                </div>
+              </li>
+            </ol>
+            <aside class="check__score" aria-live="polite">
+              <div class="ring">
+                <svg viewBox="0 0 120 120" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="ring-grad" x1="0" x2="1" y1="1" y2="0">
+                      <stop offset="0" stop-color="#ee82ee" />
+                      <stop offset="1" stop-color="#ff00ff" />
+                    </linearGradient>
+                  </defs>
+                  <circle class="ring__track" cx="60" cy="60" r="52" />
+                  <circle class="ring__fill" cx="60" cy="60" r="52" />
+                </svg>
+                <div class="ring__label">
+                  <b data-score>0</b><span>of 8</span>
+                </div>
+              </div>
+              <p class="check__answered">
+                <span data-answered>0</span> of 8 answered
+              </p>
+              <p class="check__result" data-result>
+                Answer the questions to see where you stand.
+              </p>
+              <a
+                class="btn btn--primary btn--block"
+                href="https://calendar.app.google/RDgyBsDsH1JB3mun9"
+                target="_blank"
+                rel="noopener"
+                >Walk through your answers on a free call</a
+              >
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 11. FAQ ============ -->
+      <section class="section band-white" aria-labelledby="faq-title">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="faq-title" data-words>Questions owners ask us.</h2>
+          </div>
+          <div class="faq" data-accordion>
+            <details class="faq__item surface" open>
+              <summary>
+                <h5>What does Foreground do?</h5>
+                <span class="faq__plus" aria-hidden="true"></span>
+              </summary>
+              <p class="faq__answer">
+                We make local practices look as good online as their work is in
+                person. That means your website, your Google ranking, your
+                reviews and your booking setup, all working together so people
+                nearby find you and book.
+              </p>
+            </details>
+            <details class="faq__item surface">
+              <summary>
+                <h5>Who do you work with?</h5>
+                <span class="faq__plus" aria-hidden="true"></span>
+              </summary>
+              <p class="faq__answer">
+                Owner-run local businesses. Right now that's mostly med spas and
+                aesthetic practices, from solo injectors to small teams.
+              </p>
+            </details>
+            <details class="faq__item surface">
+              <summary>
+                <h5>Do you manage social media?</h5>
+                <span class="faq__plus" aria-hidden="true"></span>
+              </summary>
+              <p class="faq__answer">
+                No. We focus on the places people go when they're ready to book:
+                Google, AI search, your website and your booking page. Keep
+                doing your Instagram. We'll make sure the people it sends your
+                way can actually book.
+              </p>
+            </details>
+            <details class="faq__item surface">
+              <summary>
+                <h5>I already have a website. Do I need a new one?</h5>
+                <span class="faq__plus" aria-hidden="true"></span>
+              </summary>
+              <p class="faq__answer">
+                Not always. On the free call we'll tell you whether it's worth
+                fixing or worth rebuilding, and why.
+              </p>
+            </details>
+            <details class="faq__item surface">
+              <summary>
+                <h5>How long until I show up higher on Google?</h5>
+                <span class="faq__plus" aria-hidden="true"></span>
+              </summary>
+              <p class="faq__answer">
+                Some fixes show up in weeks. Ranking in a competitive area takes
+                months of steady work. Anyone who promises you a spot is
+                guessing, and we won't.
+              </p>
+            </details>
+            <details class="faq__item surface">
+              <summary>
+                <h5>Do I have to write anything?</h5>
+                <span class="faq__plus" aria-hidden="true"></span>
+              </summary>
+              <p class="faq__answer">
+                No. We ask you questions about your treatments and your clients,
+                then we write it. You review and approve.
+              </p>
+            </details>
+            <details class="faq__item surface">
+              <summary>
+                <h5>Will my site follow medical advertising rules?</h5>
+                <span class="faq__plus" aria-hidden="true"></span>
+              </summary>
+              <p class="faq__answer">
+                Yes. No promised results, accurate credentials, and every claim
+                goes to you for sign-off before it's published. Before and after
+                photos only go up with a signed patient release.
+              </p>
+            </details>
+            <details class="faq__item surface">
+              <summary>
+                <h5>Can I update the site myself afterward?</h5>
+                <span class="faq__plus" aria-hidden="true"></span>
+              </summary>
+              <p class="faq__answer">
+                Yes. We build it to be simple enough that you can change copy,
+                swap photos and add treatments yourself. If you'd rather spend
+                that time on your clients, we can handle updates for you too.
+              </p>
+            </details>
+            <details class="faq__item surface">
+              <summary>
+                <h5>Will this work with my booking platform?</h5>
+                <span class="faq__plus" aria-hidden="true"></span>
+              </summary>
+              <p class="faq__answer">
+                Most likely. We work with the common ones, like Vagaro,
+                Boulevard and Aesthetic Record, and we'll check yours on the
+                call.
+              </p>
+            </details>
+            <details class="faq__item surface">
+              <summary>
+                <h5>What happens on the free call?</h5>
+                <span class="faq__plus" aria-hidden="true"></span>
+              </summary>
+              <p class="faq__answer">
+                We look at your Google listing, your reviews and your site
+                together. You leave knowing what we'd fix first, whether or not
+                you work with us.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 12. Closing call to action ============ -->
+      <section class="section" aria-labelledby="close-title">
+        <div class="container">
+          <div class="closer surface" data-reveal>
+            <div class="closer__rings" aria-hidden="true">
+              <i></i><i></i><i></i>
             </div>
-            <p class="check__answered"><span data-answered>0</span> of 8 answered</p>
-            <p class="check__result" data-result>Answer the questions to see where you stand.</p>
-            <a class="btn btn--primary btn--block" href="https://calendar.app.google/RDgyBsDsH1JB3mun9" target="_blank" rel="noopener">Walk through your answers on a free call</a>
-          </aside>
+            <span class="badge"
+              ><span class="badge__dot"></span>Now booking new clients for
+              January</span
+            >
+            <h2 id="close-title">Let's see how you<br />show up today.</h2>
+            <p class="lead">
+              On a free call, we'll look at three things with you:
+            </p>
+            <ul class="closer__list">
+              <li>
+                Where you show up on the map for your top treatments, and who
+                shows up instead
+              </li>
+              <li>How your reviews stack up against the practices near you</li>
+              <li>Where your website is losing people before they book</li>
+            </ul>
+            <a
+              class="btn btn--primary btn--lg"
+              href="https://calendar.app.google/RDgyBsDsH1JB3mun9"
+              target="_blank"
+              rel="noopener"
+              >Book your free call</a
+            >
+            <p class="closer__small">
+              Free, no pressure, and you keep the advice.
+            </p>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </main>
 
-    <!-- ============ 12. FAQ ============ -->
-    <section class="section band-white" aria-labelledby="faq-title">
-      <div class="container">
-        <div class="section-head">
-          <h2 id="faq-title" data-words>Questions owners ask us.</h2>
-        </div>
-        <div class="faq" data-accordion>
-          <details class="faq__item surface" open>
-            <summary><h5>What does Foreground do?</h5><span class="faq__plus" aria-hidden="true"></span></summary>
-            <p class="faq__answer">We make local practices look as good online as their work is in person. That means your website, your Google ranking, your reviews and your booking setup, all working together so people nearby find you and book.</p>
-          </details>
-          <details class="faq__item surface">
-            <summary><h5>Who do you work with?</h5><span class="faq__plus" aria-hidden="true"></span></summary>
-            <p class="faq__answer">Owner-run local businesses. Right now that's mostly med spas and aesthetic practices, from solo practitioners to small teams.</p>
-          </details>
-          <details class="faq__item surface">
-            <summary><h5>Do you manage social media?</h5><span class="faq__plus" aria-hidden="true"></span></summary>
-            <p class="faq__answer">No. We focus on the places people go when they're ready to book: Google, AI search, your website and your booking page. Keep doing your Instagram. We'll make sure the people it sends your way can actually book. Photography and videography shoots are available upon request.</p>
-          </details>
-          <details class="faq__item surface">
-            <summary><h5>I already have a website. Do I need a new one?</h5><span class="faq__plus" aria-hidden="true"></span></summary>
-            <p class="faq__answer">Not always. On the free call we'll tell you whether it's worth fixing or worth rebuilding, and why.</p>
-          </details>
-          <details class="faq__item surface">
-            <summary><h5>How long until I show up higher on Google?</h5><span class="faq__plus" aria-hidden="true"></span></summary>
-            <p class="faq__answer">Some fixes show up in weeks. Ranking in a competitive area takes months of steady work. Anyone who promises you a spot is guessing, and we won't.</p>
-          </details>
-          <details class="faq__item surface">
-            <summary><h5>Do I have to write anything?</h5><span class="faq__plus" aria-hidden="true"></span></summary>
-            <p class="faq__answer">No. We ask you questions about your treatments and your clients, then we write it. You review and approve.</p>
-          </details>
-          <details class="faq__item surface">
-            <summary><h5>Will my site follow medical advertising rules?</h5><span class="faq__plus" aria-hidden="true"></span></summary>
-            <p class="faq__answer">Yes. No promised results, accurate credentials, and every claim goes to you for sign-off before it's published. Before and after photos only go up with a signed patient release.</p>
-          </details>
-          <details class="faq__item surface">
-            <summary><h5>Can I update the site myself afterward?</h5><span class="faq__plus" aria-hidden="true"></span></summary>
-            <p class="faq__answer">Yes. We build it to be simple enough that you can change copy, swap photos and add treatments yourself. If you'd rather spend that time on your clients, we can handle updates for you too.</p>
-          </details>
-          <details class="faq__item surface">
-            <summary><h5>Will this work with my booking platform?</h5><span class="faq__plus" aria-hidden="true"></span></summary>
-            <p class="faq__answer">Most likely. We work with the common ones, like Vagaro, Boulevard and Aesthetic Record, and we'll check yours on the call.</p>
-          </details>
-          <details class="faq__item surface">
-            <summary><h5>What happens on the free call?</h5><span class="faq__plus" aria-hidden="true"></span></summary>
-            <p class="faq__answer">We look at your Google listing, your reviews and your site together. You leave knowing what we'd fix first, whether or not you work with us.</p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ 13. Closing call to action ============ -->
-    <section class="section" aria-labelledby="close-title">
-      <div class="container">
-        <div class="closer surface" data-reveal>
-          <div class="closer__rings" aria-hidden="true"><i></i><i></i><i></i></div>
-          <span class="badge"><span class="badge__dot"></span>Now booking new clients for January</span>
-          <h2 id="close-title">Let's see how you<br>show up today.</h2>
-          <p class="lead">On a free call, we'll look at three things with you:</p>
-          <ul class="closer__list">
-            <li>Where you show up on the map for your top treatments, and who shows up instead</li>
-            <li>How your reviews stack up against the practices near you</li>
-            <li>Where your website is losing people before they book</li>
-          </ul>
-          <a class="btn btn--primary btn--lg" href="https://calendar.app.google/RDgyBsDsH1JB3mun9" target="_blank" rel="noopener">Book your free call</a>
-          <p class="closer__small">Free, no pressure, and you keep the advice.</p>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <site-footer></site-footer>
-</body>
+    <site-footer></site-footer>
+  </body>
 </html>
