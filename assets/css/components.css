@@ -468,7 +468,7 @@ html[data-theme="dark"] .theme-switch__sun { display: block; }
 }
 .theme-switch__menu button:hover { background: var(--color-surface-2); }
 .theme-switch__menu button[aria-checked="true"]::after { content: "✓"; color: var(--color-accent-text, var(--color-accent)); }
-@media (max-width: 809px) { .theme-switch { inset-block-start: calc(10px + var(--header-h) + 12px); } }
+@media (max-width: 809px) { .theme-switch { inset-block-start: calc(10px + var(--header-h) + 18px); } }
 @media (prefers-reduced-motion: reduce) {
   .theme-switch, .theme-switch.is-hidden, .theme-switch__btn { transition: none; transform: none; }
 }
@@ -544,7 +544,7 @@ html[data-theme="dark"] .theme-switch__sun { display: block; }
 .page-hero p { max-width: 560px; margin: 24px auto 0; }
 .page-hero--plain { padding-bottom: 60px; text-align: left; }
 .page-hero--plain p { margin-inline: 0; }
-@media (max-width: 809px) { .page-hero { padding: calc(var(--header-h) + 90px) 0 70px; } }
+@media (max-width: 809px) { .page-hero { padding: calc(var(--header-h) + 120px) 0 70px; } }
 
 /* ---------- Service list ---------- */
 .card-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }

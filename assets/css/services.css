@@ -39,7 +39,7 @@ html[data-theme="light"] .svc-hero { background: linear-gradient(180deg, #fbeefb
 .flow__node:hover { transform: translateY(-2px); }
 .flow__n {
   display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px;
+  font-family: var(--font-display); font-size: 13px;
   background: var(--gradient-accent); color: var(--color-on-accent);
 }
 .flow__name { font-size: 15px; font-weight: 500; color: var(--color-text); }
@@ -56,9 +56,9 @@ html[data-theme="light"] .svc-hero { background: linear-gradient(180deg, #fbeefb
 /* Layout: pinned rail on the left, stages scroll past on the right */
 .stages { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 72px; align-items: start; }
 .stage-rail { position: sticky; top: calc(20px + var(--header-h) + 40px); display: grid; gap: 22px; }
-.stage-rail__title, .stage__label, .svc-acc__n, .svc-acc__inc, .stage-rail__n {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .04em;
-}
+/* Same fonts as the homepage: labels in the body face, numbers in the display face */
+.stage-rail__title, .stage__label, .svc-acc__inc { font-family: var(--font-sans); letter-spacing: .04em; }
+.svc-acc__n, .stage-rail__n { font-family: var(--font-display); letter-spacing: 0; }
 .stage-rail__title { font-size: 12px; text-transform: uppercase; color: var(--color-text-dim); }
 .stage-rail ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .stage-rail__link {
