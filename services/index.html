@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="en" data-root="../">
+<html lang="en" data-root="../" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script src="../assets/js/theme-init.js"></script>
-  <title>Services — Studio</title>
-  <meta name="description" content="Brand identity, graphic design, Framer design and web design services.">
-  <meta property="og:title" content="Services — Studio">
-  <meta property="og:description" content="Brand identity, graphic design, Framer design and web design services.">
-  <meta name="theme-color" content="#000000">
+  <title>Services | Foreground</title>
+  <meta name="description" content="How Foreground helps med spas get found, look the part and get booked: ten services in three stages.">
+  <meta property="og:title" content="Services | Foreground">
+  <meta property="og:description" content="How Foreground helps med spas get found, look the part and get booked: ten services in three stages.">
+  <meta name="theme-color" content="#f5f5f7">
   <link rel="icon" type="image/png" href="../assets/img/brand/favicon.png">
   <link rel="apple-touch-icon" href="../assets/img/brand/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,7 +16,9 @@
   <link rel="stylesheet" href="../assets/css/tokens.css">
   <link rel="stylesheet" href="../assets/css/base.css">
   <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/home.css">
   <link rel="stylesheet" href="../assets/css/home-light.css">
+  <link rel="stylesheet" href="../assets/css/services.css">
   <script type="module" src="../assets/js/main.js"></script>
 </head>
 <body>
@@ -24,34 +26,214 @@
   <site-header active="services"></site-header>
 
   <main id="main">
-    <section class="page-hero">
-      <div class="page-hero__bg"><img src="../assets/img/hero-services.jpg" alt="Chair" width="1280" height="600"></div>
+
+    <!-- ============ Hero ============ -->
+    <section class="svc-hero">
+      <div class="svc-hero__grid" aria-hidden="true"></div>
       <div class="container">
-        <h1 data-reveal>Services</h1>
-        <p class="lead" data-reveal>From branding to websites, we deliver high-impact design solutions that scale with your business—fast, flexible, and on demand.</p>
+        <p class="eyebrow" data-reveal><span class="eyebrow__dot"></span>Services</p>
+        <h1 class="svc-hero__title" data-reveal>From searched<br>to <span class="grad-text">booked</span>, in three stages.</h1>
+        <p class="lead svc-hero__lead" data-reveal>Ten services, one path. We get your practice found, make it look as good as your work, and turn first visits into regulars.</p>
+        <nav class="flow" aria-label="The three stages" data-reveal>
+          <a class="flow__node" href="#get-found"><span class="flow__n">01</span><span class="flow__name">Get found</span></a><span class="flow__line" aria-hidden="true"></span>
+          <a class="flow__node" href="#look-the-part"><span class="flow__n">02</span><span class="flow__name">Look the part</span></a><span class="flow__line" aria-hidden="true"></span>
+          <a class="flow__node" href="#get-booked"><span class="flow__n">03</span><span class="flow__name">Get booked and keep them</span></a>
+        </nav>
       </div>
     </section>
 
-    <section class="section" style="padding-top:0">
-      <div class="container card-grid">
-          <a class="service-card surface" href="brand-identity/" data-reveal>
-            <img src="../assets/img/service-brand-identity.jpg" alt="Brand Identity" width="150" height="127" loading="lazy">
-            <div><h4>Brand Identity</h4><p>Craft a strong, cohesive visual identity that sets your brand apart and builds lasting recognition.</p></div>
-          </a>
-          <a class="service-card surface" href="graphic-design/" data-reveal>
-            <img src="../assets/img/service-graphic-design.jpg" alt="Graphic Design" width="150" height="127" loading="lazy">
-            <div><h4>Graphic Design</h4><p>High-impact visuals for digital and print that elevate your brand and communicate with clarity.</p></div>
-          </a>
-          <a class="service-card surface" href="framer-design/" data-reveal>
-            <img src="../assets/img/service-framer-design.jpg" alt="Framer Design" width="150" height="127" loading="lazy">
-            <div><h4>Framer Design</h4><p>Interactive, responsive websites built in Framer—blending clean design with powerful no-code functionality.</p></div>
-          </a>
-          <a class="service-card surface" href="web-design/" data-reveal>
-            <img src="../assets/img/service-web-design.jpg" alt="Web Design" width="150" height="127" loading="lazy">
-            <div><h4>Web Design</h4><p>Custom websites designed to impress clients, convert, and scale—built with strategy, not just style.</p></div>
-          </a>
+    <!-- ============ Stages: pinned rail + accordions ============ -->
+    <section class="section stages-wrap" aria-label="Services by stage">
+      <div class="container stages" data-stages>
+        <aside class="stage-rail" aria-label="Jump to a stage">
+          <p class="stage-rail__title">The path</p>
+          <ol>
+            <li><a class="stage-rail__link" href="#get-found" data-stage-link><span class="stage-rail__n">01</span><span class="stage-rail__name">Get found</span><span class="stage-rail__short">Get found</span><span class="stage-rail__bar" aria-hidden="true"></span></a></li>
+            <li><a class="stage-rail__link" href="#look-the-part" data-stage-link><span class="stage-rail__n">02</span><span class="stage-rail__name">Look the part</span><span class="stage-rail__short">Look the part</span><span class="stage-rail__bar" aria-hidden="true"></span></a></li>
+            <li><a class="stage-rail__link" href="#get-booked" data-stage-link><span class="stage-rail__n">03</span><span class="stage-rail__name">Get booked and keep them</span><span class="stage-rail__short">Get booked</span><span class="stage-rail__bar" aria-hidden="true"></span></a></li>
+          </ol>
+          <a class="btn btn--primary stage-rail__cta" href="https://calendar.app.google/RDgyBsDsH1JB3mun9" target="_blank" rel="noopener">Book a free call</a>
+        </aside>
+        <div class="stages__panels">
+          <section class="stage" id="get-found" aria-labelledby="get-found-title">
+            <p class="stage__label"><span>01</span> Stage 1 of 3</p>
+            <h2 id="get-found-title" class="stage__title">Get found.</h2>
+            <p class="stage__line">Be the first name they see.</p>
+            <p class="stage__intro">When someone nearby searches for Botox, a facial or a med spa near me, you should be in the answer: on Google, on the map and in AI tools like ChatGPT.</p>
+            <div class="svc-acc" data-accordion>
+              <details class="svc-acc__item" open>
+                <summary>
+                  <span class="svc-acc__n">01.1</span>
+                  <span class="svc-acc__head"><span class="svc-acc__name">SEO, GEO and AEO</span><span class="svc-acc__line">Rank on Google. Get named by AI.</span></span>
+                  <span class="svc-acc__plus" aria-hidden="true"></span>
+                </summary>
+                <div class="svc-acc__body">
+                  <div class="svc-acc__icon"><svg class="svc-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5.5 5.5"/><path d="M8 10.5h5M10.5 8v5"/></svg></div>
+                  <div>
+                    <p>We fix what search engines and AI assistants can't read, build treatment and location pages around what your clients actually search, and structure your answers so tools like ChatGPT and Google's AI Overviews can cite you.</p>
+                    <p class="svc-acc__inc">Includes</p>
+                    <ul class="svc-acc__list"><li>Technical audit and fixes</li><li>Treatment and location pages</li><li>Answers structured for AI search</li></ul>
+                  </div>
+                </div>
+              </details>
+              <details class="svc-acc__item">
+                <summary>
+                  <span class="svc-acc__n">01.2</span>
+                  <span class="svc-acc__head"><span class="svc-acc__name">Google Business Profile</span><span class="svc-acc__line">Own the map.</span></span>
+                  <span class="svc-acc__plus" aria-hidden="true"></span>
+                </summary>
+                <div class="svc-acc__body">
+                  <div class="svc-acc__icon"><svg class="svc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/></svg></div>
+                  <div>
+                    <p>Your profile is often the first thing people see, before your website. We keep categories, services, photos and hours accurate, post updates, and help you ask for and reply to reviews.</p>
+                    <p class="svc-acc__inc">Includes</p>
+                    <ul class="svc-acc__list"><li>Profile cleanup</li><li>Monthly posts and photos</li><li>Review requests and replies</li></ul>
+                  </div>
+                </div>
+              </details>
+              <details class="svc-acc__item">
+                <summary>
+                  <span class="svc-acc__n">01.3</span>
+                  <span class="svc-acc__head"><span class="svc-acc__name">Paid search and social ads</span><span class="svc-acc__line">Fill the calendar when you need to.</span></span>
+                  <span class="svc-acc__plus" aria-hidden="true"></span>
+                </summary>
+                <div class="svc-acc__body">
+                  <div class="svc-acc__icon"><svg class="svc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14V10l11-5v14L4 14Z"/><path d="M15 9a3 3 0 0 1 0 6"/><path d="M7 14.5 8.5 20h3l-1.4-5"/></svg></div>
+                  <div>
+                    <p>Google and Meta campaigns aimed at booked consults, not clicks. We follow the ad platforms' rules for medical and cosmetic services, and you see what each booking cost.</p>
+                    <p class="svc-acc__inc">Includes</p>
+                    <ul class="svc-acc__list"><li>Google Search and local ads</li><li>Instagram and Facebook campaigns</li><li>Tracking to booked appointments</li></ul>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </section>
+          <section class="stage" id="look-the-part" aria-labelledby="look-the-part-title">
+            <p class="stage__label"><span>02</span> Stage 2 of 3</p>
+            <h2 id="look-the-part-title" class="stage__title">Look the part.</h2>
+            <p class="stage__line">Look as good online as your work does in person.</p>
+            <p class="stage__intro">Clients judge a practice in seconds. A dated site, stock photos or a quiet Instagram tells them you're not the one, no matter how good your results are.</p>
+            <div class="svc-acc" data-accordion>
+              <details class="svc-acc__item" open>
+                <summary>
+                  <span class="svc-acc__n">02.1</span>
+                  <span class="svc-acc__head"><span class="svc-acc__name">Website uplift</span><span class="svc-acc__line">A site built to book.</span></span>
+                  <span class="svc-acc__plus" aria-hidden="true"></span>
+                </summary>
+                <div class="svc-acc__body">
+                  <div class="svc-acc__icon"><svg class="svc-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M3 9h18"/><path d="M6.5 6.8h.01M9 6.8h.01"/></svg></div>
+                  <div>
+                    <p>We rebuild or refresh your site so it's fast, clear on a phone and made to turn visitors into appointments, with pages you can update yourself.</p>
+                    <p class="svc-acc__inc">Includes</p>
+                    <ul class="svc-acc__list"><li>Mobile-first design</li><li>A page for every treatment</li><li>Easy edits without a developer</li></ul>
+                  </div>
+                </div>
+              </details>
+              <details class="svc-acc__item">
+                <summary>
+                  <span class="svc-acc__n">02.2</span>
+                  <span class="svc-acc__head"><span class="svc-acc__name">Photography and videography</span><span class="svc-acc__line">Real people. Real space. Real results.</span></span>
+                  <span class="svc-acc__plus" aria-hidden="true"></span>
+                </summary>
+                <div class="svc-acc__body">
+                  <div class="svc-acc__icon"><svg class="svc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h3l1.6-2.5h6.8L17 8.5h3v10.5H4Z"/><circle cx="12" cy="13.3" r="3.4"/></svg></div>
+                  <div>
+                    <p>We shoot your team, your space and your treatments, then cut short videos for reels and your site. Patient content is consent-first, always.</p>
+                    <p class="svc-acc__inc">Includes</p>
+                    <ul class="svc-acc__list"><li>Team and provider portraits</li><li>Space and treatment shoots</li><li>Short-form video for reels</li></ul>
+                  </div>
+                </div>
+              </details>
+              <details class="svc-acc__item">
+                <summary>
+                  <span class="svc-acc__n">02.3</span>
+                  <span class="svc-acc__head"><span class="svc-acc__name">Social media content</span><span class="svc-acc__line">Show up without living on your phone.</span></span>
+                  <span class="svc-acc__plus" aria-hidden="true"></span>
+                </summary>
+                <div class="svc-acc__body">
+                  <div class="svc-acc__icon"><svg class="svc-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><path d="M16.6 7.4h.01"/></svg></div>
+                  <div>
+                    <p>We plan, create and draft your monthly posts and reels in your voice. You approve everything before it goes live.</p>
+                    <p class="svc-acc__inc">Includes</p>
+                    <ul class="svc-acc__list"><li>Monthly content plan</li><li>Reels, carousels and captions</li><li>Scheduling, with your approval</li></ul>
+                  </div>
+                </div>
+              </details>
+              <details class="svc-acc__item">
+                <summary>
+                  <span class="svc-acc__n">02.4</span>
+                  <span class="svc-acc__head"><span class="svc-acc__name">Visual identity</span><span class="svc-acc__line">A brand that looks like your work.</span></span>
+                  <span class="svc-acc__plus" aria-hidden="true"></span>
+                </summary>
+                <div class="svc-acc__body">
+                  <div class="svc-acc__icon"><svg class="svc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 20 8v8l-8 4.5L4 16V8Z"/><path d="M12 3.5v17M4 8l8 4.5L20 8"/></svg></div>
+                  <div>
+                    <p>Logo, colors, type and simple guidelines, so your site, social and printed pieces all feel like one practice.</p>
+                    <p class="svc-acc__inc">Includes</p>
+                    <ul class="svc-acc__list"><li>Logo and brand marks</li><li>Color and type system</li><li>A one-page brand guide</li></ul>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </section>
+          <section class="stage" id="get-booked" aria-labelledby="get-booked-title">
+            <p class="stage__label"><span>03</span> Stage 3 of 3</p>
+            <h2 id="get-booked-title" class="stage__title">Get booked and keep them.</h2>
+            <p class="stage__line">Turn interest into appointments, and appointments into regulars.</p>
+            <p class="stage__intro">Getting found is half the job. The other half is making booking effortless and bringing clients back for their next treatment.</p>
+            <div class="svc-acc" data-accordion>
+              <details class="svc-acc__item" open>
+                <summary>
+                  <span class="svc-acc__n">03.1</span>
+                  <span class="svc-acc__head"><span class="svc-acc__name">Booking platform setup</span><span class="svc-acc__line">Book in three taps.</span></span>
+                  <span class="svc-acc__plus" aria-hidden="true"></span>
+                </summary>
+                <div class="svc-acc__body">
+                  <div class="svc-acc__icon"><svg class="svc-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/></svg></div>
+                  <div>
+                    <p>We set up or clean up the booking tool you use, or help you pick one, and connect it to every button on your site, your Google profile and Instagram.</p>
+                    <p class="svc-acc__inc">Includes</p>
+                    <ul class="svc-acc__list"><li>Setup or cleanup of your booking tool</li><li>Deposits and intake forms</li><li>Book buttons everywhere clients look</li></ul>
+                  </div>
+                </div>
+              </details>
+              <details class="svc-acc__item">
+                <summary>
+                  <span class="svc-acc__n">03.2</span>
+                  <span class="svc-acc__head"><span class="svc-acc__name">SMS marketing</span><span class="svc-acc__line">Bring them back on time.</span></span>
+                  <span class="svc-acc__plus" aria-hidden="true"></span>
+                </summary>
+                <div class="svc-acc__body">
+                  <div class="svc-acc__icon"><svg class="svc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V17H6.5A2.5 2.5 0 0 1 4 14.5Z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg></div>
+                  <div>
+                    <p>Reminders, rebooking nudges and membership or seasonal offers by text, sent only to clients who opted in.</p>
+                    <p class="svc-acc__inc">Includes</p>
+                    <ul class="svc-acc__list"><li>Appointment reminders</li><li>Rebooking and win-back texts</li><li>Opt-in and consent handled</li></ul>
+                  </div>
+                </div>
+              </details>
+              <details class="svc-acc__item">
+                <summary>
+                  <span class="svc-acc__n">03.3</span>
+                  <span class="svc-acc__head"><span class="svc-acc__name">Google Analytics monitoring</span><span class="svc-acc__line">Know what's working.</span></span>
+                  <span class="svc-acc__plus" aria-hidden="true"></span>
+                </summary>
+                <div class="svc-acc__body">
+                  <div class="svc-acc__icon"><svg class="svc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><rect x="5.5" y="12" width="3" height="5.5" rx="1"/><rect x="10.5" y="8" width="3" height="9.5" rx="1"/><rect x="15.5" y="4.5" width="3" height="13" rx="1"/></svg></div>
+                  <div>
+                    <p>We set up tracking for calls, forms and bookings, then send you a short monthly report in plain English: what's working, what isn't and what we'll do next.</p>
+                    <p class="svc-acc__inc">Includes</p>
+                    <ul class="svc-acc__list"><li>Analytics and conversion setup</li><li>Call, form and booking tracking</li><li>Monthly plain-English report</li></ul>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </section>
+        </div>
       </div>
     </section>
+
+    <cta-section heading="Not sure where to start?" text="Book a free 20-minute call. We'll look at your site, your Google profile and your Instagram, and tell you which stage to fix first." button="Book a free call" href="https://calendar.app.google/RDgyBsDsH1JB3mun9"></cta-section>
 
   </main>
 

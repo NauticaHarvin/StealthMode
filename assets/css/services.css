@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Services page concepts (services/stages/ and services/story/).
+   Services page (services/index.html): three stages with a pinned rail.
    Uses the shared tokens, so it follows the light and dark themes.
    ========================================================================== */
 
@@ -21,16 +21,12 @@ html[data-theme="light"] .svc-hero { background: linear-gradient(180deg, #fbeefb
 .svc-hero .eyebrow { justify-self: start; }
 .svc-hero .container { display: grid; gap: 26px; justify-items: start; }
 .svc-hero__title { font-size: clamp(40px, 6.2vw, 80px); line-height: 1.04; letter-spacing: -0.035em; max-width: 15ch; }
-.svc-hero--why .svc-hero__title { max-width: 18ch; }
 .svc-hero__lead { max-width: 620px; }
-.svc-hero__ctas { display: flex; flex-wrap: wrap; gap: 12px; }
 
 /* Shared icon */
 .svc-icon { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
-/* ==========================================================================
-   VERSION A: three stages
-   ========================================================================== */
+/* ---------- Three stages ---------- */
 
 /* Hero flow: 01 → 02 → 03 */
 .flow { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
@@ -129,49 +125,9 @@ html[data-theme="light"] .svc-hero { background: linear-gradient(180deg, #fbeefb
 .svc-acc__list { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .svc-acc__list li { padding: 6px 12px; border-radius: 8px; font-size: 14px; color: var(--color-text); background: var(--color-surface-2); }
 
-/* ==========================================================================
-   VERSION B: why / proof / what we do
-   ========================================================================== */
-.why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-.why { padding: 34px; display: grid; gap: 12px; align-content: start; }
-.why__n { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; color: var(--color-accent-text, var(--color-accent)); }
-.why h3 { font-size: 22px; line-height: 1.3; }
-.why-proof__label {
-  margin: 70px 0 20px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--color-text-dim);
-}
-
-.svc-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.svc-card { padding: 28px; display: grid; gap: 10px; align-content: start; transition: transform .3s ease; }
-.svc-card:hover { transform: translateY(-3px); }
-.svc-card__top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-.svc-card__icon {
-  display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px;
-  color: var(--color-on-accent); background: var(--gradient-accent);
-}
-.svc-card__stage {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px;
-  letter-spacing: .04em; text-transform: uppercase; color: var(--color-text-dim);
-}
-.svc-card__name { font-size: 21px; line-height: 1.3; }
-.svc-card__line { color: var(--color-text); font-weight: 500; }
-.svc-card__body { font-size: 15px; line-height: 1.7; }
-/* Pairs with the 10th service so the last row is full */
-.svc-card--cta {
-  grid-column: span 2; align-content: center; gap: 12px; padding: 34px 38px;
-  background:
-    radial-gradient(120% 140% at 100% 0%, rgba(var(--color-accent-rgb), .16), transparent 60%),
-    var(--color-surface);
-  box-shadow: var(--shadow-inset), 0 0 0 1px rgba(var(--color-accent-rgb), .25);
-}
-.svc-card--cta .svc-card__name { font-size: 26px; max-width: 22ch; }
-.svc-card--cta .svc-card__body { max-width: 460px; }
-
 /* ---------- Responsive ---------- */
 @media (max-width: 1199px) {
   .stages { grid-template-columns: 230px minmax(0, 1fr); gap: 48px; }
-  .why-grid, .svc-cards { grid-template-columns: 1fr 1fr; }
-  .svc-card--cta { grid-column: span 1; }
 }
 @media (max-width: 809px) {
   .svc-hero { padding: calc(var(--header-h) + 80px) 0 60px; }
@@ -196,10 +152,6 @@ html[data-theme="light"] .svc-hero { background: linear-gradient(180deg, #fbeefb
   .svc-acc__n { display: none; }
   .svc-acc__body { grid-template-columns: 1fr; padding: 0 18px 20px; }
   .svc-acc__name { font-size: 19px; }
-  .why-grid, .svc-cards { grid-template-columns: 1fr; }
-  .why { padding: 26px; }
-  .svc-card--cta { padding: 28px; }
-  .svc-card--cta .svc-card__name { font-size: 22px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .flow__line::after { animation: none; }
