@@ -1,20 +1,20 @@
 <!doctype html>
-<html lang="en" data-root="../">
+<html lang="en" data-root="../" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script src="../assets/js/theme-init.js"></script>
-    <title>About Us — Studio</title>
+    <title>About | Foreground</title>
     <meta
       name="description"
-      content="Websites, local search, and social for med spas and independent businesses."
+      content="Meet Francis and Nautica, the founders of Foreground, and why we help med spas get found, look the part and get booked."
     />
-    <meta property="og:title" content="About Us — Studio" />
+    <meta property="og:title" content="About | Foreground" />
     <meta
       property="og:description"
-      content="Websites, local search, and social for med spas and independent businesses."
+      content="Meet Francis and Nautica, the founders of Foreground, and why we help med spas get found, look the part and get booked."
     />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#f5f5f7" />
     <link rel="icon" type="image/png" href="../assets/img/brand/favicon.png" />
     <link
       rel="apple-touch-icon"
@@ -24,37 +24,33 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="../assets/css/tokens.css" />
     <link rel="stylesheet" href="../assets/css/base.css" />
-    <link rel="stylesheet" href="../assets/css/components.css" />
-    <link rel="stylesheet" href="../assets/css/home-light.css" />
+    <link rel="stylesheet" href="../assets/css/components.css?v=20261209h" />
+    <link rel="stylesheet" href="../assets/css/home.css?v=20261209h" />
+    <link rel="stylesheet" href="../assets/css/home-light.css?v=20261209h" />
     <script type="module" src="../assets/js/main.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <site-header active="about"></site-header>
 
-    <main id="main">
-      <section class="page-hero">
-        <div class="page-hero__bg">
-          <img
-            src="../assets/img/hero-about.jpg"
-            alt="Office space"
-            width="1280"
-            height="600"
-          />
-        </div>
+    <main id="main" class="page-grid">
+      <section class="pill-hero">
+        <div class="pill-hero__grid" aria-hidden="true"></div>
         <div class="container">
-          <h1 data-reveal>About Us</h1>
-          <p class="lead" data-reveal>
-            We are a subscription-based web design agency, delivering
-            high-quality, scalable websites designed to drive results and grow
-            your business.
+          <span class="badge" data-reveal><span class="badge__dot"></span>About us</span>
+          <h1 class="pill-hero__title" data-reveal>
+            We started Foreground for owners <span class="grad-text">like you</span>.
+          </h1>
+          <p class="lead pill-hero__lead" data-reveal>
+            Foreground is a two-person studio helping med spas get found, look
+            the part and get booked. Here's who we are and why we do it.
           </p>
         </div>
       </section>
 
       <!-- ============ Why we started Foreground (moved from the homepage) ============ -->
       <section
-        class="section band-white"
+        class="section"
         id="why-we-started"
         aria-labelledby="note-title"
       >
@@ -76,12 +72,7 @@
               </figure>
             </div>
             <div class="note__body">
-              <p class="eyebrow">
-                <span class="eyebrow__dot"></span>Why we started Foreground
-              </p>
-              <h2 id="note-title" class="note__title">
-                A note from Francis and Nautica.
-              </h2>
+              <h3 id="note-title" class="note__title">A note from Francis and Nautica.</h3>
               <p>
                 We kept meeting the same kind of owner. Brilliant at their
                 craft, booked solid with the clients who already knew them, and
