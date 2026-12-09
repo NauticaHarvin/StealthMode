@@ -185,6 +185,47 @@ function initStages() {
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onScroll);
   update();
+
+  /* Service links under each stage (1.1, 1.2…): open that accordion item
+     (initFaq closes the others in its group), then scroll to it. */
+  const subLinks = [...root.querySelectorAll("[data-acc-link]")];
+  const markOpen = () =>
+    subLinks.forEach((a) => {
+      const item = document.querySelector(a.getAttribute("href"));
+      a.classList.toggle("is-open", !!item?.open);
+    });
+  const openItem = (item, scroll) => {
+    item.open = true;
+    if (!scroll) return;
+    // Wait a frame so the item that just closed doesn't shift the target.
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() =>
+        item.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" })
+      )
+    );
+  };
+  subLinks.forEach((a) =>
+    a.addEventListener("click", (e) => {
+      const item = document.querySelector(a.getAttribute("href"));
+      if (!item) return;
+      e.preventDefault();
+      history.replaceState(null, "", a.getAttribute("href"));
+      openItem(item, true);
+    })
+  );
+  // One shared state for the whole page: opening any service closes every
+  // other one, across all three stages, so only one is ever open.
+  const allItems = [...root.querySelectorAll("details")];
+  allItems.forEach((d) =>
+    d.addEventListener("toggle", () => {
+      if (d.open) allItems.forEach((other) => other !== d && (other.open = false));
+      markOpen();
+    })
+  );
+  // Deep link, e.g. /services/#photo-video opens that service.
+  const fromHash = location.hash ? document.getElementById(location.hash.slice(1)) : null;
+  if (fromHash?.matches("details") && root.contains(fromHash)) openItem(fromHash, true);
+  markOpen();
 }
 
 /* ---------- Contact form ----------

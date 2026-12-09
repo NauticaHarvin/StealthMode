@@ -18,8 +18,8 @@
   <link rel="stylesheet" href="../assets/css/components.css">
   <link rel="stylesheet" href="../assets/css/home.css">
   <link rel="stylesheet" href="../assets/css/home-light.css">
-  <link rel="stylesheet" href="../assets/css/services.css">
-  <script type="module" src="../assets/js/main.js"></script>
+  <link rel="stylesheet" href="../assets/css/services.css?v=20261209c">
+  <script type="module" src="../assets/js/main.js?v=20261209c"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -31,7 +31,7 @@
     <section class="svc-hero">
       <div class="svc-hero__grid" aria-hidden="true"></div>
       <div class="container">
-        <p class="eyebrow" data-reveal><span class="eyebrow__dot"></span>Services</p>
+        <span class="badge svc-hero__badge" data-reveal><span class="badge__dot"></span>Services</span>
         <h1 class="svc-hero__title" data-reveal>From searched<br>to <span class="grad-text">booked</span>, in three stages.</h1>
         <p class="lead svc-hero__lead" data-reveal>Ten services, one path. We get your practice found, make it look as good as your work, and turn first visits into regulars.</p>
         <nav class="flow" aria-label="The three stages" data-reveal>
@@ -48,9 +48,25 @@
         <aside class="stage-rail" aria-label="Jump to a stage">
           <p class="stage-rail__title">The path</p>
           <ol>
-            <li><a class="stage-rail__link" href="#get-found" data-stage-link><span class="stage-rail__n">01</span><span class="stage-rail__name">Get found</span><span class="stage-rail__short">Get found</span><span class="stage-rail__bar" aria-hidden="true"></span></a></li>
-            <li><a class="stage-rail__link" href="#look-the-part" data-stage-link><span class="stage-rail__n">02</span><span class="stage-rail__name">Look the part</span><span class="stage-rail__short">Look the part</span><span class="stage-rail__bar" aria-hidden="true"></span></a></li>
-            <li><a class="stage-rail__link" href="#get-booked" data-stage-link><span class="stage-rail__n">03</span><span class="stage-rail__name">Get booked and keep them</span><span class="stage-rail__short">Get booked</span><span class="stage-rail__bar" aria-hidden="true"></span></a></li>
+            <li class="stage-rail__item"><a class="stage-rail__link" href="#get-found" data-stage-link><span class="stage-rail__n">01</span><span class="stage-rail__name">Get found</span><span class="stage-rail__short">Get found</span><span class="stage-rail__bar" aria-hidden="true"></span></a>
+              <div class="stage-rail__jumps">
+                <a class="stage-rail__jump" href="#seo-geo-aeo" data-acc-link title="SEO, GEO and AEO" aria-label="1.1 SEO, GEO and AEO">1.1</a>
+                <a class="stage-rail__jump" href="#google-business-profile" data-acc-link title="Google Business Profile" aria-label="1.2 Google Business Profile">1.2</a>
+                <a class="stage-rail__jump" href="#paid-ads" data-acc-link title="Paid ads" aria-label="1.3 Paid ads">1.3</a>
+              </div></li>
+            <li class="stage-rail__item"><a class="stage-rail__link" href="#look-the-part" data-stage-link><span class="stage-rail__n">02</span><span class="stage-rail__name">Look the part</span><span class="stage-rail__short">Look the part</span><span class="stage-rail__bar" aria-hidden="true"></span></a>
+              <div class="stage-rail__jumps">
+                <a class="stage-rail__jump" href="#website-uplift" data-acc-link title="Website uplift" aria-label="2.1 Website uplift">2.1</a>
+                <a class="stage-rail__jump" href="#photo-video" data-acc-link title="Photo and video" aria-label="2.2 Photo and video">2.2</a>
+                <a class="stage-rail__jump" href="#social-content" data-acc-link title="Social content" aria-label="2.3 Social content">2.3</a>
+                <a class="stage-rail__jump" href="#visual-identity" data-acc-link title="Visual identity" aria-label="2.4 Visual identity">2.4</a>
+              </div></li>
+            <li class="stage-rail__item"><a class="stage-rail__link" href="#get-booked" data-stage-link><span class="stage-rail__n">03</span><span class="stage-rail__name">Get booked and keep them</span><span class="stage-rail__short">Get booked</span><span class="stage-rail__bar" aria-hidden="true"></span></a>
+              <div class="stage-rail__jumps">
+                <a class="stage-rail__jump" href="#booking-setup" data-acc-link title="Booking setup" aria-label="3.1 Booking setup">3.1</a>
+                <a class="stage-rail__jump" href="#sms-marketing" data-acc-link title="SMS marketing" aria-label="3.2 SMS marketing">3.2</a>
+                <a class="stage-rail__jump" href="#analytics" data-acc-link title="Analytics" aria-label="3.3 Analytics">3.3</a>
+              </div></li>
           </ol>
           <a class="btn btn--primary stage-rail__cta" href="https://cal.com/foregroundagency/30min" target="_blank" rel="noopener" data-book>Book a free call</a>
         </aside>
@@ -61,9 +77,9 @@
             <p class="stage__line">Be the first name they see.</p>
             <p class="stage__intro">When someone nearby searches for Botox, a facial or a med spa near me, you should be in the answer: on Google, on the map and in AI tools like ChatGPT.</p>
             <div class="svc-acc" data-accordion>
-              <details class="svc-acc__item" open>
+              <details class="svc-acc__item" id="seo-geo-aeo" open>
                 <summary>
-                  <span class="svc-acc__n">01.1</span>
+                  <span class="svc-acc__n">1.1</span>
                   <span class="svc-acc__head"><span class="svc-acc__name">SEO, GEO and AEO</span><span class="svc-acc__line">Rank on Google. Get named by AI.</span></span>
                   <span class="svc-acc__plus" aria-hidden="true"></span>
                 </summary>
@@ -76,9 +92,9 @@
                   </div>
                 </div>
               </details>
-              <details class="svc-acc__item">
+              <details class="svc-acc__item" id="google-business-profile">
                 <summary>
-                  <span class="svc-acc__n">01.2</span>
+                  <span class="svc-acc__n">1.2</span>
                   <span class="svc-acc__head"><span class="svc-acc__name">Google Business Profile</span><span class="svc-acc__line">Own the map.</span></span>
                   <span class="svc-acc__plus" aria-hidden="true"></span>
                 </summary>
@@ -91,9 +107,9 @@
                   </div>
                 </div>
               </details>
-              <details class="svc-acc__item">
+              <details class="svc-acc__item" id="paid-ads">
                 <summary>
-                  <span class="svc-acc__n">01.3</span>
+                  <span class="svc-acc__n">1.3</span>
                   <span class="svc-acc__head"><span class="svc-acc__name">Paid search and social ads</span><span class="svc-acc__line">Fill the calendar when you need to.</span></span>
                   <span class="svc-acc__plus" aria-hidden="true"></span>
                 </summary>
@@ -114,9 +130,9 @@
             <p class="stage__line">Look as good online as your work does in person.</p>
             <p class="stage__intro">Clients judge a practice in seconds. A dated site, stock photos or a quiet Instagram tells them you're not the one, no matter how good your results are.</p>
             <div class="svc-acc" data-accordion>
-              <details class="svc-acc__item" open>
+              <details class="svc-acc__item" id="website-uplift">
                 <summary>
-                  <span class="svc-acc__n">02.1</span>
+                  <span class="svc-acc__n">2.1</span>
                   <span class="svc-acc__head"><span class="svc-acc__name">Website uplift</span><span class="svc-acc__line">A site built to book.</span></span>
                   <span class="svc-acc__plus" aria-hidden="true"></span>
                 </summary>
@@ -129,10 +145,10 @@
                   </div>
                 </div>
               </details>
-              <details class="svc-acc__item">
+              <details class="svc-acc__item" id="photo-video">
                 <summary>
-                  <span class="svc-acc__n">02.2</span>
-                  <span class="svc-acc__head"><span class="svc-acc__name">Photography and videography</span><span class="svc-acc__line">Real people. Real space. Real results.</span></span>
+                  <span class="svc-acc__n">2.2</span>
+                  <span class="svc-acc__head"><span class="svc-acc__name">Photography and videography<sup class="svc-acc__mark" aria-hidden="true">*</sup></span><span class="svc-acc__line">Real people. Real space. Real results.</span></span>
                   <span class="svc-acc__plus" aria-hidden="true"></span>
                 </summary>
                 <div class="svc-acc__body">
@@ -141,27 +157,28 @@
                     <p>We shoot your team, your space and your treatments, then cut short videos for reels and your site. Patient content is consent-first, always.</p>
                     <p class="svc-acc__inc">Includes</p>
                     <ul class="svc-acc__list"><li>Team and provider portraits</li><li>Space and treatment shoots</li><li>Short-form video for reels</li></ul>
+                    <p class="svc-acc__note"><span aria-hidden="true">*</span> Shoots are available across the greater Chicago area only.</p>
                   </div>
                 </div>
               </details>
-              <details class="svc-acc__item">
+              <details class="svc-acc__item" id="social-content">
                 <summary>
-                  <span class="svc-acc__n">02.3</span>
-                  <span class="svc-acc__head"><span class="svc-acc__name">Social media content</span><span class="svc-acc__line">Show up without living on your phone.</span></span>
+                  <span class="svc-acc__n">2.3</span>
+                  <span class="svc-acc__head"><span class="svc-acc__name">Social media content</span><span class="svc-acc__line">Content that's ready to post.</span></span>
                   <span class="svc-acc__plus" aria-hidden="true"></span>
                 </summary>
                 <div class="svc-acc__body">
                   <div class="svc-acc__icon"><svg class="svc-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><path d="M16.6 7.4h.01"/></svg></div>
                   <div>
-                    <p>We plan, create and draft your monthly posts and reels in your voice. You approve everything before it goes live.</p>
+                    <p>We shoot professional photos and video at your practice, then edit them into posts and reels your team can use across your social channels. Your team keeps the account, the posting and the conversations with clients; we make sure what goes out looks like your practice.</p>
                     <p class="svc-acc__inc">Includes</p>
-                    <ul class="svc-acc__list"><li>Monthly content plan</li><li>Reels, carousels and captions</li><li>Scheduling, with your approval</li></ul>
+                    <ul class="svc-acc__list"><li>A monthly content pack</li><li>Reels, carousels and captions</li><li>A simple posting plan for your team</li></ul>
                   </div>
                 </div>
               </details>
-              <details class="svc-acc__item">
+              <details class="svc-acc__item" id="visual-identity">
                 <summary>
-                  <span class="svc-acc__n">02.4</span>
+                  <span class="svc-acc__n">2.4</span>
                   <span class="svc-acc__head"><span class="svc-acc__name">Visual identity</span><span class="svc-acc__line">A brand that looks like your work.</span></span>
                   <span class="svc-acc__plus" aria-hidden="true"></span>
                 </summary>
@@ -182,9 +199,9 @@
             <p class="stage__line">Turn interest into appointments, and appointments into regulars.</p>
             <p class="stage__intro">Getting found is half the job. The other half is making booking effortless and bringing clients back for their next treatment.</p>
             <div class="svc-acc" data-accordion>
-              <details class="svc-acc__item" open>
+              <details class="svc-acc__item" id="booking-setup">
                 <summary>
-                  <span class="svc-acc__n">03.1</span>
+                  <span class="svc-acc__n">3.1</span>
                   <span class="svc-acc__head"><span class="svc-acc__name">Booking platform setup</span><span class="svc-acc__line">Book in three taps.</span></span>
                   <span class="svc-acc__plus" aria-hidden="true"></span>
                 </summary>
@@ -197,9 +214,9 @@
                   </div>
                 </div>
               </details>
-              <details class="svc-acc__item">
+              <details class="svc-acc__item" id="sms-marketing">
                 <summary>
-                  <span class="svc-acc__n">03.2</span>
+                  <span class="svc-acc__n">3.2</span>
                   <span class="svc-acc__head"><span class="svc-acc__name">SMS marketing</span><span class="svc-acc__line">Bring them back on time.</span></span>
                   <span class="svc-acc__plus" aria-hidden="true"></span>
                 </summary>
@@ -212,9 +229,9 @@
                   </div>
                 </div>
               </details>
-              <details class="svc-acc__item">
+              <details class="svc-acc__item" id="analytics">
                 <summary>
-                  <span class="svc-acc__n">03.3</span>
+                  <span class="svc-acc__n">3.3</span>
                   <span class="svc-acc__head"><span class="svc-acc__name">Google Analytics monitoring</span><span class="svc-acc__line">Know what's working.</span></span>
                   <span class="svc-acc__plus" aria-hidden="true"></span>
                 </summary>

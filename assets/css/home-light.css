@@ -474,3 +474,31 @@ html[data-theme="light"] .page-hero h1 {
   background: linear-gradient(180deg, #0b0b10 30%, #5c5c66);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
+
+/* ==========================================================================
+   Mobile and tablet fixes (FA-07). Desktop (1360px and up) is unchanged.
+   ========================================================================== */
+/* Laptop/tablet: the theme switch drops below the nav bar here, so the
+   hero starts lower to leave clear space under it. */
+@media (min-width: 810px) and (max-width: 1359px) {
+  .hero--split { padding-top: calc(var(--header-h) + 130px); }
+}
+@media (max-width: 809px) {
+  /* Room for the theme switch between the nav bar and the hero */
+  .hero--split { padding-top: calc(var(--header-h) + 120px); }
+
+  /* Hero copy centered above the search card; buttons stay side by side */
+  .hero--split { text-align: center; }
+  .hero__copy { justify-items: center; }
+  .hero__inner--split .hero__lead { margin-inline: auto; }
+  .hero__inner--split .hero__cta { justify-content: center; }
+
+  /* Who we work with: label centered over the scrolling tags */
+  .who-band__inner { align-items: center; text-align: center; }
+
+  /* When it's working: eyebrow, heading and copy centered */
+  .section-head--split.outcomes-head { justify-items: center; text-align: center; }
+  .outcomes-head .outcomes-head__title { justify-items: center; }
+  .section-head--split .outcomes-head__title .eyebrow { justify-self: center; text-align: center; }
+  .section-head--split.outcomes-head > p { justify-self: center; text-align: center; }
+}
