@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-root="../">
+<html lang="en" data-root="../" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,7 +17,7 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="The Foreground logo on a black background" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#f5f5f7">
   <link rel="icon" type="image/png" href="../assets/img/brand/favicon.png">
   <link rel="apple-touch-icon" href="../assets/img/brand/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="../assets/css/base.css">
   <link rel="stylesheet" href="../assets/css/components.css">
   <link rel="stylesheet" href="../assets/css/home-light.css">
+  <link rel="stylesheet" href="../assets/css/case-studies.css">
   <script type="module" src="../assets/js/main.js"></script>
 </head>
 <body>
@@ -33,35 +34,102 @@
   <site-header active="case-studies"></site-header>
 
   <main id="main">
-    <section class="page-hero">
-      <div class="page-hero__bg"><img src="../assets/img/service-web-design.jpg" alt="Laptop" width="1280" height="600"></div>
+    <!-- Hero -->
+    <section class="cs-hero" aria-labelledby="cs-title">
+      <div class="cs-net" aria-hidden="true"></div>
+      <div class="container cs-hero__inner">
+        <div class="cs-hero__copy">
+          <p class="eyebrow" data-reveal><span class="eyebrow__dot"></span>Case studies</p>
+          <h1 id="cs-title" data-reveal>Real work for real local practices.</h1>
+          <p class="lead" data-reveal>What was broken, what we built, and why it matters.</p>
+        </div>
+        <nav class="cs-jumps" aria-label="Jump to a case study" data-reveal>
+          <a class="cs-jump" href="#pendeza"><div><b>Pendeza Aesthetics</b><small>Vienna, VA · Solo, NP-led med spa</small></div><span aria-hidden="true">↓</span></a>
+          <a class="cs-jump" href="#amani"><div><b>Amani Body, Mind &amp; Skin</b><small>Old Town Alexandria, VA · Four providers</small></div><span aria-hidden="true">↓</span></a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- Pendeza -->
+    <section class="section cs-case cs-case--raised" id="pendeza" aria-labelledby="pendeza-title">
+      <div class="container cs-case__inner">
+        <a class="cs-frame cs-case__frame" href="pendeza-aesthetics/" aria-label="Read the Pendeza Aesthetics case study" data-reveal>
+          <div class="cs-frame__bar" aria-hidden="true"><i></i><i></i><i></i><span>pendezaaesthetic.com</span></div>
+          <img src="../assets/img/case-studies/pendeza-home.webp" alt="The new Pendeza Aesthetics homepage" width="1200" height="600" loading="lazy" decoding="async">
+        </a>
+        <div class="cs-case__text" data-reveal>
+          <dl class="cs-meta"><div><dt>Location</dt><dd>Vienna, VA (Tysons)</dd></div><div><dt>Practice</dt><dd>Solo, NP-led med spa</dd></div></dl>
+          <h2 id="pendeza-title">Pendeza Aesthetics</h2>
+          <p class="lead">Pam had 3 Google reviews. The clinics next door had hundreds. Here's how a one-provider studio stopped competing on size and started competing on being found.</p>
+          <blockquote class="cs-quote"><b>The shift</b>When you're one provider, small and specific beats big and broad.</blockquote>
+          <ul class="cs-list">
+            <li>A new site where every treatment has its own page and one clear way to book</li>
+            <li>Tracking tied to her booking platform, so we count booked clients, not clicks</li>
+            <li>A simple review request, so Pam never has to chase anyone</li>
+          </ul>
+          <div class="chips"><span class="chip">Website</span><span class="chip">Google Ranking</span><span class="chip">Reviews</span><span class="chip">Google Ads</span><span class="chip">Booking Setup</span></div>
+          <a class="link-arrow" href="pendeza-aesthetics/">Read the Pendeza case study <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Amani -->
+    <section class="section cs-case cs-case--flip" id="amani" aria-labelledby="amani-title">
+      <div class="container cs-case__inner">
+        <a class="cs-frame cs-case__frame" href="amani-body-mind-skin/" aria-label="Read the Amani Body, Mind and Skin case study" data-reveal>
+          <div class="cs-frame__bar" aria-hidden="true"><i></i><i></i><i></i><span>amanibodymindskin.com</span></div>
+          <img src="../assets/img/case-studies/amani-home.webp" alt="The new Amani Body, Mind and Skin homepage" width="1200" height="600" loading="lazy" decoding="async">
+        </a>
+        <div class="cs-case__text" data-reveal>
+          <dl class="cs-meta"><div><dt>Location</dt><dd>Old Town Alexandria, VA</dd></div><div><dt>Practice</dt><dd>Med spa, four providers</dd></div></dl>
+          <h2 id="amani-title">Amani Body, Mind &amp; Skin</h2>
+          <p class="lead">Mimi had a clear vision, more than 20 treatments, and a website she was building one page at a time. We turned it into a site she runs herself, without ever touching the design.</p>
+          <blockquote class="cs-quote"><b>The shift</b>Mimi didn't need more pages. She needed one system.</blockquote>
+          <ul class="cs-list">
+            <li>Every treatment page built from one connected source, so they all look and work the same</li>
+            <li>Copy and images she edits from a spreadsheet, so nothing breaks</li>
+            <li>Pages written for the searches people make in Old Town Alexandria</li>
+          </ul>
+          <div class="chips"><span class="chip">CMS Build</span><span class="chip">Basic SEO</span></div>
+          <a class="link-arrow" href="amani-body-mind-skin/">Read the Amani case study <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- How we work -->
+    <section class="section cs-principles band-grad" aria-labelledby="principles-title">
+      <div class="cs-net" aria-hidden="true"></div>
       <div class="container">
-        <h1 data-reveal>Case Studies</h1>
-        <p class="lead" data-reveal>Real work for real local practices. What was broken, what we built, and why it matters.</p>
+        <div class="cs-principles__head" data-reveal>
+          <p class="eyebrow"><span class="eyebrow__dot"></span>What every project shares</p>
+          <h2 id="principles-title">Different practices. The same way of working.</h2>
+        </div>
+        <div class="cs-principles__grid">
+          <article class="surface cs-principle" data-reveal><h3>One number that matters</h3><p>We count booked clients, not clicks. Every month we sit down with what it cost to book a new client and decide the next move together.</p></article>
+          <article class="surface cs-principle" data-reveal><h3>Nothing invented, nothing promised</h3><p>Every medical claim goes to the provider for sign-off, so every page is something a licensed provider can stand behind.</p></article>
+          <article class="surface cs-principle" data-reveal><h3>More independent, not less</h3><p>We build things you can run yourself. Add a treatment or swap a photo without calling anyone.</p></article>
+        </div>
       </div>
     </section>
 
-    <section class="section" style="padding-top:0">
-      <div class="container case-list">
-          <a class="case-card surface" href="pendeza-aesthetics/" data-reveal>
-            <div class="case-card__tbd"><span class="tbd">[To collect: site screenshot]</span></div>
-            <div class="case-card__body">
-              <h3>Pendeza Aesthetics</h3>
-              <p>19 Google reviews against clinics with hundreds. How a one-provider studio started competing on being found.</p>
-              <div class="chips"><span class="chip">Website</span><span class="chip">Google Ranking</span><span class="chip">Reviews</span><span class="chip">Google Ads</span></div>
-            </div>
-          </a>
-          <a class="case-card surface" href="amani-body-mind-skin/" data-reveal>
-            <div class="case-card__tbd"><span class="tbd">[To collect: site screenshot]</span></div>
-            <div class="case-card__body">
-              <h3>Amani Body, Mind &amp; Skin</h3>
-              <p>More than 20 treatments and no time to build a page for each. Now she runs the whole site from a spreadsheet.</p>
-              <div class="chips"><span class="chip">Website</span><span class="chip">Google Ranking</span><span class="chip">AI Search</span><span class="chip">Booking Setup</span></div>
-            </div>
-          </a>
+    <!-- Closer (same card as the homepage) -->
+    <section class="section cs-closer" aria-labelledby="close-title">
+      <div class="container">
+        <div class="closer surface" data-reveal>
+          <div class="closer__rings" aria-hidden="true"><i></i><i></i><i></i></div>
+          <span class="badge"><span class="badge__dot"></span>Now booking new clients for January</span>
+          <h2 id="close-title">Let's see how you<br>show up today.</h2>
+          <p class="lead">On a free call, we'll look at three things with you:</p>
+          <ul class="closer__list">
+            <li>Where you show up on the map for your top treatments, and who shows up instead</li>
+            <li>How your reviews stack up against the practices near you</li>
+            <li>Where your website is losing people before they book</li>
+          </ul>
+          <a class="btn btn--primary btn--lg" href="https://cal.com/foregroundagency/30min" data-book target="_blank" rel="noopener">Book your free call</a>
+          <p class="closer__small">Free, no pressure, and you keep the advice.</p>
+        </div>
       </div>
     </section>
-
   </main>
 
   <site-footer></site-footer>
