@@ -36,7 +36,7 @@
 
   <main id="main">
 
-    <!-- Hero + the site -->
+    <!-- Hero -->
     <section class="cs-hero pz-hero" aria-labelledby="am-title">
       <div class="cs-net" aria-hidden="true"></div>
       <div class="container">
@@ -56,17 +56,6 @@
           </div>
         </div>
 
-        <figure class="pz-shot pz-shot--solo" data-reveal>
-          <figcaption class="pz-shot__label"><span class="pz-tag pz-tag--new"><i></i>The site</span><small>Built on four linked collections, live since December</small></figcaption>
-          <div class="cs-frame pz-frame pz-frame--solo" data-preview-frame="live">
-            <div class="cs-frame__bar" aria-hidden="true"><i></i><i></i><i></i><span>amanibodymindskin.com</span></div>
-            <div class="pz-frame__view"><img src="../../assets/img/case-studies/amani-full.webp" alt="Amani Body, Mind and Skin's homepage, built by Foreground" width="1200" height="4759" loading="lazy"></div>
-            <a class="pz-live" href="https://www.amanibodymindskin.com" target="_blank" rel="noopener" data-preview="live">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
-              Live preview<span class="pz-live__dot" aria-hidden="true"></span>
-            </a>
-          </div>
-        </figure>
       </div>
     </section>
 
@@ -175,35 +164,5 @@
   </main>
 
   <site-footer></site-footer>
-  <!-- Site viewer: the live site, Desktop or Phone.
-       Opened by [data-preview] links; works without JS as plain links. -->
-  <dialog class="pv" id="pv" aria-labelledby="pv-title" data-live-sub="The site we built, live since December 2026">
-    <div class="pv__bar">
-      <div class="pv__id">
-        <p class="pv__title" id="pv-title" tabindex="-1" autofocus>Amani Body, Mind &amp; Skin <span class="pv__state" data-pv-state></span></p>
-        <p class="pv__sub" data-pv-sub></p>
-      </div>
-      <div class="pv__tools">
-        <div class="pv__seg" role="group" aria-label="Preview size" data-pv-live-only>
-          <button type="button" data-pv-device="desktop" aria-pressed="true">Desktop</button>
-          <button type="button" data-pv-device="phone" aria-pressed="false">Phone</button>
-        </div>
-        <a class="pv__open" href="https://www.amanibodymindskin.com" target="_blank" rel="noopener" data-pv-live-only>Open site <span aria-hidden="true">&nearr;</span></a>
-        <button type="button" class="pv__close" data-pv-close aria-label="Close preview">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-        </button>
-      </div>
-    </div>
-    <div class="pv__stage">
-      <!-- Live -->
-      <div class="pv__live" data-pv-pane="live" data-device="desktop">
-        <div class="pv__screen">
-          <div class="pv__loading" aria-hidden="true"><span></span>Loading amanibodymindskin.com</div>
-          <iframe title="Live preview of amanibodymindskin.com" data-src="https://www.amanibodymindskin.com/" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-        </div>
-      </div>
-    </div>
-  </dialog>
-  <script type="module" src="../../assets/js/case-preview.js"></script>
 </body>
 </html>

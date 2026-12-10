@@ -223,12 +223,8 @@ html.pv-lock { overflow: hidden; }
 }
 
 /* ==========================================================================
-   Amani: one wide frame instead of before/after, and the collections band
+   Amani: the collections band (no site visuals for now)
    ========================================================================== */
-.pz-shot--solo { margin-top: 64px; }
-.pz-frame--solo .pz-frame__view { height: 520px; }
-.pz-frame--solo { --scroll: -14%; }
-
 .am-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
 .am-col { padding: 28px; border-radius: 18px; background: var(--color-surface); box-shadow: var(--shadow-inset); display: grid; gap: 10px; align-content: start; }
 .am-col__n { font-size: 13px; font-weight: 500; color: var(--color-accent-text, var(--color-accent)); }
@@ -240,11 +236,8 @@ html.pv-lock { overflow: hidden; }
 
 @media (max-width: 1199px) {
   .am-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .pz-frame--solo .pz-frame__view { height: 440px; }
 }
 @media (max-width: 809px) {
-  .pz-shot--solo { margin-top: 44px; }
-  .pz-frame--solo .pz-frame__view { height: 300px; }
   .am-cols { grid-template-columns: 1fr; }
   .am-flow { flex-direction: column; align-items: flex-start; gap: 8px; }
   .am-flow i { width: 1px; height: 18px; flex: none; background: linear-gradient(180deg, rgba(255, 0, 255, .1), #ff00ff); }
