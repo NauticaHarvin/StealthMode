@@ -10,22 +10,26 @@ const dlg = document.getElementById("pv");
 if (dlg && typeof dlg.showModal === "function") {
   const root = document.documentElement;
   const sub = dlg.querySelector("[data-pv-sub]");
+  const title = dlg.querySelector(".pv__title");
   const state = dlg.querySelector("[data-pv-state]");
   const live = dlg.querySelector('[data-pv-pane="live"]');
-  const before = dlg.querySelector('[data-pv-pane="before"]');
+  const before = dlg.querySelector('[data-pv-pane="before"]'); // optional
   const frame = live.querySelector("iframe");
   const loading = live.querySelector(".pv__loading");
-  const shot = before.querySelector("img");
+  const shot = before ? before.querySelector("img") : null;
   const liveOnly = dlg.querySelectorAll("[data-pv-live-only]");
   const deviceBtns = dlg.querySelectorAll("[data-pv-device]");
   const HASH = { live: "#preview", before: "#before" };
   const phoneOnly = window.matchMedia("(max-width: 809px)");
   let opener = null;
+  let loadedAt = 0;
+  let lastKey = "";
   let mode = null;
 
+  // Captions come from the dialog's data attributes, so each case study sets its own
   const copy = {
-    live: { state: "Live", sub: "The site we built, live since May 2026" },
-    before: { state: "Before", sub: "The agency-built site she started with. Scroll to see the whole page." },
+    live: { state: "Live", sub: dlg.dataset.liveSub || "" },
+    before: { state: "Before", sub: dlg.dataset.beforeSub || "" },
   };
 
   function setDevice(device) {
@@ -35,20 +39,25 @@ if (dlg && typeof dlg.showModal === "function") {
   }
 
   function open(which, push = true) {
+    if (which === "before" && !before) return;
     mode = which;
     const isLive = which === "live";
     live.hidden = !isLive;
-    before.hidden = isLive;
+    if (before) before.hidden = isLive;
     liveOnly.forEach((el) => (el.hidden = !isLive));
     state.textContent = copy[which].state;
     state.dataset.kind = which;
     sub.textContent = copy[which].sub;
 
     if (isLive && !frame.src) {
-      frame.addEventListener("load", () => loading.classList.add("is-done"), { once: true });
+      frame.addEventListener("load", () => {
+        loading.classList.add("is-done");
+        loadedAt = Date.now();
+        reclaim();
+      }, { once: true });
       frame.src = frame.dataset.src;
     }
-    if (!isLive && !shot.src) shot.src = shot.dataset.src;
+    if (!isLive && shot && !shot.src) shot.src = shot.dataset.src;
     if (isLive) setDevice(live.dataset.device || "desktop");
     else before.querySelector(".pv__scroll").scrollTop = 0;
 
@@ -88,6 +97,19 @@ if (dlg && typeof dlg.showModal === "function") {
       open(f.dataset.previewFrame);
     });
   });
+
+  /* Some sites (Wix) move focus into themselves a few seconds after loading,
+     which swallows Esc. For a short while after load, take focus back unless
+     the visitor tabbed into the site. A click into the site still works. */
+  function reclaim() {
+    if (!dlg.open || mode !== "live") return;
+    if (document.activeElement !== frame) return;
+    if (lastKey === "Tab") return;
+    if (Date.now() - loadedAt > 8000) return;
+    title.focus({ preventScroll: true });
+  }
+  window.addEventListener("blur", () => setTimeout(reclaim, 0));
+  document.addEventListener("keydown", (e) => { lastKey = e.key; });
 
   // Controls
   deviceBtns.forEach((b) => b.addEventListener("click", () => setDevice(b.dataset.pvDevice)));

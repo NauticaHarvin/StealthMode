@@ -221,3 +221,32 @@ html.pv-lock { overflow: hidden; }
   .pz-frame:hover, .pz-frame:focus-within, .pz-next:hover { transform: none; }
   .pz-frame:hover .pz-frame__view img, .pz-frame:focus-within .pz-frame__view img { transform: none; }
 }
+
+/* ==========================================================================
+   Amani: one wide frame instead of before/after, and the collections band
+   ========================================================================== */
+.pz-shot--solo { margin-top: 64px; }
+.pz-frame--solo .pz-frame__view { height: 520px; }
+.pz-frame--solo { --scroll: -14%; }
+
+.am-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.am-col { padding: 28px; border-radius: 18px; background: var(--color-surface); box-shadow: var(--shadow-inset); display: grid; gap: 10px; align-content: start; }
+.am-col__n { font-size: 13px; font-weight: 500; color: var(--color-accent-text, var(--color-accent)); }
+.am-col h3 { margin: 0; font-size: var(--fs-h4, 22px); line-height: 1.3; }
+.am-col p { margin: 0; color: var(--color-text-muted); font-size: 15px; line-height: 1.5; }
+.am-flow { margin-top: 28px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 15px; color: var(--color-text-muted); }
+.am-flow i { flex: 1 1 40px; max-width: 120px; height: 1px; background: linear-gradient(90deg, rgba(255, 0, 255, .1), #ff00ff); position: relative; }
+.am-flow i::after { content: ""; position: absolute; right: -1px; top: -3px; width: 7px; height: 7px; border-radius: 50%; background: #ff00ff; }
+
+@media (max-width: 1199px) {
+  .am-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pz-frame--solo .pz-frame__view { height: 440px; }
+}
+@media (max-width: 809px) {
+  .pz-shot--solo { margin-top: 44px; }
+  .pz-frame--solo .pz-frame__view { height: 300px; }
+  .am-cols { grid-template-columns: 1fr; }
+  .am-flow { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .am-flow i { width: 1px; height: 18px; flex: none; background: linear-gradient(180deg, rgba(255, 0, 255, .1), #ff00ff); }
+  .am-flow i::after { right: -3px; top: auto; bottom: -1px; }
+}
