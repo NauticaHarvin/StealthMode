@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-root="../../">
+<html lang="en" data-root="../../" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,7 +17,7 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="The Foreground logo on a black background" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#f5f5f7">
   <link rel="icon" type="image/png" href="../../assets/img/brand/favicon.png">
   <link rel="apple-touch-icon" href="../../assets/img/brand/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,6 +26,8 @@
   <link rel="stylesheet" href="../../assets/css/base.css">
   <link rel="stylesheet" href="../../assets/css/components.css">
   <link rel="stylesheet" href="../../assets/css/home-light.css">
+  <link rel="stylesheet" href="../../assets/css/case-studies.css">
+  <link rel="stylesheet" href="../../assets/css/case-study.css">
   <script type="module" src="../../assets/js/main.js"></script>
 </head>
 <body>
@@ -34,28 +36,147 @@
 
   <main id="main">
 
-    <section class="case-hero">
+    <!-- Hero + before/after -->
+    <section class="cs-hero pz-hero" aria-labelledby="pz-title">
+      <div class="cs-net" aria-hidden="true"></div>
       <div class="container">
-        <div class="case-hero__top">
-          <div>
-            <h1 data-reveal>Pendeza Aesthetics</h1>
-            <p class="lead" data-reveal>Pam had 3 Google reviews. The clinics next door had hundreds. Here&rsquo;s how a one-provider studio stopped competing on size and started competing on being found.</p>
+        <div class="pz-hero__inner">
+          <div class="pz-hero__copy" data-reveal>
+            <a class="pz-back" href="../"><span aria-hidden="true">&larr;</span> All case studies</a>
+            <h1 id="pz-title">Pendeza Aesthetics</h1>
+            <p class="lead">Pam had 3 Google reviews. The clinics next door had hundreds. Here&rsquo;s how a one-provider studio stopped competing on size and started competing on being found.</p>
           </div>
-          <!-- TODO: add the live site link once the client OKs being named -->
+          <div class="pz-hero__meta" data-reveal>
+            <dl class="cs-meta">
+              <div><dt>Location</dt><dd>Vienna, VA (Tysons)</dd></div>
+              <div><dt>Practice</dt><dd>Solo, NP-led med spa</dd></div>
+              <div><dt>Launched</dt><dd>May 2026</dd></div>
+            </dl>
+            <div class="chips"><span class="chip">Website</span><span class="chip">Google Ranking</span><span class="chip">Reviews</span><span class="chip">Google Ads</span><span class="chip">Booking Setup</span></div>
+          </div>
         </div>
-        <div class="case-meta" data-reveal>
-          <dl>
-            <div><dt><h5>Location</h5></dt><dd>Vienna, VA (Tysons)</dd></div><div><dt><h5>Practice</h5></dt><dd>Solo, NP-led med spa</dd></div>
-          </dl>
-          <div class="chips"><span class="chip">Website</span><span class="chip">Google Ranking</span><span class="chip">Reviews</span><span class="chip">Google Ads</span><span class="chip">Booking Setup</span></div>
+
+        <div class="pz-compare">
+          <figure class="pz-shot" data-reveal>
+            <figcaption class="pz-shot__label"><span class="pz-tag"><i></i>Before</span><small>The agency-built site she started with</small></figcaption>
+            <div class="cs-frame pz-frame pz-frame--old" tabindex="0">
+              <div class="cs-frame__bar" aria-hidden="true"><i></i><i></i><i></i><span>pendezaaesthetic.com</span></div>
+              <div class="pz-frame__view"><img src="../../assets/img/case-studies/pendeza-old-full.webp" alt="Pendeza Aesthetics' old homepage, before Foreground" width="1200" height="4480" loading="lazy"></div>
+            </div>
+          </figure>
+          <figure class="pz-shot" data-reveal>
+            <figcaption class="pz-shot__label"><span class="pz-tag pz-tag--new"><i></i>After</span><small>The site we built, live since May</small></figcaption>
+            <div class="cs-frame pz-frame" tabindex="0">
+              <div class="cs-frame__bar" aria-hidden="true"><i></i><i></i><i></i><span>pendezaaesthetic.com</span></div>
+              <div class="pz-frame__view"><img src="../../assets/img/case-studies/pendeza-new-full.webp" alt="Pendeza Aesthetics' new homepage, built by Foreground" width="1200" height="3051" loading="lazy"></div>
+              <!-- Live preview: opens the live site for now. A follow-up builds the
+                   in-tab preview page with desktop and mobile views. -->
+              <a class="pz-live" href="https://pendezaaesthetic.com" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+                Live preview<span class="pz-live__dot" aria-hidden="true"></span>
+              </a>
+            </div>
+          </figure>
         </div>
-        <div class="case-cover case-cover--tbd" data-reveal><span class="tbd">[To collect: cover image, a screenshot of the new site]</span></div>
-        <article class="prose case-body"><section data-reveal><h4>Where she started</h4><p>Pam opened Pendeza in April 2026 as a seasoned nurse practitioner with a studio clients love. She&rsquo;d already paid an agency for a website. It looked busy, Google couldn&rsquo;t find half of it, and her tracking couldn&rsquo;t tell her if a single ad turned into a booking.</p><p>She was doing everything right in the treatment room and flying blind everywhere else.</p></section><section data-reveal><h4>The shift</h4><p>She didn&rsquo;t need to outshout the bigger clinics. She needed to win the searches they ignored.</p><p>One of her treatments had no nearby competition online, so that&rsquo;s where her ads went. One page was called &ldquo;Carboxy Facial&rdquo; when people search &ldquo;Carboxytherapy&rdquo; about nine times as often, so we renamed it. When you&rsquo;re one provider, small and specific beats big and broad.</p></section><section data-reveal><h4>What we built together</h4><ul><li>A new site where every treatment has its own page and one clear way to book</li><li>Fixes for everything Google couldn&rsquo;t see, plus a setup that helps AI tools describe her practice accurately</li><li>Tracking that connects the site to her booking platform, so we count booked clients, not clicks</li><li>A simple review request, so happy clients get asked and Pam never has to chase anyone</li><li>A claims rulebook, so every page is something a licensed provider can stand behind</li></ul></section><section data-reveal><h4>Where it stands</h4><p><span class="tbd">[To collect: one or two clean Oct&ndash;Nov numbers, like booked clients from the site or reviews now vs. 3]</span></p><p><span class="tbd">[To collect: a quote from Pam and her written OK to be named]</span></p></section><section data-reveal><h4>Why this one matters to us</h4><p>Pam is exactly who we built Foreground for: brilliant at her craft, short on hours, and tired of paying for marketing she can&rsquo;t see working. We don&rsquo;t send her a report and disappear. Every month we sit down with one number, what it cost to book a new client, and decide the next move together.</p></section></article>
       </div>
     </section>
 
-    <cta-section></cta-section>
+    <!-- Where it stands -->
+    <section class="section cs-principles band-grad pz-results" aria-labelledby="results-title">
+      <div class="cs-net" aria-hidden="true"></div>
+      <div class="container">
+        <div class="pz-results__head" data-reveal>
+          <div>
+            <p class="eyebrow"><span class="eyebrow__dot"></span>Where it stands</p>
+            <h2 id="results-title">Seven months after launch.</h2>
+          </div>
+          <p>Counted from her site analytics, her booking platform and her Google Business Profile.</p>
+        </div>
+        <div class="pz-stats">
+          <div class="pz-stat" data-reveal><strong>3,500+</strong><p>Visitors to the new site since it launched in May</p></div>
+          <div class="pz-stat" data-reveal><strong>85</strong><p>Clients Pam has built her practice on</p></div>
+          <div class="pz-stat" data-reveal><strong>3<em aria-label="to">&rarr;</em>23</strong><p>Google reviews, working toward 50 by the end of March</p></div>
+          <div class="pz-stat" data-reveal><strong>1 of 5</strong><p>Providers in Virginia offering XERF when she opened</p></div>
+        </div>
+      </div>
+    </section>
 
+    <!-- Story -->
+    <section class="section pz-story-band">
+      <div class="container pz-story">
+        <nav class="pz-toc" aria-label="On this page">
+          <a href="#started">Where she started</a>
+          <a href="#shift">The shift</a>
+          <a href="#built">What we built</a>
+          <a href="#matters">Why this one matters</a>
+        </nav>
+        <article class="pz-body">
+          <section id="started" data-reveal>
+            <h2>Where she started</h2>
+            <p>Pam opened Pendeza in April 2026 as a seasoned nurse practitioner with a studio clients love. She&rsquo;d already paid an agency for a website. It looked busy, Google couldn&rsquo;t find half of it, and her tracking couldn&rsquo;t tell her if a single ad turned into a booking.</p>
+            <p>She was doing everything right in the treatment room and flying blind everywhere else.</p>
+          </section>
+          <section id="shift" data-reveal>
+            <h2>The shift</h2>
+            <blockquote class="pz-pull">She didn&rsquo;t need to outshout the bigger clinics. She needed to win the searches they ignored.</blockquote>
+            <p>When Pam opened, she was one of only five providers in Virginia offering XERF, a radiofrequency skin-tightening treatment, so almost no one nearby was competing for it online. Google search trends showed strong interest, and it was getting buzz on social media alongside Korean skin treatments. And because XERF is still new in the US, ads for it were cheap to run. So we built her ads around XERF to get more people calling, and leaned into it to position Pendeza as the med spa for natural results.</p>
+            <p>Pam preferred not to put prices on her treatment pages, so together we gave starting prices a page of their own. People who want an exact price pick up the phone, and every call is a chance for Pam to book a consultation and introduce the rest of her treatments.</p>
+            <p>One page was called &ldquo;Carboxy Facial&rdquo; when people search &ldquo;Carboxytherapy&rdquo; about nine times as often, so we renamed it. When you&rsquo;re one provider, small and specific beats big and broad.</p>
+          </section>
+          <section id="built" data-reveal>
+            <h2>What we built together</h2>
+            <ul class="cs-list">
+              <li>A new site where every treatment has its own page and one clear way to book</li>
+              <li>Google Ads built around XERF, her most in-demand treatment, to bring in more calls</li>
+              <li>Starting prices on one page instead of every treatment page, so price questions become phone calls Pam can turn into consultations</li>
+              <li>Fixes for everything Google couldn&rsquo;t see, plus a setup that helps AI tools describe her practice accurately</li>
+              <li>Tracking that connects the site to her booking platform, so we count booked clients, not clicks</li>
+              <li>A simple review request, so happy clients get asked and Pam never has to chase anyone</li>
+              <li>A claims rulebook, so every page is something a licensed provider can stand behind</li>
+            </ul>
+          </section>
+          <!-- TODO: a quote from Pam, once we have it and her written OK to be named -->
+          <section id="matters" data-reveal>
+            <h2>Why this one matters to us</h2>
+            <p>Pam is exactly who we built Foreground for: brilliant at her craft, short on hours, and tired of paying for marketing she can&rsquo;t see working. We don&rsquo;t send her a report and disappear. Every month we sit down together, look at what&rsquo;s working, and decide the next move.</p>
+          </section>
+        </article>
+      </div>
+    </section>
+
+    <!-- Next case study -->
+    <section class="pz-next-band">
+      <div class="container">
+        <a class="pz-next" href="../amani-body-mind-skin/" data-reveal>
+          <div class="pz-next__copy">
+            <p class="eyebrow"><span class="eyebrow__dot"></span>Next case study</p>
+            <h2>Amani Body, Mind &amp; Skin</h2>
+            <p>Mimi had more than 20 treatments and a website she was building one page at a time. We turned it into a site she runs herself.</p>
+            <span class="link-arrow">Read the Amani case study <span aria-hidden="true">&rarr;</span></span>
+          </div>
+          <img src="../../assets/img/case-studies/amani-home.webp" alt="" width="1200" height="600" loading="lazy">
+        </a>
+      </div>
+    </section>
+
+    <!-- Closer (same card as the homepage) -->
+    <section class="section cs-closer" aria-labelledby="close-title">
+      <div class="container">
+        <div class="closer surface" data-reveal>
+          <div class="closer__rings" aria-hidden="true"><i></i><i></i><i></i></div>
+          <span class="badge"><span class="badge__dot"></span>Now booking new clients for January</span>
+          <h2 id="close-title">Let's see how you<br>show up today.</h2>
+          <p class="lead">On a free call, we'll look at three things with you:</p>
+          <ul class="closer__list">
+            <li>Where you show up on the map for your top treatments, and who shows up instead</li>
+            <li>How your reviews stack up against the practices near you</li>
+            <li>Where your website is losing people before they book</li>
+          </ul>
+          <a class="btn btn--primary btn--lg" href="https://cal.com/foregroundagency/30min" data-book target="_blank" rel="noopener">Book your free call</a>
+          <p class="closer__small">Free, no pressure, and you keep the advice.</p>
+        </div>
+      </div>
+    </section>
   </main>
 
   <site-footer></site-footer>
