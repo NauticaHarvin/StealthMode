@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-root="../../">
+<html lang="en" data-root="../../" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,7 +17,7 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="The Foreground logo on a black background" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#f5f5f7">
   <link rel="icon" type="image/png" href="../../assets/img/brand/favicon.png">
   <link rel="apple-touch-icon" href="../../assets/img/brand/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,6 +26,8 @@
   <link rel="stylesheet" href="../../assets/css/base.css">
   <link rel="stylesheet" href="../../assets/css/components.css">
   <link rel="stylesheet" href="../../assets/css/home-light.css">
+  <link rel="stylesheet" href="../../assets/css/case-studies.css">
+  <link rel="stylesheet" href="../../assets/css/case-study.css">
   <script type="module" src="../../assets/js/main.js"></script>
 </head>
 <body>
@@ -34,27 +36,130 @@
 
   <main id="main">
 
-    <section class="case-hero">
+    <!-- Hero -->
+    <section class="cs-hero pz-hero" aria-labelledby="am-title">
+      <div class="cs-net" aria-hidden="true"></div>
       <div class="container">
-        <div class="case-hero__top">
-          <div>
-            <h1 data-reveal>Amani Body, Mind &amp; Skin</h1>
-            <p class="lead" data-reveal>Mimi had a clear vision, more than 20 treatments, and a website she was building one page at a time. We turned it into a site she runs herself, without ever touching the design.</p>
+        <div class="pz-hero__inner">
+          <div class="pz-hero__copy" data-reveal>
+            <a class="pz-back" href="../"><span aria-hidden="true">&larr;</span> All case studies</a>
+            <h1 id="am-title">Amani Body, Mind &amp; Skin</h1>
+            <p class="lead">Mimi had a clear vision, more than 20 treatments, and a website she was building one page at a time. We turned it into a site she runs herself, without ever touching the design.</p>
           </div>
-          <!-- TODO: add the live site link once the client OKs being named -->
+          <div class="pz-hero__meta" data-reveal>
+            <dl class="cs-meta">
+              <div><dt>Location</dt><dd>Old Town Alexandria, VA</dd></div>
+              <div><dt>Practice</dt><dd>Med spa, four providers</dd></div>
+              <div><dt>Launched</dt><dd>December 2026</dd></div>
+            </dl>
+            <div class="chips"><span class="chip">CMS Build</span><span class="chip">Basic SEO</span><span class="chip">AI Search</span></div>
+          </div>
         </div>
-        <div class="case-meta" data-reveal>
-          <dl>
-            <div><dt><h5>Location</h5></dt><dd>Old Town Alexandria, VA</dd></div><div><dt><h5>Practice</h5></dt><dd>Med spa, four providers</dd></div>
-          </dl>
-          <div class="chips"><span class="chip">CMS Build</span><span class="chip">Basic SEO</span></div>
-        </div>
-        <div class="case-cover case-cover--tbd" data-reveal><span class="tbd">[To collect: cover image, a screenshot of the new site]</span></div>
-        <article class="prose case-body"><section data-reveal><h4>Where she started</h4><p>Amani means peace in Swahili. Mimi built it for women who want a calmer, more personal alternative to high-volume clinics.</p><p>She&rsquo;d started the website herself in Wix, using AI tools to get a few pages and a rough first pass up. The plan was a custom page for every treatment. With more than 20 of them, that meant 20+ pages to design by hand, keep consistent and update one at a time.</p></section><section data-reveal><h4>The shift</h4><p>Mimi didn&rsquo;t need more pages. She needed one system.</p><p>We sorted her treatments into four categories: Injectables, Facials, Laser &amp; Skin, and Wellness &amp; Body, with subpages for services like massage and IV therapy. All of it runs on four linked collections that work like spreadsheets. Change a line, and the website updates everywhere it appears.</p></section><section data-reveal><h4>What we built together</h4><ul><li>Every treatment page built from one connected source, so they all look and work the same</li><li>Copy and images she edits from a spreadsheet, not on the page canvas, so nothing breaks</li><li>New treatment pages she adds herself, whenever she needs them</li><li>A way for visitors to start from a concern, like crow&rsquo;s feet, and land on the right treatment</li><li>Pages written for Old Town Alexandria searches and readable by AI search tools</li></ul><p>Every medical claim went to Mimi for sign-off. Nothing invented, nothing promised.</p></section><section data-reveal><h4>Where it stands</h4><p><span class="tbd">[To collect: one or two numbers since the October launch, like Google search clicks or consults booked from the site]</span></p><p><span class="tbd">[To collect: a quote from Mimi and her written OK to be named]</span></p></section><section data-reveal><h4>Why this one matters to us</h4><p>Mimi is the medical director, the injector and the owner, all at once. She came to us with a clear vision and not enough hours. We brought it to life and handed her the keys. Now when she adds a treatment or swaps a photo, she does it herself, without calling anyone. That&rsquo;s the kind of partner we want to be: one who makes you more independent, not less.</p></section></article>
+
       </div>
     </section>
 
-    <cta-section></cta-section>
+    <!-- The system -->
+    <section class="section cs-principles band-grad pz-results" aria-labelledby="system-title">
+      <div class="cs-net" aria-hidden="true"></div>
+      <div class="container">
+        <div class="pz-results__head" data-reveal>
+          <div>
+            <p class="eyebrow"><span class="eyebrow__dot"></span>The system</p>
+            <h2 id="system-title">20+ treatments. One place to edit them.</h2>
+          </div>
+          <p>Four linked collections that work like spreadsheets. Change a line, and the website updates everywhere it appears.</p>
+        </div>
+        <div class="am-cols">
+          <div class="am-col" data-reveal><span class="am-col__n">Collection</span><h3>Injectables</h3><p>Botox&reg;, Daxxify&reg; and dermal fillers</p></div>
+          <div class="am-col" data-reveal><span class="am-col__n">Collection</span><h3>Facials</h3><p>Advanced facials, peels, Hydrafacial and resurfacing</p></div>
+          <div class="am-col" data-reveal><span class="am-col__n">Collection</span><h3>Laser &amp; Skin</h3><p>Aerolase&reg; treatments for clearer, smoother skin</p></div>
+          <div class="am-col" data-reveal><span class="am-col__n">Collection</span><h3>Wellness &amp; Body</h3><p>IV therapy, massage and personalized wellness</p></div>
+        </div>
+        <div class="am-flow" data-reveal aria-hidden="true">
+          <span>Mimi edits a row</span><i></i><span>Every page it feeds updates</span><i></i><span>The design never changes</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Story -->
+    <section class="section pz-story-band">
+      <div class="container pz-story">
+        <nav class="pz-toc" aria-label="On this page">
+          <a href="#started">Where she started</a>
+          <a href="#shift">The shift</a>
+          <a href="#built">What we built</a>
+          <a href="#stands">Where it stands</a>
+          <a href="#matters">Why this one matters</a>
+        </nav>
+        <article class="pz-body">
+          <section id="started" data-reveal>
+            <h2>Where she started</h2>
+            <p>Amani means peace in Swahili. Mimi built it for women who want a calmer, more personal alternative to high-volume clinics.</p>
+            <p>She&rsquo;d started the website herself in Wix, using AI tools to get a few pages and a rough first pass up. The plan was a custom page for every treatment. With more than 20 of them, that meant 20+ pages to design by hand, keep consistent and update one at a time.</p>
+          </section>
+          <section id="shift" data-reveal>
+            <h2>The shift</h2>
+            <blockquote class="pz-pull">Mimi didn&rsquo;t need more pages. She needed one system.</blockquote>
+            <p>We sorted her treatments into four categories: Injectables, Facials, Laser &amp; Skin, and Wellness &amp; Body, with subpages for services like massage and IV therapy. All of it runs on four linked collections that work like spreadsheets. Change a line, and the website updates everywhere it appears.</p>
+          </section>
+          <section id="built" data-reveal>
+            <h2>What we built together</h2>
+            <ul class="cs-list">
+              <li>Every treatment page built from one connected source, so they all look and work the same</li>
+              <li>Copy and images she edits from a spreadsheet, not on the page canvas, so nothing breaks</li>
+              <li>New treatment pages she adds herself, whenever she needs them</li>
+              <li>A way for visitors to start from a concern, like crow&rsquo;s feet, and land on the right treatment</li>
+              <li>Pages written for Old Town Alexandria searches, with meta descriptions and an llms.txt file so AI search tools can describe her practice accurately</li>
+            </ul>
+            <p>Every medical claim went to Mimi for sign-off. Nothing invented, nothing promised.</p>
+          </section>
+          <section id="stands" data-reveal>
+            <h2>Where it stands</h2>
+            <p>Mimi officially launched the new site and spa in December 2026.</p>
+          </section>
+          <!-- TODO: a quote from Mimi, once we have it and her written OK to be named -->
+          <section id="matters" data-reveal>
+            <h2>Why this one matters to us</h2>
+            <p>Mimi is the medical director, the injector and the owner, all at once. She came to us with a clear vision and not enough hours. We brought it to life and handed her the keys. Now when she adds a treatment or swaps a photo, she does it herself, without calling anyone. That&rsquo;s the kind of partner we want to be: one who makes you more independent, not less.</p>
+          </section>
+        </article>
+      </div>
+    </section>
+
+    <!-- Next case study -->
+    <section class="pz-next-band">
+      <div class="container">
+        <a class="pz-next" href="../pendeza-aesthetics/" data-reveal>
+          <div class="pz-next__copy">
+            <p class="eyebrow"><span class="eyebrow__dot"></span>Next case study</p>
+            <h2>Pendeza Aesthetics</h2>
+            <p>Pam had 3 Google reviews and clinics next door with hundreds. Here&rsquo;s how a one-provider studio started competing on being found.</p>
+            <span class="link-arrow">Read the Pendeza case study <span aria-hidden="true">&rarr;</span></span>
+          </div>
+          <img src="../../assets/img/case-studies/pendeza-home.webp" alt="" width="1200" height="600" loading="lazy">
+        </a>
+      </div>
+    </section>
+
+    <!-- Closer (same card as the homepage) -->
+    <section class="section cs-closer" aria-labelledby="close-title">
+      <div class="container">
+        <div class="closer surface" data-reveal>
+          <div class="closer__rings" aria-hidden="true"><i></i><i></i><i></i></div>
+          <span class="badge"><span class="badge__dot"></span>Now booking new clients for January</span>
+          <h2 id="close-title">Let's see how you<br>show up today.</h2>
+          <p class="lead">On a free call, we'll look at three things with you:</p>
+          <ul class="closer__list">
+            <li>Where you show up on the map for your top treatments, and who shows up instead</li>
+            <li>How your reviews stack up against the practices near you</li>
+            <li>Where your website is losing people before they book</li>
+          </ul>
+          <a class="btn btn--primary btn--lg" href="https://cal.com/foregroundagency/30min" data-book target="_blank" rel="noopener">Book your free call</a>
+          <p class="closer__small">Free, no pressure, and you keep the advice.</p>
+        </div>
+      </div>
+    </section>
 
   </main>
 
