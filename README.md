@@ -18,6 +18,8 @@ Foreground agency website build.
 index.html                  Home
 services/                   Services index + 4 detail pages
 about-us/  contact/
+audit/                      Free audit form, then book/ (Cal.com) or video/ (thank-you)
+worker/                     Cloudflare Worker: form + Cal.com webhook -> Brevo
 case-studies/               Index + Pendeza and Amani case studies (.tbd = still to collect)
 legal/                      Index + privacy / cookie / terms
 404.html                    GitHub Pages used for unknown URLs
@@ -41,6 +43,7 @@ The nav, footer and "Let's work together" CTA are native Web Components (custom 
 
 | Where | What |
 |---|---|
+| `audit/` + `worker/` | Free audit form. Posts to the Cloudflare Worker at `/api/audit`, which saves to Brevo. Setup steps in `worker/README.md`. |
 | `contact/index.html` | Put a form endpoint in `data-endpoint` on the `<form>` (Formspree, Basin, Getform or your own API). The Framer form had no destination. |
 | `site-footer.js`, `about-us/` | The social links still point to the bare x.com / instagram.com / linkedin.com. |
 | `about-us/` | Point the "virtual tour" `href` at a video. |

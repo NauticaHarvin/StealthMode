@@ -11,19 +11,19 @@
  * To change the event, update BOOKING_URL below (and the hrefs in the HTML).
  */
 export const BOOKING_URL = "https://cal.com/foregroundagency/30min";
-const CAL_LINK = "foregroundagency/30min"; // BOOKING_URL without the domain
+export const CAL_LINK = "foregroundagency/30min"; // BOOKING_URL without the domain
 const EMBED_SRC = "https://app.cal.com/embed/embed.js";
-const NS = "fg";
+export const NS = "fg";
 
 // Site pink for buttons and the selected date inside the popup.
 const BRAND = { light: "#d400d4", dark: "#ff00ff" };
 
-function siteTheme() {
+export function siteTheme() {
   return document.documentElement.dataset.theme === "light" ? "light" : "dark";
 }
 
 /* Cal.com's official loader stub: queues calls until embed.js arrives. */
-function loadCal() {
+export function loadCal() {
   (function (C, A, L) {
     const p = (a, ar) => a.q.push(ar);
     const d = C.document;

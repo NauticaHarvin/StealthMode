@@ -1,0 +1,21 @@
+# Foreground API worker. Deploy with:  npx wrangler deploy  (from this folder)
+# Secrets are set separately and never live in this file:
+#   npx wrangler secret put BREVO_API_KEY
+#   npx wrangler secret put CAL_WEBHOOK_SECRET
+name = "foreground-api"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# Runs on the site's own domain, so the form posts to /api/audit.
+# Needs the domain's DNS record proxied through Cloudflare (orange cloud).
+routes = [
+  { pattern = "foregroundagency.com/api/*", zone_name = "foregroundagency.com" },
+  { pattern = "www.foregroundagency.com/api/*", zone_name = "foregroundagency.com" }
+]
+
+[vars]
+ALLOWED_ORIGINS = "https://foregroundagency.com,https://www.foregroundagency.com"
+# Brevo list IDs, printed by scripts/brevo-setup.mjs
+LIST_ALL = "7"
+LIST_CALL = "8"
+LIST_VIDEO = "9"
