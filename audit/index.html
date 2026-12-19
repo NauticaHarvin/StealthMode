@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="../assets/js/theme-init.js"></script>
+  <title>Get your free Google check-up | Foreground</title>
+  <meta name="description" content="Request a free audit of how your practice shows up on Google: search, Maps, reviews and your website.">
+  <link rel="icon" type="image/png" href="../assets/img/brand/favicon.png">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/home-light.css">
+  <link rel="stylesheet" href="../assets/css/audit.css">
+  <script type="module" src="../assets/js/main.js"></script>
+  <script type="module" src="../assets/js/audit.js"></script>
+</head>
+<body>
+  <site-header active=""></site-header>
+  <main id="main">
+    <section class="audit">
+      <div class="audit__grid"></div><div class="audit__glow"></div>
+      <div class="container audit-split">
+        <div class="audit-intro">
+          <span class="eyebrow-pill"><i></i>Free Google check-up</span>
+          <h1>See what's keeping new clients from <em>finding you.</em></h1>
+          <p class="lead">We look at your practice the way a new client does: Google search, Maps, your reviews and your website. Then we walk you through what's costing you bookings and what to fix first.</p>
+          <ul class="gets gets--desk">
+            <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Where you show up</strong> when someone nearby searches for your top treatment, and who shows up instead.</span></li>
+            <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Your Google profile, reviews and site</strong>, side by side with the three practices ranking above you.</span></li>
+            <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><strong>A short, ordered list of fixes.</strong> It's yours to keep, whether you work with us or not.</span></li>
+          </ul>
+          <div class="steps-row">
+            <div><b>01</b>Tell us about your practice. About a minute.</div>
+            <div><b>02</b>Pick a time for a 30-minute call.</div>
+            <div><b>03</b>We run the audit before the call and walk you through it.</div>
+          </div>
+          <div class="hosts hosts--desk"><div class="hosts__pics"><img src="../assets/img/team/francis.webp" alt=""><img src="../assets/img/team/nautica.webp" alt=""></div><p><b>You'll talk with Francis or Nautica</b>, the founders. No sales reps, no handoffs.</p></div>
+        </div>
+
+        <form class="audit-card surface" data-audit-form data-endpoint="/api/audit" novalidate>
+          <div class="audit-card__head">
+            <h2>Request your free audit</h2>
+            <p>Ten quick questions. Next, you'll pick a time.</p>
+          </div>
+
+          <fieldset class="fgroup">
+            <legend>About you</legend>
+            <div class="frow frow--names">
+              <div class="f"><label for="fn">First name</label><input id="fn" name="firstName" type="text" required autocomplete="given-name" placeholder="Jordan"></div>
+              <div class="f"><label for="ln">Last name</label><input id="ln" name="lastName" type="text" required autocomplete="family-name" placeholder="Reyes"></div>
+            </div>
+            <div class="f">
+              <span class="f__q">Your role</span>
+              <div class="chipset chipset--fill chipset--role" style="--n:3">
+                <label><input type="radio" name="role" value="Owner" required><span>Owner</span></label>
+                <label><input type="radio" name="role" value="Manager"><span>Manager</span></label>
+                <label><input type="radio" name="role" value="Marketer"><span>Marketer</span></label>
+              </div>
+              <div class="note"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>This call is for the practice owner. If you work with a marketer, bring them along.</span></div>
+            </div>
+          </fieldset>
+
+          <fieldset class="fgroup">
+            <legend>Your practice</legend>
+            <div class="f"><label for="pn">Practice name</label><input id="pn" name="practice" type="text" required autocomplete="organization" placeholder="Glow Lab Aesthetics"></div>
+            <div class="f"><label for="web">Website <span class="f__opt">(or Instagram handle if you don't have one)</span></label><input id="web" name="website" type="text" required placeholder="glowlab.com or @glowlab"></div>
+            <div class="frow frow--city">
+              <div class="f"><label for="city">City</label><input id="city" name="city" type="text" required autocomplete="address-level2" placeholder="Bethesda"></div>
+              <div class="f"><label for="st">State</label><select id="st" name="state" required><option value="" selected disabled>Pick</option><option>AL</option><option>AK</option><option>AZ</option><option>AR</option><option>CA</option><option>CO</option><option>CT</option><option>DE</option><option>DC</option><option>FL</option><option>GA</option><option>HI</option><option>ID</option><option>IL</option><option>IN</option><option>IA</option><option>KS</option><option>KY</option><option>LA</option><option>ME</option><option>MD</option><option>MA</option><option>MI</option><option>MN</option><option>MS</option><option>MO</option><option>MT</option><option>NE</option><option>NV</option><option>NH</option><option>NJ</option><option>NM</option><option>NY</option><option>NC</option><option>ND</option><option>OH</option><option>OK</option><option>OR</option><option>PA</option><option>RI</option><option>SC</option><option>SD</option><option>TN</option><option>TX</option><option>UT</option><option>VT</option><option>VA</option><option>WA</option><option>WV</option><option>WI</option><option>WY</option></select></div>
+            </div>
+          </fieldset>
+
+          <fieldset class="fgroup">
+            <legend>How to reach you</legend>
+            <div class="frow">
+              <div class="f"><label for="em">Email</label><input id="em" name="email" type="email" required autocomplete="email" placeholder="jordan@glowlab.com"></div>
+              <div class="f"><label for="ph">Phone</label><input id="ph" name="phone" type="tel" required autocomplete="tel" placeholder="(301) 555-0142"></div>
+            </div>
+            <label class="check"><input type="checkbox" name="smsOptIn" value="yes"><span>Text me about my audit and booking. Msg &amp; data rates may apply. Reply STOP to opt out.</span></label>
+          </fieldset>
+
+          <fieldset class="fgroup">
+            <legend>Where you are now</legend>
+            <div class="f">
+              <span class="f__q">Monthly revenue</span>
+              <div class="chipset chipset--rev">
+                <label><input type="radio" name="revenue" value="Under $20K" data-video required><span>Under $20K</span></label>
+                <label><input type="radio" name="revenue" value="$20K to $50K"><span>$20K to $50K</span></label>
+                <label><input type="radio" name="revenue" value="$50K to $100K"><span>$50K to $100K</span></label>
+                <label><input type="radio" name="revenue" value="$100K+"><span>$100K+</span></label>
+              </div>
+              <span class="f__help">A rough range is fine. It helps us size the plan to your practice.</span>
+            </div>
+            <div class="f">
+              <span class="f__q">If the audit shows clear fixes, when would you want to start?</span>
+              <div class="chipset chipset--fill" style="--n:3">
+                <label><input type="radio" name="timeline" value="This month" required><span>This month</span></label>
+                <label><input type="radio" name="timeline" value="1 to 3 months"><span>In 1 to 3 months</span></label>
+                <label><input type="radio" name="timeline" value="Just exploring" data-video><span>Just exploring</span></label>
+              </div>
+            </div>
+          </fieldset>
+
+          <div style="display:grid;gap:14px">
+            <div class="hp" aria-hidden="true"><label>Company URL<input name="company_url" tabindex="-1" autocomplete="off"></label></div>
+            <p class="form__status" role="status" aria-live="polite"></p>
+            <button class="btn btn--primary btn--block" type="submit">Continue to pick a time</button>
+            <p class="audit-card__fine">We use this only to prep your audit. No spam, ever. <a href="../legal/">Privacy policy</a></p>
+          </div>
+        </form>
+
+        <ul class="gets gets--mob">
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Where you show up</strong> when someone nearby searches for your top treatment, and who shows up instead.</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Your Google profile, reviews and site</strong>, side by side with the three practices ranking above you.</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><strong>A short, ordered list of fixes.</strong> It's yours to keep, whether you work with us or not.</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <site-footer></site-footer>
+</body>
+</html>
