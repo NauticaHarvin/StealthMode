@@ -4,10 +4,10 @@
  * "Let's work together" block used at the bottom of several pages.
  * Override copy per page with attributes:
  *   <cta-section heading="..." text="..." button="..." href="..."></cta-section>
- * With no href, the button opens the booking popup (see booking.js).
- * Add the `book` attribute to keep the popup when passing a booking href.
+ * With no href, the button goes to the free audit form (/audit/), which
+ * routes people to the calendar. Add the `book` attribute to open the
+ * Cal.com popup instead (see booking.js).
  */
-import { BOOKING_URL } from "../booking.js";
 
 class CtaSection extends HTMLElement {
   connectedCallback() {
@@ -16,8 +16,9 @@ class CtaSection extends HTMLElement {
       this.getAttribute("text") ||
       "Join our subscription service and get your dream website designed and launched by experts. Start today, scale tomorrow!";
     const button = this.getAttribute("button") || "Book your free intro call";
-    const href = this.getAttribute("href") || BOOKING_URL;
-    const book = !this.hasAttribute("href") || this.hasAttribute("book");
+    const root = document.documentElement.dataset.root || "";
+    const href = this.getAttribute("href") || `${root}audit/`;
+    const book = this.hasAttribute("book");
     const linkAttrs = book ? ' target="_blank" rel="noopener" data-book' : "";
 
     this.innerHTML = `
