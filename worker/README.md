@@ -9,7 +9,7 @@ Saves free-audit requests and Cal.com bookings to Brevo.
 
 Routing rule (same on the site and here): monthly revenue "Under $20K" **or** timeline "Just exploring" goes to the video audit. Everyone else books a call.
 
-Texts: Brevo's `SMS` field is only filled for people who tick the opt-in box. `PHONE` always holds the number. Only send texts to `SMS_OPT_IN = true`.
+Texts: Brevo's `SMS` field is only filled for people who tick the opt-in box. `PHONE` always holds the number. Only send texts to contacts with `SMS_OPT_IN = Yes`.
 
 ## One-time setup
 

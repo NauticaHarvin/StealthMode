@@ -22,7 +22,7 @@ const call = async (method, path, body) => {
 
 const FIELDS = {
   PRACTICE: "text", WEBSITE: "text", CITY: "text", STATE: "text", ROLE: "text",
-  REVENUE: "text", TIMELINE: "text", PHONE: "text", SMS_OPT_IN: "boolean",
+  REVENUE: "text", TIMELINE: "text", PHONE: "text", SMS_OPT_IN: "text",
   AUDIT_ROUTE: "text", AUDIT_REQUESTED: "date", LEAD_SOURCE: "text",
   CALL_STATUS: "text", CALL_AT: "text", BOOKING_BLOCKER: "text",
   NEW_CLIENTS_LAST_MONTH: "text", EXTRA_CAPACITY: "text", TARGET_TREATMENT: "text", YEARS_OPEN: "text",

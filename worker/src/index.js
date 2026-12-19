@@ -67,7 +67,7 @@ async function handleAudit(request, env, cors) {
     REVENUE: clean(d.revenue),
     TIMELINE: clean(d.timeline),
     PHONE: phone || clean(d.phone),
-    SMS_OPT_IN: optIn,
+    SMS_OPT_IN: optIn ? "Yes" : "No",
     AUDIT_ROUTE: route,
     AUDIT_REQUESTED: today(),
     LEAD_SOURCE: "Website audit form",

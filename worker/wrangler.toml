@@ -16,6 +16,6 @@ routes = [
 [vars]
 ALLOWED_ORIGINS = "https://foregroundagency.com,https://www.foregroundagency.com"
 # Brevo list IDs, printed by scripts/brevo-setup.mjs
-LIST_ALL = ""
-LIST_CALL = ""
-LIST_VIDEO = ""
+LIST_ALL = "7"
+LIST_CALL = "8"
+LIST_VIDEO = "9"
