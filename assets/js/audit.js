@@ -28,6 +28,15 @@ function initAuditForm() {
   const button = form.querySelector('button[type="submit"]');
   const root = document.documentElement.dataset.root || "../";
 
+  // The button says where it leads: video audit for Under $20K or Just exploring
+  const label = form.querySelector("[data-submit-label]");
+  const videoPicked = () => [...form.querySelectorAll("input[data-video]")].some((i) => i.checked);
+  const updateLabel = () => {
+    if (label) label.textContent = videoPicked() ? "Get my free video audit" : "Continue to pick a time";
+  };
+  form.addEventListener("change", updateLabel);
+  updateLabel();
+
   const fieldOf = (el) => el.closest(".f");
   const clearError = (f) => {
     f.classList.remove("is-invalid");
@@ -90,7 +99,7 @@ function initAuditForm() {
 
     const data = Object.fromEntries(new FormData(form));
     data.smsOptIn = data.smsOptIn === "yes";
-    const toVideo = [...form.querySelectorAll("input[data-video]")].some((i) => i.checked);
+    const toVideo = videoPicked();
     data.route = toVideo ? "video" : "call";
     data.page = location.href;
 
@@ -129,6 +138,7 @@ function initAuditForm() {
     // The video path has no second chance, so tell them and stop.
     if (!ok && toVideo) {
       button.disabled = false;
+      updateLabel();
       status.innerHTML = `Something went wrong saving your request. Please try again, or email us at <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.`;
       status.dataset.state = "error";
       return;
